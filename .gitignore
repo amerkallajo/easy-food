@@ -16,3 +16,6 @@ Thumbs.db
 
 # Original site-survey photos remain local; project drawings are published.
 refrence/
+
+# Full-size Codex menu photo sources stay local; web copies are in assets/img/menu/.
+assets/img/menu-src/
