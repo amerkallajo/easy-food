@@ -131,7 +131,7 @@ Formula: contribution = price - ingredients - packaging - waste - commission.
 | Item | USD / month | Basis |
 |---|---|---|
 | Labour: cook/lead $300, two line staff at $180, part-time prep $100, meals and transport $90 | 850 | Estimate. The legal minimum is 12,560 SYP (about $84); reported 2025 restaurant pay was $40-100. These figures are deliberately higher to hold reliable staff. Verify locally. |
-| Occupancy at market rent | 700 | Estimate. Asking rents for 18-75 m² shops in Salhiyeh and Shaalan were about $670-2,080 a month in 2025-26. **This is the income your father gives up; it is a real cost.** |
+| Agreed rent | 500 | Confirmed by Amer on 14 Dec 2026; replaces the earlier market-rent estimate. |
 | Owner-manager pay | 400 | Placeholder. Your time is not free either. |
 | Electricity, about 1,000 kWh | 110 | 14-17 new SYP/kWh |
 | LPG, about 8 industrial cylinders | 136 | About $17 each |
@@ -139,18 +139,20 @@ Formula: contribution = price - ingredients - packaging - waste - commission.
 | Cleaning, pest control, maintenance | 100 | Estimate |
 | Licences, tax, bookkeeping | 100 | Unverified |
 | Paid promotion, printing | 100 | Estimate |
-| **Total** | **2,536** | |
-| Cash costs only (no rent, no owner pay) | 1,436 | |
+| **Total** | **2,336** | |
+| Cash costs including agreed rent (no owner pay) | 1,936 | |
+| Bills and wages only (excluding rent and owner pay; comparison only) | 1,436 | |
 
 ### Break-even (26 trading days a month)
 
 | Case | Orders a month | Orders a day |
 |---|---|---|
-| Cash break-even: bills and wages only, rent and your pay ignored | 821 | **32** |
-| **Operating break-even**: all costs including market rent and owner pay, walk-up only | 1,449 | **56** |
-| Operating break-even with 30% of orders through a 20%-commission app | 1,644 | **63** |
+| Bills and wages only: rent and owner pay excluded (comparison only) | 821 | **32** |
+| Cash break-even: agreed rent included, owner pay excluded | 1,107 | **43** |
+| **Operating break-even**: all costs including agreed rent and owner pay, walk-up only | 1,335 | **52** |
+| Operating break-even with 30% of orders through a 20%-commission app | 1,514 | **59** |
 
-Operating break-even is 56-63 orders a day, about a third to a half of what the kitchen can produce. That is a workable margin of safety, provided the demand exists.
+Operating break-even is 52-59 orders a day, about a third to a half of the provisional kitchen capacity. That is a workable margin of safety, provided the demand exists.
 
 ### Recovering the investment
 
@@ -158,10 +160,10 @@ Operating break-even only stops losses. Paying back the fit-out needs volume abo
 
 | Orders a day | Monthly surplus after all fixed costs | Payback |
 |---|---|---|
-| 60 | $194 | More than 10 years: not viable |
-| 80 | $1,104 | About 23 months |
-| 100 | $2,014 | About 12 months |
-| 130 | $3,379 | About 7 months |
+| 60 | $394 | About 63 months: weak return |
+| 80 | $1,304 | About 19 months |
+| 100 | $2,214 | About 11 months |
+| 130 | $3,579 | About 7 months |
 
 The business needs to **average around 100 orders a day** to be worth the investment. The pop-up test should tell you whether that is plausible. If you ignore rent and your own pay, the same figures look far better, which is exactly why they should not be ignored.
 

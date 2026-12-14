@@ -66,10 +66,10 @@ Made daily, held cold in squeeze bottles, served in small lidded cups, discarded
 
 ## Why the morning line matters
 
-Fixed costs from document 4 are about $2,540 a month including market rent and owner pay, roughly 14,600 SYP per trading day. Average lunch contribution is about 265 SYP; average morning sandwich contribution about 90 SYP.
+Fixed costs from document 4 are $2,336 a month, including the agreed $500 rent and $400 owner pay, or 350,400 SYP per month at the planning exchange rate of 150 SYP/USD. With 26 lunch trading days and 22 school-morning trading days per month, the equivalent fixed cost is about 13,477 SYP per lunch trading day. Average lunch contribution is about 265 SYP; average morning sandwich contribution about 90 SYP.
 
-- Without mornings: about **55 lunch orders a day** to break even.
-- With 80 morning sandwiches: about **28 lunch orders a day**.
+- Without mornings: about **51 lunch orders a day** to break even (350,400 / (26 × 265), rounded up).
+- With 80 morning sandwiches on each of 22 school mornings: about **28 lunch orders a day** across 26 lunch days ((350,400 − 80 × 90 × 22) / (26 × 265), rounded up).
 
 This assumes the morning shift fits inside the staffing budget in document 4.
 

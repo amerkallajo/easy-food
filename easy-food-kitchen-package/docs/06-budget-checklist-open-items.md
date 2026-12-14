@@ -14,7 +14,7 @@ No Damascus quotations were available. Ranges are built from general regional pr
 | Subtotal | 14,880 | 29,530 | |
 | **Contingency, 15%** | 2,230 | 4,430 | |
 | **Total investment** | **about 17,100** | **about 34,000** | |
-| Working-capital reserve (two months of fixed costs) | 5,000 | 5,000 | Keep separate; not part of the fit-out |
+| Working-capital reserve (at least two months of fixed costs) | 5,000 | 5,000 | Two months at $2,336 = $4,672; retain the rounded $5,000 buffer separately from fit-out. |
 
 Planning figure used in the payback table: **$25,000**.
 
@@ -100,4 +100,4 @@ Takeover is planned for the start of January 2027.
 5. Who manages daily: you, or a hired shift lead.
 6. Beef: strips, kofta, or chicken-only at launch.
 7. Delivery: own riders, an app, or both.
-8. The financial arrangement with your father for the premises.
+8. ~~Agree monthly rent for the premises.~~ Confirmed by Amer on 14 Dec 2026: $500 per month.

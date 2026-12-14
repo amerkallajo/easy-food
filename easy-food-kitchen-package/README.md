@@ -6,13 +6,13 @@ Prepared 16 November 2026 for the planned takeover of the MarCoffee shop (G78R+3
 
 The rear-left toilet is retained inside the shop, as confirmed by the owner on 16 November 2026. Layouts have been revised around it. Confirm its actual size, hygiene separation and services before equipment procurement; the earlier capacity and financial figures below remain provisional planning estimates.
 
-- **Break-even:** about 56-63 orders a day with market rent and your own pay counted (32 a day on cash costs alone).
-- **Worth the investment at:** about 100 orders a day, which pays back roughly $25,000 in about a year.
+- **Break-even:** about 52-59 orders a day with the agreed $500 monthly rent and owner pay counted (43 a day including rent but excluding owner pay; 32 excluding both, for comparison).
+- **Worth the investment at:** about 100 orders a day, which pays back roughly $25,000 in about 11 months under the direct-sales assumptions.
 - **Kitchen capacity:** about 35-50 orders an hour at peak with three staff, 120-180 a day.
 - **Investment:** about $17,000-34,000 including 15% contingency.
 - **Name:** Easy Food, in Arabic إيزي فود, with the line أكلك الصحي، بكل بساطة.
 
-All money figures are estimates built on stated assumptions; see document 4.
+All money figures are estimates built on stated assumptions, except the agreed monthly rent of $500 confirmed by Amer on 14 December 2026; see document 4.
 
 ## Read in this order
 
