@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+  const english = root.lang === 'en';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- Header state + section spy ---------- */
@@ -97,7 +98,7 @@
   const setZoom = (on, point) => {
     dlg.classList.toggle('is-zoomed', on);
     zoomBtn.setAttribute('aria-pressed', String(on));
-    zoomLabel.textContent = on ? 'ملاءمة الشاشة' : 'تكبير';
+    zoomLabel.textContent = english ? (on ? 'Fit to screen' : 'Zoom in') : (on ? 'ملاءمة الشاشة' : 'تكبير');
     if (!on) { img.style.width = ''; stage.scrollTo(0, 0); return; }
     const target = Math.max(img.naturalWidth || 0, stage.clientWidth * 1.6);
     img.style.width = `${Math.round(target)}px`;
@@ -173,7 +174,7 @@
   // Clicking the empty area around the picture closes the preview.
   dlg.addEventListener('click', (e) => { if ((e.target === dlg || e.target === stage) && !zoomed()) closeBox(); });
 
-  // Keep Tab inside the preview, and in right-to-left order the next item sits to the left.
+  // Tab stays within the preview. The next item is on the left in RTL order.
   dlg.addEventListener('keydown', (e) => {
     if (e.key === 'Tab') {
       const items = [...dlg.querySelectorAll('button, a[href]')].filter((el) => !el.hidden && el.offsetParent !== null);
@@ -184,8 +185,8 @@
       return;
     }
     if (zoomed() || group.length < 2) return;
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(index + 1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); show(index - 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(index + (english ? -1 : 1)); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(index + (english ? 1 : -1)); }
   });
 
   let startX = null;
@@ -194,7 +195,7 @@
     if (startX === null) return;
     const dx = e.clientX - startX;
     startX = null;
-    if (Math.abs(dx) > 50 && group.length > 1) show(dx > 0 ? index + 1 : index - 1);
+    if (Math.abs(dx) > 50 && group.length > 1) show((dx < 0) === english ? index + 1 : index - 1);
   });
   stage.addEventListener('pointercancel', () => { startX = null; });
 })();

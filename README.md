@@ -1,34 +1,44 @@
 # Easy Food
 
-Easy Food project in Damascus: the kitchen concept, interactive 3D model, planning documents, and visual identity.
+A takeaway concept for Brazil Street in Damascus. How can a 2.79 × 5.06 m shop handle ordering, preparation and pickup while keeping its rear restroom? Easy Food explores that question through a bilingual identity, six lunch combinations and two interactive kitchen layouts.
 
-- **Live website:** https://amerkallajo.github.io/easy-food/
-- **Interactive kitchen (optimized for phones):** https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer.html
-- **Offline single-file backup:** https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer-offline.html
-- **Green visual identity:** https://amerkallajo.github.io/easy-food/easy-food-identity-v2-green/
+[Explore in English](https://amerkallajo.github.io/easy-food/?lang=en) · [تصفّح بالعربية](https://amerkallajo.github.io/easy-food/?lang=ar) · [Open the 3D kitchen](https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer.html?lang=en&view=flow)
 
-## Project files
+[![Easy Food identity board with green and lime packaging, storefront, uniforms and menu applications](assets/img/brandboard-1000.webp)](https://amerkallajo.github.io/easy-food/?lang=en#identity)
 
-- [`easy-food-kitchen-package/`](easy-food-kitchen-package/README.md): planning documents, drawings, Arabic/English renders, GLB/OBJ exports, editable source and a self-contained 3D viewer.
-- [`easy-food-identity-v2-green/`](easy-food-identity-v2-green/README.md): current green identity, local fonts and their licenses, logos, PDF guide and editable templates.
-- [`easy-food-identity-v1/`](easy-food-identity-v1/README.md): earlier identity retained as an archive.
-- The two identity ZIP files are the original delivered download packages.
-- `index.html` + `assets/`: the homepage. `assets/site.css` and `assets/site.js` hold its styles and interactions; `assets/img/` has WebP display copies of the concept images, plans and identity boards (the originals stay in place and open in the page's preview); `assets/fonts/` has WOFF2 versions of the identity package's Cairo and Manrope with their OFL licenses. Rebuild these with `python assets/tools/build_home_assets.py` (needs Pillow and fontTools).
+## Explore the design
 
-The kitchen is a concept model, with provisional dimensions and services. It is not an approved construction drawing. Identity mockups are conceptual applications rather than production dielines. See the package READMEs for assumptions and instructions.
+| What to try | What changes |
+| --- | --- |
+| [Lunch menu](https://amerkallajo.github.io/easy-food/?lang=en#menu) | Switch between chicken and beef to see how rice bowls, wraps and salads change. Select a dish for its full image. |
+| [Storefront and interior](https://amerkallajo.github.io/easy-food/?lang=en#place) | Switch from each concept render to the same viewpoint in the interactive model. |
+| [Kitchen A](https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer.html?lang=en) | The preferred layout separates ordering and pickup with two street-facing windows. |
+| [Kitchen B](https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer.html?m=B&lang=en) | The alternative moves cooking to the front and uses one handoff window. |
+| [Brand kit](https://amerkallajo.github.io/easy-food/easy-food-identity-v2-green/) | Explore the three-stripe mark, Cairo and Manrope typefaces, palette and editable templates. |
+
+The shop and menu are concepts. AI-generated views illustrate the proposed design. Dimensions and services need on-site verification before construction, and packaging needs supplier review before print production.
 
 ## Run locally
 
-No build is required to view the published project. From this directory:
+From the repository root, start a static server.
 
-```powershell
+```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/. The standard kitchen viewer downloads only the selected GLB model (A or B) for faster mobile loading. The separate `viewer-offline.html` file works directly offline after being downloaded. For model regeneration, see the kitchen package README.
+Open [localhost](http://127.0.0.1:8000/). The homepage uses Arabic for Arabic browser locales and English otherwise. A language link preserves the current section. Append `?lang=ar` or `?lang=en` to share a specific language. The separate [opening plan and full menu](plan.html) are in Arabic.
 
-## Publishing
+The online viewer fetches only the selected GLB model. For both kitchens without a network connection, download the [single-file viewer](https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer-offline.html).
 
-GitHub Pages serves the repository root from `main`; `.nojekyll` keeps the existing static files intact. Push updates to `main` and wait for the Pages deployment to finish. A previous known-good commit can be restored with a normal revert and push.
+## Source and assets
 
-Local tool state, installed dependencies, browser screenshots, credentials and original site-survey photos in `refrence/` are excluded from publication.
+- [Kitchen package](easy-food-kitchen-package/README.md) includes the design studies, drawings, renders, editable source, GLB and OBJ exports, and viewer regeneration instructions.
+- [Green identity](easy-food-identity-v2-green/README.md) contains the logos, font licences, PDF guide and templates. The [first identity](easy-food-identity-v1/README.md) and original ZIP packages are retained for reference.
+- [Homepage](index.html) keeps Arabic copy alongside English labels in `data-en` attributes. [showcase.js](assets/showcase.js) and [showcase.css](assets/showcase.css) handle the homepage. [site.js](assets/site.js) and [site.css](assets/site.css) are shared with the opening plan.
+- [Display images](assets/img/) use WebP previews. Full images open on demand. [Local fonts](assets/fonts/) ship with OFL licences. To rebuild homepage assets, run `python assets/tools/build_home_assets.py` with Pillow and fontTools installed.
+
+## Publish and verify
+
+GitHub Pages serves the root of `main` directly. Keep `.nojekyll` and the existing public paths intact. Check both languages on mobile and desktop, the scene selector, menu switch, zoom controls and both viewer layouts after publishing. A normal revert restores a previous release.
+
+Keep credentials, installed dependencies, local browser screenshots and original site-survey photographs out of publication.

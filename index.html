@@ -3,20 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Easy Food — إيزي فود · أكلك الصحي، بكل بساطة</title>
+  <title data-en="Easy Food — A takeaway kitchen in Damascus">Easy Food — إيزي فود · أكلك الصحي، بكل بساطة</title>
   <meta name="description" content="إيزي فود، مطبخ طلبات خارجية للأكل الصحي في دمشق: تصوّر المحل، نموذج المطبخ ثلاثي الأبعاد، المخططات، الهوية البصرية الخضراء وملفات المشروع.">
   <meta name="theme-color" content="#146B45">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Easy Food — أكلك الصحي، بكل بساطة.">
-  <meta property="og:description" content="تصوّر المحل، المطبخ ثلاثي الأبعاد، المخططات والهوية البصرية لمشروع إيزي فود في دمشق.">
-  <meta property="og:image" content="https://amerkallajo.github.io/easy-food/assets/img/og-shopfront-site.jpg">
+  <meta property="og:title" content="Easy Food — Eat smart. Live easy. · أكلك الصحي، بكل بساطة">
+  <meta property="og:description" content="A brand and interactive kitchen concept for Damascus. · هوية بصرية ومطبخ تفاعلي لإيزي فود في دمشق.">
+  <meta property="og:image" content="https://amerkallajo.github.io/easy-food/easy-food-identity-v2-green/generated/easy-food-brandboard.png">
   <meta property="og:locale" content="ar_SY">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/svg+xml" href="easy-food-identity-v2-green/assets/logos/symbol-forest.svg">
-  <link rel="preload" href="assets/fonts/Cairo-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/shopfront-site-1448.webp" imagesrcset="assets/img/shopfront-site-720.webp 720w, assets/img/shopfront-site-1100.webp 1100w, assets/img/shopfront-site-1448.webp 1448w" imagesizes="(min-width: 1000px) 56vw, 100vw">
+  <link rel="preload" href="assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/brandboard-1536.webp">
+  <link rel="alternate" hreflang="ar" href="https://amerkallajo.github.io/easy-food/?lang=ar">
+  <link rel="alternate" hreflang="en" href="https://amerkallajo.github.io/easy-food/?lang=en">
   <link rel="stylesheet" href="assets/site.css?v=20261117">
-  <script>document.documentElement.classList.add('js')</script>
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/showcase.css?v=1">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const requested = new URLSearchParams(location.search).get('lang');
+      const arabic = requested === 'ar' || (requested !== 'en' && /^ar\b/i.test(navigator.language));
+      root.classList.add('js');
+      root.lang = arabic ? 'ar' : 'en';
+      root.dir = arabic ? 'rtl' : 'ltr';
+    })();
+  </script>
+  <script src="assets/showcase.js?v=1" defer></script>
+  <script src="assets/site.js?v=20261216" defer></script>
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -28,36 +42,39 @@
     <symbol id="i-zoom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></g></symbol>
   </svg>
 
-  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <a class="skip-link" href="#main" data-en="Skip to content">انتقل إلى المحتوى</a>
 
   <header class="site-header" data-header>
     <div class="container site-header__row">
-      <a class="brand" href="#top" aria-label="Easy Food — إيزي فود، إلى أعلى الصفحة">
+      <a class="brand" href="#top" aria-label="Easy Food — إيزي فود، إلى أعلى الصفحة" data-en-aria-label="Easy Food — Back to top">
         <span class="logo-crop"><img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-forest.svg" alt="" width="1060" height="400"></span>
       </a>
 
+      <a class="locale" href="?lang=en" aria-label="English" lang="en" hreflang="en">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+        </svg><span>English</span>
+      </a>
+
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-        <span class="menu-toggle__label">القائمة</span>
+        <span class="menu-toggle__label" data-en="Menu">القائمة</span>
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
       </button>
 
-      <nav class="site-nav" id="site-nav" aria-label="أقسام الصفحة" data-nav>
+      <nav class="site-nav" id="site-nav" aria-label="أقسام الصفحة" data-nav data-en-aria-label="Page sections">
         <ul class="site-nav__list">
-          <li><a href="#place" data-nav-link><span class="site-nav__no" lang="en">01</span>المكان</a></li>
-          <li><a href="#kitchen" data-nav-link><span class="site-nav__no" lang="en">02</span>المطبخ</a></li>
-          <li><a href="#identity" data-nav-link><span class="site-nav__no" lang="en">03</span>الهوية</a></li>
-          <li><a href="#files" data-nav-link><span class="site-nav__no" lang="en">04</span>الملفات</a></li>
-          <li><a href="plan.html"><span class="site-nav__no" lang="en">05</span>خطة الافتتاح والمنيو</a></li>
+          <li><a href="#menu" data-nav-link data-en="Food">المنيو</a></li>
+          <li><a href="#place" data-nav-link data-en="Space">المكان</a></li>
+          <li><a href="#kitchen" data-nav-link data-en="Kitchen">المطبخ</a></li>
+          <li><a href="#identity" data-nav-link data-en="Brand">الهوية</a></li>
+          <li><a href="#files" data-nav-link data-en="Files">الملفات</a></li>
+          <li><a href="plan.html" data-en="Opening plan (AR)">خطة الافتتاح <svg class="nav-out" aria-hidden="true"><use href="#i-out"/></svg></a></li>
         </ul>
-        <a class="btn btn--lime site-nav__cta" href="easy-food-kitchen-package/model/viewer/viewer.html">
-          <svg class="btn__mark" aria-hidden="true"><use href="#i-slashes"/></svg>استكشف المطبخ ثلاثي الأبعاد
+        <a class="btn btn--lime site-nav__cta" href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow" data-en="Explore in 3D">
+          <svg class="btn__mark" aria-hidden="true"><use href="#i-slashes"/></svg>جولة ثلاثية الأبعاد
         </a>
       </nav>
 
-      <a class="header-cta" href="easy-food-kitchen-package/model/viewer/viewer.html">
-        <span>استكشف المطبخ</span>
-        <span class="header-cta__badge" aria-hidden="true"><svg><use href="#i-slashes"/></svg></span>
-      </a>
     </div>
   </header>
 
@@ -66,69 +83,165 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__panel">
         <div class="hero__content">
-          <p class="eyebrow" data-hero><svg class="eyebrow__mark" aria-hidden="true"><use href="#i-slashes"/></svg>إيزي فود · دمشق، شارع البرازيل</p>
-          <h1 class="hero__title" id="hero-title" data-hero>أكلك الصحي، <span>بكل بساطة.</span></h1>
-          <p class="hero__lead" data-hero>مطبخ طلبات خارجية للأكل الصحي في دمشق. استكشف تصوّر المحل، وتجوّل في المطبخ ثلاثي الأبعاد، وتصفّح الهوية البصرية؛ كل ملفات المشروع في مكان واحد.</p>
+          <p class="eyebrow" data-hero data-en="Takeaway concept · Damascus, Syria"><svg class="eyebrow__mark" aria-hidden="true"><use href="#i-slashes"/></svg>مشروع مطعم · دمشق، سوريا</p>
+          <h1 class="hero__title" id="hero-title" data-hero data-en="Eat smart.">أكلك الصحي، <span data-en="Live easy.">بكل بساطة.</span></h1>
+          <p class="hero__lead" data-hero data-en="How do you serve lunch from a 14 m² kitchen? Explore the Easy Food concept, from the paper wrap to the two service windows on Brazil Street.">كيف تتّسع مساحة ١٤ متراً مربعاً لتحضير وجبات سريعة وصحية؟ من أغلفة الساندويشات إلى نافذتي الطلب والاستلام، هذا تصوّرنا لإيزي فود في شارع البرازيل.</p>
           <div class="hero__actions" data-hero>
-            <a class="btn btn--lime btn--lg" href="easy-food-kitchen-package/model/viewer/viewer.html">
-              <svg class="btn__icon" aria-hidden="true"><use href="#i-cube"/></svg>استكشف المطبخ ثلاثي الأبعاد
+            <a class="btn btn--lime btn--lg" href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow" data-en="Explore in 3D">
+              <svg class="btn__icon" aria-hidden="true"><use href="#i-cube"/></svg>جولة ثلاثية الأبعاد
             </a>
-            <a class="btn btn--line-light btn--lg" href="plan.html">خطة الافتتاح والمنيو</a>
+            <a class="btn btn--line-light btn--lg" href="#identity" data-en="Brand identity">الهوية البصرية <svg class="btn__icon forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
-        <svg class="hero__mark" aria-hidden="true" focusable="false"><use href="#i-slashes"/></svg>
+
       </div>
 
-      <figure class="hero__media">
-        <img class="hero__img"
-             src="assets/img/shopfront-site-1448.webp"
-             srcset="assets/img/shopfront-site-720.webp 720w, assets/img/shopfront-site-1100.webp 1100w, assets/img/shopfront-site-1448.webp 1448w"
-             sizes="(min-width: 1000px) 56vw, 100vw"
-             width="1448" height="1086" fetchpriority="high" decoding="async"
-             alt="تصوّر لواجهة إيزي فود في الموقع الفعلي بجوار متجر النورس: اللافتة الخضراء ونافذتا الطلب والاستلام تحت المظلّة السوداء، مع درجة الحجر وغطاء المنهل على الرصيف.">
-        <figcaption class="hero__caption">
-          <span class="tag tag--lime">تصوّر تصميمي</span>
-          <span>الواجهة<span class="hide-sm"> · نافذتا الطلب والاستلام</span></span>
-        </figcaption>
-        <a class="hero__zoom" href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/images/05-A-exterior-site-matched-2026-11-17.png"
-           data-lightbox="place" data-preview="assets/img/shopfront-site-1448.webp"
-           data-title="الواجهة على شارع البرازيل" data-caption="تصوّر لواجهة إيزي فود مبني على صور الموقع الفعلي، بجوار متجر النورس وتحت المظلّة السوداء. يحافظ على ديكور إيزي فود وتخطيطه المقترح؛ التفاصيل الصغيرة والكتابات المولّدة تقريبية."
-           aria-label="تكبير تصوّر الواجهة">
-          <svg aria-hidden="true"><use href="#i-zoom"/></svg>
-        </a>
-      </figure>
+      <div class="showreel" role="group" aria-label="تصوّرات المشروع" data-en-aria-label="Project views">
+        <figure class="scene packaging" id="scene-0">
+          <img class="hero__img" src="assets/img/brandboard-1536.webp" width="1536" height="1024" fetchpriority="high"
+            alt="أوعية وأكياس ورقية وأغلفة ساندويشات تحمل شعار إيزي فود بالأخضر والليموني." data-en-alt="Easy Food bowls, paper bags and wrap sleeves in forest green and lime.">
+          <a class="hero__zoom" href="easy-food-identity-v2-green/generated/easy-food-brandboard.png"
+             data-lightbox="packaging" data-preview="assets/img/brandboard-1536.webp"
+             data-title="الهوية على التغليف" data-caption="لوحة تطبيقات الهوية المقترحة على العبوات والواجهة والملابس."
+             aria-label="تكبير لوحة تطبيقات الهوية" data-en-title="Packaging design" data-en-caption="Proposed packaging, signage and uniforms on the brand board." data-en-aria-label="Enlarge the brand board">
+             <svg aria-hidden="true"><use href="#i-zoom"/></svg>
+          </a>
+        </figure>
+        <figure class="scene" id="scene-1" hidden>
+          <img class="hero__img"
+               src="assets/img/shopfront-site-1448.webp"
+               srcset="assets/img/shopfront-site-720.webp 720w, assets/img/shopfront-site-1100.webp 1100w, assets/img/shopfront-site-1448.webp 1448w"
+               sizes="(min-width: 1000px) 56vw, 100vw"
+               width="1448" height="1086" loading="lazy" decoding="async"
+               alt="تصوّر لواجهة إيزي فود في الموقع الفعلي بجوار متجر النورس: اللافتة الخضراء ونافذتا الطلب والاستلام تحت المظلّة السوداء، مع درجة الحجر وغطاء المنهل على الرصيف." data-en-alt="Concept for the Easy Food storefront beside Al Nawras with two service windows beneath a dark awning.">
+          <a class="hero__zoom" href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/images/05-A-exterior-site-matched-2026-11-17.png"
+             data-lightbox="place" data-preview="assets/img/shopfront-site-1448.webp"
+             data-title="الواجهة على شارع البرازيل" data-caption="تصوّر لواجهة إيزي فود مبني على صور الموقع الفعلي، بجوار متجر النورس وتحت المظلّة السوداء. يحافظ على ديكور إيزي فود وتخطيطه المقترح؛ التفاصيل الصغيرة والكتابات المولّدة تقريبية."
+             aria-label="تكبير تصوّر الواجهة" data-en-title="Brazil Street storefront" data-en-caption="A concept based on the existing storefront beside Al Nawras. Small details and generated lettering are approximate." data-en-aria-label="Enlarge the storefront concept">
+            <svg aria-hidden="true"><use href="#i-zoom"/></svg>
+          </a>
+        </figure>
+        <figure class="scene" id="scene-2" hidden>
+          <img class="hero__img" src="assets/img/cutaway-1000.webp" width="1587" height="991" loading="lazy"
+               alt="تصوّر للمطبخ يعرض خط التحضير على طول الممر واتجاه نافذتي الخدمة." data-en-alt="Cutaway of the proposed kitchen showing the prep line and service windows.">
+          <a class="hero__zoom" href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow" aria-label="استكشاف المطبخ التفاعلي" data-en-aria-label="Open the interactive kitchen">
+            <svg aria-hidden="true"><use href="#i-cube"/></svg>
+          </a>
+        </figure>
+        <div class="scenes">
+          <button type="button" aria-controls="scene-0" aria-pressed="true" data-en="Packaging"><span lang="en">01</span>التغليف</button>
+          <button type="button" aria-controls="scene-1" aria-pressed="false" data-en="Storefront"><span lang="en">02</span>الواجهة</button>
+          <button type="button" aria-controls="scene-2" aria-pressed="false" data-en="Kitchen"><span lang="en">03</span>المطبخ</button>
+        </div>
+      </div>
     </section>
 
-    <div class="facts" aria-label="المشروع بالأرقام">
+    <section class="section lunch" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <header class="lunch-head">
+          <div>
+            <p class="sec-index" data-en="Lunch menu"><svg aria-hidden="true"><use href="#i-slashes"/></svg>منيو الغداء</p>
+            <h2 class="sec-head__title" id="menu-title" data-en="What’s for lunch?">شو غدانا اليوم؟</h2>
+          </div>
+          <fieldset>
+            <legend data-en="Choose a protein">اختر نوع البروتين</legend>
+            <label><input type="radio" name="protein" value="chicken" checked><span data-en="Chicken">دجاج</span></label>
+            <label><input type="radio" name="protein" value="beef"><span data-en="Beef">لحم</span></label>
+          </fieldset>
+        </header>
+        <div class="dishes" aria-live="polite" aria-atomic="true">
+          <article data-reveal>
+            <div data-dish="chicken">
+              <a href="assets/img/menu/full/rice-chicken.jpg" class="shot__media" data-lightbox="lunch-chicken" data-preview="assets/img/menu/rice-chicken-1536.webp" data-title="Easy Rice · جاج" data-caption="رز (أو برغل/فريكة)، صدر جاج مشوي، خضار مشوية، بقدونس وصوص من اختيارك." data-en-title="Easy Rice · Chicken" data-en-caption="Grilled chicken and vegetables over rice, bulgur or freekeh, with parsley and your choice of sauce.">
+              <img src="assets/img/menu/rice-chicken-640.webp" srcset="assets/img/menu/rice-chicken-640.webp 640w, assets/img/menu/rice-chicken-1000.webp 1000w" sizes="(min-width: 760px) 32vw, 95vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن رز مع صدر جاج مشوي وخضار مشوية وعلبة صوص ثوم باللبن." data-en-alt="A bowl of rice with grilled chicken, vegetables and garlic yogurt.">
+              <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </a>
+              <h3 lang="en">Easy Rice</h3>
+              <p data-en="Grilled chicken and vegetables over rice, bulgur or freekeh, with parsley and your choice of sauce.">رز (أو برغل/فريكة)، صدر جاج مشوي، خضار مشوية، بقدونس وصوص من اختيارك.</p>
+            </div>
+            <div data-dish="beef" hidden>
+              <a href="assets/img/menu/full/rice-beef.jpg" class="shot__media" data-lightbox="lunch-beef" data-preview="assets/img/menu/rice-beef-1536.webp" data-title="Easy Rice · لحمة" data-caption="رز مع شرائح لحمة مشوية بتتبيلة شاورما خفيفة، بصل بالسماق، وصوص بندورة حار." data-en-title="Easy Rice · Beef" data-en-caption="Shawarma-spiced beef over rice with sumac onions and a side of spicy tomato sauce.">
+              <img src="assets/img/menu/rice-beef-640.webp" srcset="assets/img/menu/rice-beef-640.webp 640w, assets/img/menu/rice-beef-1000.webp 1000w" sizes="(min-width: 760px) 32vw, 95vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن رز مع شرائح لحمة مشوية وخضار وبصل بالسماق وعلبة صوص أحمر." data-en-alt="A bowl of rice with grilled beef, vegetables, sumac onions and tomato sauce.">
+              <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </a>
+              <h3 lang="en">Easy Rice</h3>
+              <p data-en="Shawarma-spiced beef over rice with sumac onions and a side of spicy tomato sauce.">رز مع شرائح لحمة مشوية بتتبيلة شاورما خفيفة، بصل بالسماق، وصوص بندورة حار.</p>
+            </div>
+          </article>
+          <article data-reveal>
+            <div data-dish="chicken">
+              <a href="assets/img/menu/full/wrap-chicken.jpg" class="shot__media" data-lightbox="lunch-chicken" data-preview="assets/img/menu/wrap-chicken-1536.webp" data-title="Easy Wrap · جاج" data-caption="خبز صاج رقيق، جاج مشوي، خس، بندورة، مخلل وصوص ثوم باللبن، مكبوس على الصاج 40–60 ثانية." data-en-title="Easy Wrap · Chicken" data-en-caption="Grilled chicken, lettuce, tomato, pickles and garlic yogurt, pressed in thin saj bread.">
+              <img src="assets/img/menu/wrap-chicken-640.webp" srcset="assets/img/menu/wrap-chicken-640.webp 640w, assets/img/menu/wrap-chicken-1000.webp 1000w" sizes="(min-width: 760px) 32vw, 95vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويش صاج بالجاج مقطوع لنصفين يظهر الجاج والخس والبندورة." data-en-alt="A sliced chicken wrap with lettuce and tomato.">
+              <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </a>
+              <h3 lang="en">Easy Wrap</h3>
+              <p data-en="Grilled chicken, lettuce, tomato, pickles and garlic yogurt, pressed in thin saj bread.">خبز صاج رقيق، جاج مشوي، خس، بندورة، مخلل وصوص ثوم باللبن، مكبوس على الصاج 40–60 ثانية.</p>
+            </div>
+            <div data-dish="beef" hidden>
+              <a href="assets/img/menu/full/wrap-beef.jpg" class="shot__media" data-lightbox="lunch-beef" data-preview="assets/img/menu/wrap-beef-1536.webp" data-title="Easy Wrap · لحمة" data-caption="صاج مع لحمة مشوية، بقدونس، بصل بالسماق، بندورة وطحينة بالليمون." data-en-title="Easy Wrap · Beef" data-en-caption="Grilled beef in saj bread with parsley, sumac onions, tomato and lemon tahini.">
+              <img src="assets/img/menu/wrap-beef-640.webp" srcset="assets/img/menu/wrap-beef-640.webp 640w, assets/img/menu/wrap-beef-1000.webp 1000w" sizes="(min-width: 760px) 32vw, 95vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويش صاج باللحمة مقطوع لنصفين يظهر اللحمة والبقدونس والبصل." data-en-alt="A sliced beef wrap with parsley and onions.">
+              <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </a>
+              <h3 lang="en">Easy Wrap</h3>
+              <p data-en="Grilled beef in saj bread with parsley, sumac onions, tomato and lemon tahini.">صاج مع لحمة مشوية، بقدونس، بصل بالسماق، بندورة وطحينة بالليمون.</p>
+            </div>
+          </article>
+          <article data-reveal>
+            <div data-dish="chicken">
+              <a href="assets/img/menu/full/salad-chicken.jpg" class="shot__media" data-lightbox="lunch-chicken" data-preview="assets/img/menu/salad-chicken-1536.webp" data-title="Easy Salad · جاج" data-caption="خس، خيار، بندورة كرزية، جزر، ذرة، فجل، صدر جاج مشوي، وصوص أعشاب أخضر." data-en-title="Easy Salad · Chicken" data-en-caption="Grilled chicken with lettuce, cucumber, cherry tomatoes, carrots, corn, radishes and herb dressing.">
+              <img src="assets/img/menu/salad-chicken-640.webp" srcset="assets/img/menu/salad-chicken-640.webp 640w, assets/img/menu/salad-chicken-1000.webp 1000w" sizes="(min-width: 760px) 32vw, 95vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن سلطة مع شرائح جاج مشوي وخضار ملوّنة وعلبة صوص أخضر." data-en-alt="Grilled chicken salad with vegetables and herb dressing.">
+              <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </a>
+              <h3 lang="en">Easy Salad</h3>
+              <p data-en="Grilled chicken with lettuce, cucumber, cherry tomatoes, carrots, corn, radishes and herb dressing.">خس، خيار، بندورة كرزية، جزر، ذرة، فجل، صدر جاج مشوي، وصوص أعشاب أخضر.</p>
+            </div>
+            <div data-dish="beef" hidden>
+              <a href="assets/img/menu/full/salad-beef.jpg" class="shot__media" data-lightbox="lunch-beef" data-preview="assets/img/menu/salad-beef-1536.webp" data-title="Easy Salad · لحمة" data-caption="خضار مشكّلة وبقلة ورمان مع شرائح لحمة مشوية، وصوص دبس رمان وليمون." data-en-title="Easy Salad · Beef" data-en-caption="Grilled beef, mixed greens, purslane and pomegranate seeds with a lemon and pomegranate dressing.">
+              <img src="assets/img/menu/salad-beef-640.webp" srcset="assets/img/menu/salad-beef-640.webp 640w, assets/img/menu/salad-beef-1000.webp 1000w" sizes="(min-width: 760px) 32vw, 95vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن سلطة مع بقلة ورمان وشرائح لحمة مشوية وعلبة صوص دبس رمان." data-en-alt="Beef salad with purslane, pomegranate seeds and dressing.">
+              <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+            </a>
+              <h3 lang="en">Easy Salad</h3>
+              <p data-en="Grilled beef, mixed greens, purslane and pomegranate seeds with a lemon and pomegranate dressing.">خضار مشكّلة وبقلة ورمان مع شرائح لحمة مشوية، وصوص دبس رمان وليمون.</p>
+            </div>
+          </article>
+        </div>
+        <div class="lunch-footer">
+          <p data-en="Concept images for a proposed menu.">صور توضيحية لقائمة مقترحة.</p>
+          <a href="plan.html#menu" data-en="Full menu and opening plan (AR)">المنيو الكامل وخطة الافتتاح <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="facts" aria-label="المشروع بالأرقام" data-en-aria-label="Project figures">
       <dl class="container facts__list">
         <div class="fact" data-reveal>
-          <dt>مساحة المحل الصافية، بقياس المالك</dt>
-          <dd><span class="fact__value" lang="en">2.79 × 5.06</span> م</dd>
+          <dt data-en="Interior dimensions measured by the owner">مساحة المحل الصافية، بقياس المالك</dt>
+          <dd data-en="m"><span class="fact__value" lang="en">2.79 × 5.06</span> م</dd>
         </div>
         <div class="fact" data-reveal style="--d:80ms">
-          <dt>توزيعان للمطبخ، والمختار هو A</dt>
+          <dt data-en="Kitchen layouts, with A selected">توزيعان للمطبخ، والمختار هو A</dt>
           <dd><span class="fact__value" lang="en">A / B</span></dd>
         </div>
         <div class="fact" data-reveal style="--d:160ms">
-          <dt>نافذتان على الرصيف: للطلب وللاستلام</dt>
-          <dd><span class="fact__value" lang="en">2</span> نافذة</dd>
+          <dt data-en="Separate ordering and pickup">نافذتان على الرصيف: للطلب وللاستلام</dt>
+          <dd data-en="windows"><span class="fact__value" lang="en">2</span> نافذة</dd>
         </div>
         <div class="fact" data-reveal style="--d:240ms">
-          <dt>تصوّراً تصميمياً للمكان من الداخل والخارج</dt>
-          <dd><span class="fact__value" lang="en">11</span> مشهداً</dd>
+          <dt data-en="Interior and exterior concepts">تصوّراً تصميمياً للمكان من الداخل والخارج</dt>
+          <dd data-en="views"><span class="fact__value" lang="en">11</span> مشهداً</dd>
         </div>
       </dl>
     </div>
 
-    <!-- 01 Place -->
+    <!-- Place -->
     <section class="section section--place" id="place" aria-labelledby="place-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en" dir="ltr">01 — The place</span></p>
-          <h2 class="sec-head__title" id="place-title">تصوّر المكان</h2>
+          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en" dir="ltr">The place</span></p>
+          <h2 class="sec-head__title" id="place-title" data-en="Inside the space">تصوّر المكان</h2>
           <div class="sec-head__aside">
-            <p>من نافذة الطلب على الرصيف حتى خط التحضير في الداخل: مشاهد تُظهر الضوء والمواد وإيقاع العمل كما يقترحها التصميم.</p>
-            <p class="disclaimer"><span class="tag">تصوّرات تصميمية</span> مولّدة بالذكاء الاصطناعي من مشاهد النموذج؛ الواجهة محدّثة وفق صور الموقع الفعلي. ليست صوراً لمحل منفّذ.</p>
+            <p data-en="Follow an order from the pavement to the prep line. Stainless steel counters and white tile keep the narrow room bright.">من نافذة الطلب على الرصيف حتى خط التحضير في الداخل: مشاهد تُظهر الضوء والمواد وإيقاع العمل كما يقترحها التصميم.</p>
+            <p class="disclaimer" data-en="These AI-generated views draw on the model and site photographs. The shop is still in planning."><span class="tag" data-en="Concept renders">تصوّرات تصميمية</span> مولّدة بالذكاء الاصطناعي من مشاهد النموذج؛ الواجهة محدّثة وفق صور الموقع الفعلي. ليست صوراً لمحل منفّذ.</p>
           </div>
         </header>
 
@@ -136,60 +249,80 @@
           <figure class="shot shot--door" data-reveal>
             <a class="shot__media" href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/images/03-A-interior-from-door.png"
                data-lightbox="place" data-preview="assets/img/interior-door-1587.webp" data-title="من الباب"
-               data-caption="الممر والبرّادات وخط التحضير، وقاطع الحمّام في آخر المحل.">
+               data-caption="الممر والبرّادات وخط التحضير، وقاطع الحمّام في آخر المحل." data-en-title="From the entrance" data-en-caption="The central aisle passes the coolers and prep line to the partition at the back.">
               <img src="assets/img/interior-door-1000.webp"
                    srcset="assets/img/interior-door-640.webp 640w, assets/img/interior-door-1000.webp 1000w, assets/img/interior-door-1587.webp 1587w"
                    sizes="(min-width: 1000px) 62vw, 100vw" width="1587" height="991" loading="lazy" decoding="async"
-                   alt="تصوّر لداخل المطبخ من الباب: برّادات من الستانلس على اليسار، وخط تحضير مع خضار ملوّنة تحت غطاء زجاجي على اليمين، وجدران من البلاط الأبيض.">
+                   alt="تصوّر لداخل المطبخ من الباب: برّادات من الستانلس على اليسار، وخط تحضير مع خضار ملوّنة تحت غطاء زجاجي على اليمين، وجدران من البلاط الأبيض." data-en-alt="Stainless steel coolers on the left and a glass-covered prep counter on the right, viewed from the entrance.">
               <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
             </a>
-            <figcaption><span class="shot__no" lang="en">03</span><span class="shot__title">من الباب</span><span class="shot__desc">الممر، البرّادات وخط التحضير، والحمّام في الخلف.</span></figcaption>
+            <figcaption><span class="shot__no" lang="en">03</span><span class="shot__title" data-en="From the entrance">من الباب</span><span class="shot__desc" data-en="The main aisle runs between the coolers and prep line.">الممر، البرّادات وخط التحضير، والحمّام في الخلف.</span>
+              <a class="camera" href="easy-food-kitchen-package/model/viewer/viewer.html?view=interior_front"
+                 aria-label="من الباب، استكشف المشهد ثلاثي الأبعاد" data-en-aria-label="From the entrance in 3D" data-en="View in 3D">
+                <svg aria-hidden="true"><use href="#i-cube"/></svg>مشهد ثلاثي الأبعاد
+              </a>
+            </figcaption>
           </figure>
 
           <figure class="shot shot--back" data-reveal style="--d:90ms">
             <a class="shot__media" href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/images/04-A-interior-from-back.png"
                data-lightbox="place" data-preview="assets/img/interior-back-1587.webp" data-title="باتجاه الواجهة"
-               data-caption="الزاوية المعاكسة من منطقة التحضير الخلفية نحو نافذة الخدمة والشارع.">
+               data-caption="الزاوية المعاكسة من منطقة التحضير الخلفية نحو نافذة الخدمة والشارع." data-en-title="Facing the street" data-en-caption="Looking back from the rear prep area toward the service window.">
               <img src="assets/img/interior-back-1000.webp"
                    srcset="assets/img/interior-back-640.webp 640w, assets/img/interior-back-1000.webp 1000w, assets/img/interior-back-1587.webp 1587w"
                    sizes="(min-width: 1000px) 900px, (min-width: 760px) 60vw, 90vw" width="1587" height="991" loading="lazy" decoding="async"
-                   alt="تصوّر من عمق المطبخ نحو الواجهة: شوّاية وحفظ ساخن على اليسار، برّادان على اليمين، ونافذة تطل على الشارع.">
+                   alt="تصوّر من عمق المطبخ نحو الواجهة: شوّاية وحفظ ساخن على اليسار، برّادان على اليمين، ونافذة تطل على الشارع." data-en-alt="A grill and hot holding units on the left, refrigerators on the right and a window to the street.">
               <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
             </a>
-            <figcaption><span class="shot__no" lang="en">04</span><span class="shot__title">باتجاه الواجهة</span><span class="shot__desc">من التحضير الخلفي نحو نافذة الخدمة.</span></figcaption>
+            <figcaption><span class="shot__no" lang="en">04</span><span class="shot__title" data-en="Facing the street">باتجاه الواجهة</span><span class="shot__desc" data-en="The view from the rear prep area.">من التحضير الخلفي نحو نافذة الخدمة.</span>
+              <a class="camera" href="easy-food-kitchen-package/model/viewer/viewer.html?view=interior_back"
+                 aria-label="باتجاه الواجهة، استكشف المشهد ثلاثي الأبعاد" data-en-aria-label="Facing the street in 3D" data-en="View in 3D">
+                <svg aria-hidden="true"><use href="#i-cube"/></svg>مشهد ثلاثي الأبعاد
+              </a>
+            </figcaption>
           </figure>
 
           <figure class="shot shot--equip" data-reveal>
             <a class="shot__media" href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/images/09-A-equipment-detail.png"
                data-lightbox="place" data-preview="assets/img/equipment-1586.webp" data-title="تفاصيل التجهيزات"
-               data-caption="برّاد التحضير، أسطح العمل، الحفظ الساخن وأجهزة الطبخ من الستانلس المصقول.">
+               data-caption="برّاد التحضير، أسطح العمل، الحفظ الساخن وأجهزة الطبخ من الستانلس المصقول." data-en-title="Prep counter" data-en-caption="A refrigerated prep station, steel worktops and cooking equipment.">
               <img src="assets/img/equipment-1000.webp"
                    srcset="assets/img/equipment-640.webp 640w, assets/img/equipment-1000.webp 1000w, assets/img/equipment-1586.webp 1586w"
                    sizes="(min-width: 1000px) 640px, (min-width: 760px) 60vw, 90vw" width="1586" height="992" loading="lazy" decoding="async"
-                   alt="تفصيل لخط التحضير: أوعية خيار وملفوف أحمر وذرة وبندورة وخس تحت حاجز زجاجي، فوق خزائن من الستانلس.">
+                   alt="تفصيل لخط التحضير: أوعية خيار وملفوف أحمر وذرة وبندورة وخس تحت حاجز زجاجي، فوق خزائن من الستانلس." data-en-alt="Cucumber, red cabbage, corn, tomato and lettuce behind glass above steel cabinets.">
               <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
             </a>
-            <figcaption><span class="shot__no" lang="en">09</span><span class="shot__title">تفاصيل التجهيزات</span><span class="shot__desc">التحضير البارد والحفظ الساخن والطبخ.</span></figcaption>
+            <figcaption><span class="shot__no" lang="en">09</span><span class="shot__title" data-en="Prep counter">تفاصيل التجهيزات</span><span class="shot__desc" data-en="Cold prep, hot holding and cooking.">التحضير البارد والحفظ الساخن والطبخ.</span>
+              <a class="camera" href="easy-food-kitchen-package/model/viewer/viewer.html?view=equipment"
+                 aria-label="تفاصيل التجهيزات، استكشف المشهد ثلاثي الأبعاد" data-en-aria-label="Prep counter in 3D" data-en="View in 3D">
+                <svg aria-hidden="true"><use href="#i-cube"/></svg>مشهد ثلاثي الأبعاد
+              </a>
+            </figcaption>
           </figure>
 
           <figure class="shot shot--top" data-reveal style="--d:90ms">
             <a class="shot__media" href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/images/02-A-top-down-cutaway.png"
                data-lightbox="place" data-preview="assets/img/topdown-1585.webp" data-title="المسقط العلوي"
-               data-caption="المحل كاملاً من الأعلى مع ثلاثة مواقع عمل؛ الشارع على يمين الصورة.">
+               data-caption="المحل كاملاً من الأعلى مع ثلاثة مواقع عمل؛ الشارع على يمين الصورة." data-en-title="Overhead view" data-en-caption="The full shop with three workstations and the street at right.">
               <img src="assets/img/topdown-1000.webp"
                    srcset="assets/img/topdown-640.webp 640w, assets/img/topdown-1000.webp 1000w, assets/img/topdown-1585.webp 1585w"
                    sizes="(min-width: 1000px) 42vw, 100vw" width="1585" height="992" loading="lazy" decoding="async"
-                   alt="منظر علوي للمحل كاملاً: ثلاثة عاملين بمرايل خضراء أمام خط الطبخ والتحضير، الحمّام في الزاوية، والواجهة الخضراء على الرصيف.">
+                   alt="منظر علوي للمحل كاملاً: ثلاثة عاملين بمرايل خضراء أمام خط الطبخ والتحضير، الحمّام في الزاوية، والواجهة الخضراء على الرصيف." data-en-alt="Three staff at the cooking and prep stations with the service windows to the right.">
               <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
             </a>
-            <figcaption><span class="shot__no" lang="en">02</span><span class="shot__title">المسقط العلوي</span><span class="shot__desc">المساحة كاملة، والشارع إلى اليمين.</span></figcaption>
+            <figcaption><span class="shot__no" lang="en">02</span><span class="shot__title" data-en="Overhead view">المسقط العلوي</span><span class="shot__desc" data-en="The whole footprint, with the street on the right.">المساحة كاملة، والشارع إلى اليمين.</span>
+              <a class="camera" href="easy-food-kitchen-package/model/viewer/viewer.html?view=top"
+                 aria-label="المسقط العلوي، استكشف المشهد ثلاثي الأبعاد" data-en-aria-label="Overhead view in 3D" data-en="View in 3D">
+                <svg aria-hidden="true"><use href="#i-cube"/></svg>مشهد ثلاثي الأبعاد
+              </a>
+            </figcaption>
           </figure>
 
           <a class="mosaic__more" href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/index.html" data-reveal style="--d:180ms">
             <span class="mosaic__more-count" lang="en">11</span>
-            <span class="mosaic__more-title">المعرض الكامل للتصوّرات</span>
-            <span class="mosaic__more-text">تسعة مشاهد للتوزيع A ومشهدان للبديل B، مع مرجع النموذج لكل صورة.</span>
-            <span class="mosaic__more-go">افتح المعرض <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            <span class="mosaic__more-title" data-en="All concept views">المعرض الكامل للتصوّرات</span>
+            <span class="mosaic__more-text" data-en="Nine views of layout A and two of B, each paired with its model reference.">تسعة مشاهد للتوزيع A ومشهدان للبديل B، مع مرجع النموذج لكل صورة.</span>
+            <span class="mosaic__more-go" data-en="Open gallery">افتح المعرض <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
         </div>
       </div>
@@ -199,60 +332,60 @@
     <section class="section section--kitchen" id="kitchen" aria-labelledby="kitchen-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en" dir="ltr">02 — Kitchen &amp; layouts</span></p>
-          <h2 class="sec-head__title" id="kitchen-title">المطبخ والمخططات</h2>
+          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en" dir="ltr">Kitchen &amp; layouts</span></p>
+          <h2 class="sec-head__title" id="kitchen-title" data-en="Two ways to fit 14 m²">المطبخ والمخططات</h2>
           <div class="sec-head__aside">
-            <p>توزيعتان على مساحة <span dir="ltr">2.79 × 5.06</span> م تحافظان على الحمّام الخلفي. ابدأ بالنموذج التفاعلي، ثم راجع المساقط كاملة كوثائق قابلة للتكبير.</p>
+            <p data-en="Both options retain the rear restroom. Compare their workstations in 3D or zoom into the dimensioned drawings.">توزيعتان على مساحة 2.79 × 5.06 م تحافظان على الحمّام الخلفي. ابدأ بالنموذج التفاعلي، ثم راجع المساقط كاملة كوثائق قابلة للتكبير.</p>
           </div>
         </header>
 
         <div class="viewer-card" data-reveal>
-          <a class="viewer-card__poster" href="easy-food-kitchen-package/model/viewer/viewer.html" aria-label="افتح نموذج المطبخ ثلاثي الأبعاد، التوزيع A">
+          <a class="viewer-card__poster" href="easy-food-kitchen-package/model/viewer/viewer.html" aria-label="افتح نموذج المطبخ ثلاثي الأبعاد، التوزيع A" data-en-aria-label="Open layout A in 3D">
             <img src="assets/img/cutaway-1000.webp"
                  srcset="assets/img/cutaway-640.webp 640w, assets/img/cutaway-1000.webp 1000w, assets/img/cutaway-1587.webp 1587w"
                  sizes="(min-width: 1000px) 58vw, 100vw" width="1587" height="991" loading="lazy" decoding="async" alt="">
-            <span class="viewer-card__play"><svg aria-hidden="true"><use href="#i-cube"/></svg>افتح النموذج</span>
+            <span class="viewer-card__play" data-en="Open the model"><svg aria-hidden="true"><use href="#i-cube"/></svg>افتح النموذج</span>
           </a>
           <div class="viewer-card__body">
             <p class="label" lang="en">Interactive 3D model</p>
-            <h3 class="viewer-card__title">تجوّل في المطبخ من كل زاوية.</h3>
-            <p>دوّر النموذج، وبدّل بين المناظير والطبقات، وانتقل بين التوزيعتين A&nbsp;و&nbsp;B، بتسميات عربية أو إنكليزية.</p>
+            <h3 class="viewer-card__title" data-en="Walk through the kitchen.">تجوّل في المطبخ من كل زاوية.</h3>
+            <p data-en="Rotate the model, switch cameras and toggle layers. Compare layouts A and B with English or Arabic labels.">دوّر النموذج، وبدّل بين المناظير والطبقات، وانتقل بين التوزيعتين A&nbsp;و&nbsp;B، بتسميات عربية أو إنكليزية.</p>
             <div class="viewer-card__actions">
-              <a class="btn btn--lime" href="easy-food-kitchen-package/model/viewer/viewer.html"><svg class="btn__icon" aria-hidden="true"><use href="#i-cube"/></svg>افتح العارض · التوزيع A</a>
-              <a class="btn btn--line-light" href="easy-food-kitchen-package/model/viewer/viewer.html?m=B">التوزيع B في العارض</a>
+              <a class="btn btn--lime" href="easy-food-kitchen-package/model/viewer/viewer.html" data-en="Open layout A"><svg class="btn__icon" aria-hidden="true"><use href="#i-cube"/></svg>افتح العارض · التوزيع A</a>
+              <a class="btn btn--line-light" href="easy-food-kitchen-package/model/viewer/viewer.html?m=B" data-en="Open layout B">التوزيع B في العارض</a>
             </div>
             <ul class="viewer-card__meta">
-              <li>يعمل في المتصفح دون تثبيت</li>
-              <li><a href="easy-food-kitchen-package/model/viewer/viewer-offline.html" download>نزّل العارض دون اتصال <svg aria-hidden="true"><use href="#i-down"/></svg></a></li>
-              <li><a href="easy-food-kitchen-package/model/viewer/viewer.html?lang=en" lang="en" dir="ltr">3D viewer in English <svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li data-en="Runs in your browser">يعمل في المتصفح دون تثبيت</li>
+              <li><a href="easy-food-kitchen-package/model/viewer/viewer-offline.html" download data-en="Get the offline viewer">نزّل العارض دون اتصال <svg aria-hidden="true"><use href="#i-down"/></svg></a></li>
+              <li><a href="easy-food-kitchen-package/model/viewer/viewer.html?lang=en" data-viewer-language lang="en" dir="ltr">3D viewer in English <svg aria-hidden="true"><use href="#i-out"/></svg></a></li>
             </ul>
           </div>
         </div>
 
         <div class="sheets">
           <div class="sheets__head" data-reveal>
-            <h3 class="sheets__title">مجموعة المخططات</h3>
-            <p>افتح أي ورقة لتراها كاملة، ثم كبّرها لقراءة المقاسات.</p>
+            <h3 class="sheets__title" data-en="Floor plans and details">مجموعة المخططات</h3>
+            <p data-en="Open a drawing and zoom in to read its dimensions.">افتح أي ورقة لتراها كاملة، ثم كبّرها لقراءة المقاسات.</p>
           </div>
 
           <article class="sheet sheet--a" data-reveal>
             <a class="sheet__paper" href="easy-food-kitchen-package/plans/layout-A.png" data-lightbox="sheets" data-doc
                data-preview="assets/img/plan-a-1200.webp" data-title="K-01 · المسقط الأفقي للتوزيع A"
                data-caption="التوزيع المختار: خط من الخلف إلى الأمام، الحمّام الخلفي محفوظ. مخطط تصوّري وليس مخططاً تنفيذياً."
-               aria-label="معاينة المسقط الأفقي للتوزيع A">
+               aria-label="معاينة المسقط الأفقي للتوزيع A" data-en-title="K-01 · Floor plan A" data-en-caption="The selected layout runs from back to front and retains the rear restroom. Preliminary study only." data-en-aria-label="Preview floor plan A">
               <img src="assets/img/plan-a-700.webp" srcset="assets/img/plan-a-700.webp 700w, assets/img/plan-a-1200.webp 1200w"
                    sizes="(min-width: 1000px) 34vw, (min-width: 760px) 46vw, 92vw" width="1200" height="1359" loading="lazy" decoding="async"
-                   alt="المسقط الأفقي للتوزيع A بمقاسات المحل ومفتاح التجهيزات E01 إلى E20.">
-              <span class="sheet__open"><svg aria-hidden="true"><use href="#i-zoom"/></svg>معاينة</span>
+                   alt="المسقط الأفقي للتوزيع A بمقاسات المحل ومفتاح التجهيزات E01 إلى E20." data-en-alt="Floor plan A with dimensions and an equipment key from E01 to E20.">
+              <span class="sheet__open" data-en="Preview"><svg aria-hidden="true"><use href="#i-zoom"/></svg>معاينة</span>
             </a>
             <div class="sheet__info">
-              <p class="sheet__meta"><span lang="en" dir="ltr">K-01 · Plan · EN labels</span><span class="tag tag--lime">المختار</span></p>
-              <h4 class="sheet__title">التوزيع A: خط من الخلف إلى الأمام</h4>
-              <p>تبريد وغسيل على اليسار، وطبخ وتجميع على اليمين، ونافذتان للطلب والاستلام. الممر الرئيسي 1.39&nbsp;م.</p>
+              <p class="sheet__meta"><span lang="en" dir="ltr">K-01 · Plan · EN labels</span><span class="tag tag--lime" data-en="Selected">المختار</span></p>
+              <h4 class="sheet__title" data-en="A · Back-to-front service">التوزيع A: خط من الخلف إلى الأمام</h4>
+              <p data-en="Coolers and washing on the left, cooking and assembly on the right. A 1.39 m aisle leads to separate order and pickup windows.">تبريد وغسيل على اليسار، وطبخ وتجميع على اليمين، ونافذتان للطلب والاستلام. الممر الرئيسي 1.39&nbsp;م.</p>
               <ul class="sheet__links">
-                <li><a href="easy-food-kitchen-package/plans/layout-A.svg">المخطط <span lang="en">SVG</span></a></li>
-                <li><a href="easy-food-kitchen-package/model/viewer/viewer.html">في العارض</a></li>
-                <li><a href="easy-food-kitchen-package/model/easy-food-kitchen-A.glb" download>تحميل <span lang="en">GLB</span></a></li>
+                <li><a href="easy-food-kitchen-package/plans/layout-A.svg" data-en="Plan">المخطط <span lang="en">SVG</span></a></li>
+                <li><a href="easy-food-kitchen-package/model/viewer/viewer.html" data-en="View in 3D">في العارض</a></li>
+                <li><a href="easy-food-kitchen-package/model/easy-food-kitchen-A.glb" download data-en="Download">تحميل <span lang="en">GLB</span></a></li>
               </ul>
             </div>
           </article>
@@ -261,20 +394,20 @@
             <a class="sheet__paper" href="easy-food-kitchen-package/plans/layout-B.png" data-lightbox="sheets" data-doc
                data-preview="assets/img/plan-b-1200.webp" data-title="K-02 · المسقط الأفقي للتوزيع B"
                data-caption="التوزيع البديل: الطبخ في المقدمة ونافذة تسليم واحدة، مع الحمّام نفسه. مخطط تصوّري وليس مخططاً تنفيذياً."
-               aria-label="معاينة المسقط الأفقي للتوزيع B">
+               aria-label="معاينة المسقط الأفقي للتوزيع B" data-en-title="K-02 · Floor plan B" data-en-caption="The alternative places cooking at the front with a single service window and the same restroom. Preliminary study only." data-en-aria-label="Preview floor plan B">
               <img src="assets/img/plan-b-700.webp" srcset="assets/img/plan-b-700.webp 700w, assets/img/plan-b-1200.webp 1200w"
                    sizes="(min-width: 1000px) 27vw, (min-width: 760px) 46vw, 92vw" width="1200" height="1359" loading="lazy" decoding="async"
-                   alt="المسقط الأفقي للتوزيع B بمقاسات المحل ومفتاح التجهيزات.">
-              <span class="sheet__open"><svg aria-hidden="true"><use href="#i-zoom"/></svg>معاينة</span>
+                   alt="المسقط الأفقي للتوزيع B بمقاسات المحل ومفتاح التجهيزات." data-en-alt="Floor plan B with dimensions and equipment key.">
+              <span class="sheet__open" data-en="Preview"><svg aria-hidden="true"><use href="#i-zoom"/></svg>معاينة</span>
             </a>
             <div class="sheet__info">
-              <p class="sheet__meta"><span lang="en" dir="ltr">K-02 · Plan · EN labels</span><span class="tag">بديل</span></p>
-              <h4 class="sheet__title">التوزيع B: الطبخ في المقدمة</h4>
-              <p>نفس الحمّام ومجموعة الغسيل والتبريد، والتجميع في الوسط، ونافذة تسليم واحدة.</p>
+              <p class="sheet__meta"><span lang="en" dir="ltr">K-02 · Plan · EN labels</span><span class="tag" data-en="Alternative">بديل</span></p>
+              <h4 class="sheet__title" data-en="B · Cooking at the front">التوزيع B: الطبخ في المقدمة</h4>
+              <p data-en="The coolers, washing area and restroom stay in place. Assembly moves to the centre, with a single service window.">نفس الحمّام ومجموعة الغسيل والتبريد، والتجميع في الوسط، ونافذة تسليم واحدة.</p>
               <ul class="sheet__links">
-                <li><a href="easy-food-kitchen-package/plans/layout-B.svg">المخطط <span lang="en">SVG</span></a></li>
-                <li><a href="easy-food-kitchen-package/model/viewer/viewer.html?m=B">في العارض</a></li>
-                <li><a href="easy-food-kitchen-package/model/easy-food-kitchen-B.glb" download>تحميل <span lang="en">GLB</span></a></li>
+                <li><a href="easy-food-kitchen-package/plans/layout-B.svg" data-en="Plan">المخطط <span lang="en">SVG</span></a></li>
+                <li><a href="easy-food-kitchen-package/model/viewer/viewer.html?m=B" data-en="View in 3D">في العارض</a></li>
+                <li><a href="easy-food-kitchen-package/model/easy-food-kitchen-B.glb" download data-en="Download">تحميل <span lang="en">GLB</span></a></li>
               </ul>
             </div>
           </article>
@@ -284,81 +417,81 @@
               <a class="sheet__paper" href="easy-food-kitchen-package/renders/ar/06-A-staff-and-food-flow.png" data-lightbox="sheets" data-doc
                  data-preview="assets/img/flow-a-1000.webp" data-title="K-03 · مسار العمل والطعام في A"
                  data-caption="مواقع العاملين الثلاثة، ومسار المواد الخام ثم الطعام الجاهز حتى التسليم."
-                 aria-label="معاينة مسار العمل والطعام في التوزيع A">
+                 aria-label="معاينة مسار العمل والطعام في التوزيع A" data-en-title="K-03 · Staff and food flow in A" data-en-caption="Three workstations and the route from incoming supplies to handoff." data-en-aria-label="Preview the workflow in layout A">
                 <img src="assets/img/flow-a-640.webp" srcset="assets/img/flow-a-640.webp 640w, assets/img/flow-a-1000.webp 1000w"
                      sizes="(min-width: 1000px) 22vw, (min-width: 760px) 46vw, 92vw" width="1000" height="625" loading="lazy" decoding="async"
-                     alt="منظور للمطبخ يوضّح ثمانية مراحل من الاستلام والتخزين حتى التعبئة والتسليم.">
+                     alt="منظور للمطبخ يوضّح ثمانية مراحل من الاستلام والتخزين حتى التعبئة والتسليم." data-en-alt="Eight stages from receiving supplies to packaging and pickup.">
               </a>
               <div class="sheet__info">
                 <p class="sheet__meta"><span lang="en" dir="ltr">K-03 · Flow</span></p>
-                <h4 class="sheet__title">مسار العمل والطعام</h4>
+                <h4 class="sheet__title" data-en="Staff and food flow">مسار العمل والطعام</h4>
               </div>
             </article>
             <article class="sheet sheet--mini" data-reveal style="--d:220ms">
               <a class="sheet__paper" href="easy-food-kitchen-package/renders/ar/11-A-retained-wc-accordion.png" data-lightbox="sheets" data-doc
                  data-preview="assets/img/wc-a-1000.webp" data-title="K-04 · الحمّام المحفوظ وباب الأكورديون"
                  data-caption="مقاس الحمّام 1.20 × 1.60 م افتراضي، وممر الوصول إليه 0.89 م لشخص واحد."
-                 aria-label="معاينة الحمّام المحفوظ وباب الأكورديون">
+                 aria-label="معاينة الحمّام المحفوظ وباب الأكورديون" data-en-title="K-04 · Restroom and folding door" data-en-caption="The assumed restroom footprint is 1.20 × 1.60 m with a 0.89 m approach." data-en-aria-label="Preview restroom access">
                 <img src="assets/img/wc-a-640.webp" srcset="assets/img/wc-a-640.webp 640w, assets/img/wc-a-1000.webp 1000w"
                      sizes="(min-width: 1000px) 22vw, (min-width: 760px) 46vw, 92vw" width="1000" height="625" loading="lazy" decoding="async"
-                     alt="منظور للزاوية الخلفية: الحمّام المحفوظ بباب أكورديون، والمجلى والبرّادات بجانبه.">
+                     alt="منظور للزاوية الخلفية: الحمّام المحفوظ بباب أكورديون، والمجلى والبرّادات بجانبه." data-en-alt="The retained restroom at the rear beside the sink and refrigerators.">
               </a>
               <div class="sheet__info">
                 <p class="sheet__meta"><span lang="en" dir="ltr">K-04 · Detail</span></p>
-                <h4 class="sheet__title">الحمّام وباب الأكورديون</h4>
+                <h4 class="sheet__title" data-en="Restroom and folding door">الحمّام وباب الأكورديون</h4>
               </div>
             </article>
           </div>
         </div>
 
-        <p class="note" data-reveal><strong>تصوّر أولي.</strong> المخططات والنموذج ليست مخططات تنفيذية. مقاسات المحل قياس هاتف من المالك؛ مقاس الحمّام والسقف ونقاط الخدمات افتراضية وتحتاج قياساً موقعياً قبل التنفيذ.</p>
+        <p class="note" data-reveal data-en="The owner measured the space by phone. Verify dimensions, ceiling height, restroom and utility connections on site before preparing construction drawings."><strong data-en="Concept study only.">تصوّر أولي.</strong> المخططات والنموذج ليست مخططات تنفيذية. مقاسات المحل قياس هاتف من المالك؛ مقاس الحمّام والسقف ونقاط الخدمات افتراضية وتحتاج قياساً موقعياً قبل التنفيذ.</p>
       </div>
     </section>
 
     <!-- Transition: cream to forest -->
-    <figure class="feast" aria-label="تصوّر لأطباق إيزي فود">
+    <figure class="feast" aria-label="تصوّر لأطباق إيزي فود" data-en-aria-label="Easy Food menu concept">
       <img src="assets/img/food-1000.webp"
            srcset="assets/img/food-640.webp 640w, assets/img/food-1000.webp 1000w, assets/img/food-1536.webp 1536w"
            sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async"
-           alt="تصوّر لأطباق الهوية: صحن رز مع دجاج مشوي وسلطة، وسلطة مع شرائح لحم، وراب دجاج على منديل ليموني فوق طاولة خضراء.">
+           alt="تصوّر لأطباق الهوية: صحن رز مع دجاج مشوي وسلطة، وسلطة مع شرائح لحم، وراب دجاج على منديل ليموني فوق طاولة خضراء." data-en-alt="A chicken rice bowl, beef salad and chicken wrap on a lime napkin against a green table.">
     </figure>
 
     <!-- 03 Identity -->
     <section class="section section--identity on-dark" id="identity" aria-labelledby="identity-title">
       <div class="container identity">
         <header class="sec-head sec-head--stack identity__head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en" dir="ltr">03 — Visual identity</span></p>
-          <h2 class="sec-head__title" id="identity-title">الهوية البصرية</h2>
-          <p class="sec-head__text">الشعار بعلاماته المائلة الثلاث، أخضر الغابة واللمسة الليمونية، وخطّا Cairo و Manrope؛ مطبّقة على التغليف والواجهة والزي والسوشال.</p>
+          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en" dir="ltr">Visual identity</span></p>
+          <h2 class="sec-head__title" id="identity-title" data-en="Brand identity">الهوية البصرية</h2>
+          <p class="sec-head__text" data-en="Three slashes tie the bags, storefront and uniforms together. Forest green anchors the identity, with lime accents and a type pairing of Cairo and Manrope.">الشعار بعلاماته المائلة الثلاث، أخضر الغابة واللمسة الليمونية، وخطّا Cairo و Manrope؛ مطبّقة على التغليف والواجهة والزي والسوشال.</p>
         </header>
 
         <div class="identity__show">
-          <p class="slogan" lang="en" dir="ltr" data-reveal><span>Eat smart.</span> <span class="slogan__accent">Live easy.</span></p>
+          <p class="slogan" lang="en" dir="ltr" data-reveal><span>Good food.</span> <span class="slogan__accent">On repeat.</span></p>
           <figure class="board" data-reveal>
             <a class="board__media" href="easy-food-identity-v2-green/generated/easy-food-brandboard.png" data-lightbox="identity"
                data-preview="assets/img/brandboard-1536.webp" data-title="لوحة الهوية الخضراء"
                data-caption="الشعار والألوان والخطوط، مع تطبيقات تصوّرية على التغليف والواجهة والزي وقوالب السوشال."
-               aria-label="تكبير لوحة الهوية الخضراء">
+               aria-label="تكبير لوحة الهوية الخضراء" data-en-title="Green identity board" data-en-caption="The logo, colours and type applied to packaging, signage, uniforms and social posts." data-en-aria-label="Enlarge the brand board">
               <img src="assets/img/brandboard-1000.webp"
                    srcset="assets/img/brandboard-640.webp 640w, assets/img/brandboard-1000.webp 1000w, assets/img/brandboard-1536.webp 1536w"
                    sizes="(min-width: 1000px) 60vw, 100vw" width="1536" height="1024" loading="lazy" decoding="async"
-                   alt="لوحة هوية إيزي فود: الشعار مع Eat smart. Live easy.، واجهة المحل، أصناف Easy Rice و Easy Wrap و Easy Salad، علبة وكيس وأطباق بالأخضر والليموني، الألوان والخطوط، قمصان ومريلة، وثلاثة منشورات Good food. On repeat.">
+                   alt="لوحة هوية إيزي فود: الشعار مع Eat smart. Live easy.، واجهة المحل، أصناف Easy Rice و Easy Wrap و Easy Salad، علبة وكيس وأطباق بالأخضر والليموني، الألوان والخطوط، قمصان ومريلة، وثلاثة منشورات Good food. On repeat." data-en-alt="Easy Food board with the logo, storefront, menu, packaging, uniforms, colours, type and social examples.">
               <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
             </a>
-            <figcaption>لوحة الهوية · <span lang="en">Easy Rice · Easy Wrap · Easy Salad</span></figcaption>
+            <figcaption data-en="Identity board ·">لوحة الهوية · <span lang="en">Easy Rice · Easy Wrap · Easy Salad</span></figcaption>
           </figure>
         </div>
 
         <div class="identity__details">
-          <ul class="swatches" aria-label="ألوان الهوية" data-reveal>
-            <li class="swatch" style="--c:#146B45"><span class="swatch__chip"></span><span class="swatch__name">أخضر الغابة</span><span class="swatch__hex" lang="en">#146B45</span></li>
-            <li class="swatch" style="--c:#DDF45B"><span class="swatch__chip"></span><span class="swatch__name">ليموني</span><span class="swatch__hex" lang="en">#DDF45B</span></li>
-            <li class="swatch" style="--c:#FFF8EA"><span class="swatch__chip"></span><span class="swatch__name">كريمي</span><span class="swatch__hex" lang="en">#FFF8EA</span></li>
-            <li class="swatch" style="--c:#17251C"><span class="swatch__chip"></span><span class="swatch__name">حبر</span><span class="swatch__hex" lang="en">#17251C</span></li>
+          <ul class="swatches" aria-label="ألوان الهوية" data-reveal data-en-aria-label="Brand colours">
+            <li class="swatch" style="--c:#146B45"><span class="swatch__chip"></span><span class="swatch__name" data-en="Forest">أخضر الغابة</span><span class="swatch__hex" lang="en">#146B45</span></li>
+            <li class="swatch" style="--c:#DDF45B"><span class="swatch__chip"></span><span class="swatch__name" data-en="Lime">ليموني</span><span class="swatch__hex" lang="en">#DDF45B</span></li>
+            <li class="swatch" style="--c:#FFF8EA"><span class="swatch__chip"></span><span class="swatch__name" data-en="Cream">كريمي</span><span class="swatch__hex" lang="en">#FFF8EA</span></li>
+            <li class="swatch" style="--c:#17251C"><span class="swatch__chip"></span><span class="swatch__name" data-en="Ink">حبر</span><span class="swatch__hex" lang="en">#17251C</span></li>
           </ul>
 
           <div class="type-spec" data-reveal>
-            <p class="type-spec__row"><span class="type-spec__sample">أكلك الصحي</span><span class="type-spec__name" lang="en">Cairo · Arabic</span></p>
+            <p class="type-spec__row"><span class="type-spec__sample" lang="ar" dir="rtl">أكلك الصحي</span><span class="type-spec__name" lang="en">Cairo · Arabic</span></p>
             <p class="type-spec__row"><span class="type-spec__sample" lang="en" dir="ltr">Good food. On repeat.</span><span class="type-spec__name" lang="en">Manrope · Latin</span></p>
           </div>
 
@@ -366,28 +499,28 @@
             <li>
               <a class="id-action id-action--primary" href="easy-food-identity-v2-green/index.html">
                 <span class="id-action__no" lang="en">01</span>
-                <span class="id-action__text"><span class="id-action__title">تصفّح الهوية</span><span class="id-action__meta">الشعارات والألوان والقوالب في صفحة واحدة</span></span>
+                <span class="id-action__text"><span class="id-action__title" data-en="Explore the brand">تصفّح الهوية</span><span class="id-action__meta" data-en="Logos, colours and editable templates">الشعارات والألوان والقوالب في صفحة واحدة</span></span>
                 <svg class="id-action__icon" aria-hidden="true"><use href="#i-arrow"/></svg>
               </a>
             </li>
             <li>
               <a class="id-action" href="easy-food-identity-v2-green/docs/brand-guide.pdf">
                 <span class="id-action__no" lang="en">02</span>
-                <span class="id-action__text"><span class="id-action__title">دليل الهوية</span><span class="id-action__meta"><span lang="en">PDF · 6.7 MB</span> · 10 صفحات</span></span>
+                <span class="id-action__text"><span class="id-action__title" data-en="Brand guide">دليل الهوية</span><span class="id-action__meta" data-en="· 10 pages"><span lang="en">PDF · 6.7 MB</span> · 10 صفحات</span></span>
                 <svg class="id-action__icon" aria-hidden="true"><use href="#i-out"/></svg>
               </a>
             </li>
             <li>
               <a class="id-action" href="Easy-Food-Identity-v2-Green.zip" download>
                 <span class="id-action__no" lang="en">03</span>
-                <span class="id-action__text"><span class="id-action__title">حزمة الهوية الخضراء</span><span class="id-action__meta"><span lang="en">ZIP · 11.6 MB</span> · شعارات وخطوط وقوالب</span></span>
+                <span class="id-action__text"><span class="id-action__title" data-en="Green identity kit">حزمة الهوية الخضراء</span><span class="id-action__meta" data-en="· Logos, fonts and templates"><span lang="en">ZIP · 11.6 MB</span> · شعارات وخطوط وقوالب</span></span>
                 <svg class="id-action__icon" aria-hidden="true"><use href="#i-down"/></svg>
               </a>
             </li>
           </ol>
         </div>
 
-        <p class="note note--light identity__note" data-reveal>تطبيقات الهوية وصور الطعام تصوّرات للعرض؛ تُراجع المقاسات ومواصفات الطباعة مع المورد قبل الإنتاج.</p>
+        <p class="note note--light identity__note" data-reveal data-en="The applications and food images are concepts. Confirm dimensions and print specifications with the supplier before production.">تطبيقات الهوية وصور الطعام تصوّرات للعرض؛ تُراجع المقاسات ومواصفات الطباعة مع المورد قبل الإنتاج.</p>
       </div>
     </section>
 
@@ -395,58 +528,58 @@
     <section class="section section--files" id="files" aria-labelledby="files-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en" dir="ltr">04 — Files &amp; studies</span></p>
-          <h2 class="sec-head__title" id="files-title">مكتبة الملفات</h2>
+          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en" dir="ltr">Files &amp; studies</span></p>
+          <h2 class="sec-head__title" id="files-title" data-en="Project library">مكتبة الملفات</h2>
           <div class="sec-head__aside">
-            <p>كل ما يلزم لمراجعة المشروع أو مشاركته: النماذج والمخططات والهوية والدراسات المكتوبة، مرتّبة حسب الموضوع.</p>
+            <p data-en="Explore the models, drawings, brand files and design studies.">كل ما يلزم لمراجعة المشروع أو مشاركته: النماذج والمخططات والهوية والدراسات المكتوبة، مرتّبة حسب الموضوع.</p>
           </div>
         </header>
 
         <div class="library">
           <section class="shelf" aria-labelledby="shelf-model" data-reveal>
-            <header class="shelf__head"><span class="shelf__key" lang="en">A</span><h3 id="shelf-model">النموذج ثلاثي الأبعاد</h3></header>
+            <header class="shelf__head"><span class="shelf__key" lang="en">A</span><h3 id="shelf-model" data-en="3D models">النموذج ثلاثي الأبعاد</h3></header>
             <ul class="files">
-              <li><a class="file" href="easy-food-kitchen-package/model/viewer/viewer.html"><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title">العارض التفاعلي</span><span class="file__desc">يحمّل المخطط المختار عند فتحه</span></span><span class="file__size">أونلاين</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-              <li><a class="file" href="easy-food-kitchen-package/model/viewer/viewer.html?lang=en"><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title" lang="en" dir="ltr">3D viewer in English</span><span class="file__desc">العارض عبر الإنترنت بتسميات إنكليزية</span></span><span class="file__size">أونلاين</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-              <li><a class="file" href="easy-food-kitchen-package/model/viewer/viewer-offline.html" download><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title">العارض دون اتصال</span><span class="file__desc">نزّل هذا الملف لفتح المخططين A و B بدون إنترنت</span></span><span class="file__size" lang="en">23 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-              <li><a class="file" href="easy-food-kitchen-package/model/easy-food-kitchen-A.glb" download><span class="file__type" lang="en">GLB</span><span class="file__body"><span class="file__title">نموذج التوزيع A</span><span class="file__desc">المختار · يفتح في Blender وأي عارض glTF</span></span><span class="file__size" lang="en">8.3 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-              <li><a class="file" href="easy-food-kitchen-package/model/easy-food-kitchen-B.glb" download><span class="file__type" lang="en">GLB</span><span class="file__body"><span class="file__title">نموذج التوزيع B</span><span class="file__desc">البديل</span></span><span class="file__size" lang="en">7.8 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-              <li><a class="file" href="https://github.com/amerkallajo/easy-food/tree/main/easy-food-kitchen-package/model"><span class="file__type" lang="en">OBJ</span><span class="file__body"><span class="file__title">ملفات OBJ ومصدر النموذج</span><span class="file__desc">للتحرير في Blender و SketchUp، على GitHub</span></span><span class="file__size" lang="en">GitHub</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="easy-food-kitchen-package/model/viewer/viewer.html" data-viewer-language><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title" data-en="3D viewer in Arabic">العارض التفاعلي</span><span class="file__desc" data-en="Viewer with Arabic labels">يحمّل المخطط المختار عند فتحه</span></span><span class="file__size" data-en="Online">أونلاين</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="file" href="easy-food-kitchen-package/model/viewer/viewer.html?lang=en" data-viewer-language><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title" lang="en" dir="ltr">3D viewer in English</span><span class="file__desc" data-en="Viewer with English labels">العارض عبر الإنترنت بتسميات إنكليزية</span></span><span class="file__size" data-en="Online">أونلاين</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="file" href="easy-food-kitchen-package/model/viewer/viewer-offline.html" download><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title" data-en="Offline viewer">العارض دون اتصال</span><span class="file__desc" data-en="Download both layouts in one file">نزّل هذا الملف لفتح المخططين A و B بدون إنترنت</span></span><span class="file__size" lang="en">23 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+              <li><a class="file" href="easy-food-kitchen-package/model/easy-food-kitchen-A.glb" download><span class="file__type" lang="en">GLB</span><span class="file__body"><span class="file__title" data-en="Layout A">نموذج التوزيع A</span><span class="file__desc" data-en="Selected · Opens in Blender or a glTF viewer">المختار · يفتح في Blender وأي عارض glTF</span></span><span class="file__size" lang="en">8.3 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+              <li><a class="file" href="easy-food-kitchen-package/model/easy-food-kitchen-B.glb" download><span class="file__type" lang="en">GLB</span><span class="file__body"><span class="file__title" data-en="Layout B">نموذج التوزيع B</span><span class="file__desc" data-en="Alternative">البديل</span></span><span class="file__size" lang="en">7.8 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+              <li><a class="file" href="https://github.com/amerkallajo/easy-food/tree/main/easy-food-kitchen-package/model"><span class="file__type" lang="en">OBJ</span><span class="file__body"><span class="file__title" data-en="OBJ and model source files">ملفات OBJ ومصدر النموذج</span><span class="file__desc" data-en="For editing in Blender and SketchUp">للتحرير في Blender و SketchUp، على GitHub</span></span><span class="file__size" lang="en">GitHub</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
             </ul>
           </section>
 
           <section class="shelf" aria-labelledby="shelf-plans" data-reveal style="--d:80ms">
-            <header class="shelf__head"><span class="shelf__key" lang="en">B</span><h3 id="shelf-plans">المخططات والتصوّرات</h3></header>
+            <header class="shelf__head"><span class="shelf__key" lang="en">B</span><h3 id="shelf-plans" data-en="Plans and renders">المخططات والتصوّرات</h3></header>
             <ul class="files">
-              <li><a class="file" href="easy-food-kitchen-package/plans/layout-A.svg"><span class="file__type" lang="en">SVG</span><span class="file__body"><span class="file__title">مسقط التوزيع A</span><span class="file__desc">بالمقاسات ومفتاح التجهيزات</span></span><span class="file__size" lang="en">21 KB</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="easy-food-kitchen-package/plans/layout-B.svg"><span class="file__type" lang="en">SVG</span><span class="file__body"><span class="file__title">مسقط التوزيع B</span><span class="file__desc">البديل بالمقاسات</span></span><span class="file__size" lang="en">17 KB</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/index.html"><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title">معرض التصوّرات التصميمية</span><span class="file__desc">11 مشهداً مع مراجع النموذج</span></span><span class="file__size" lang="en">11 views</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-              <li><a class="file" href="easy-food-kitchen-package/visualizations/Easy-Food-Photoreal-Views-2026-11-17.zip" download><span class="file__type" lang="en">ZIP</span><span class="file__body"><span class="file__title">حزمة التصوّرات</span><span class="file__desc">الصور بدقتها الكاملة والمراجع</span></span><span class="file__size" lang="en">31.9 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-              <li><a class="file" href="https://github.com/amerkallajo/easy-food/tree/main/easy-food-kitchen-package/renders"><span class="file__type" lang="en">PNG</span><span class="file__body"><span class="file__title">المناظير المرقّمة</span><span class="file__desc">11 منظوراً بالعربية والإنكليزية، على GitHub</span></span><span class="file__size" lang="en">GitHub</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="easy-food-kitchen-package/plans/layout-A.svg"><span class="file__type" lang="en">SVG</span><span class="file__body"><span class="file__title" data-en="Floor plan A">مسقط التوزيع A</span><span class="file__desc" data-en="Dimensions and equipment key">بالمقاسات ومفتاح التجهيزات</span></span><span class="file__size" lang="en">21 KB</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="easy-food-kitchen-package/plans/layout-B.svg"><span class="file__type" lang="en">SVG</span><span class="file__body"><span class="file__title" data-en="Floor plan B">مسقط التوزيع B</span><span class="file__desc" data-en="Alternative with dimensions">البديل بالمقاسات</span></span><span class="file__size" lang="en">17 KB</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/index.html"><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title" data-en="Concept gallery">معرض التصوّرات التصميمية</span><span class="file__desc" data-en="11 views with model references">11 مشهداً مع مراجع النموذج</span></span><span class="file__size" lang="en">11 views</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="file" href="easy-food-kitchen-package/visualizations/Easy-Food-Photoreal-Views-2026-11-17.zip" download><span class="file__type" lang="en">ZIP</span><span class="file__body"><span class="file__title" data-en="Render package">حزمة التصوّرات</span><span class="file__desc" data-en="Full-resolution images and references">الصور بدقتها الكاملة والمراجع</span></span><span class="file__size" lang="en">31.9 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+              <li><a class="file" href="https://github.com/amerkallajo/easy-food/tree/main/easy-food-kitchen-package/renders"><span class="file__type" lang="en">PNG</span><span class="file__body"><span class="file__title" data-en="Numbered views">المناظير المرقّمة</span><span class="file__desc" data-en="11 views in Arabic and English on GitHub">11 منظوراً بالعربية والإنكليزية، على GitHub</span></span><span class="file__size" lang="en">GitHub</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
             </ul>
           </section>
 
           <section class="shelf" aria-labelledby="shelf-identity" data-reveal>
-            <header class="shelf__head"><span class="shelf__key" lang="en">C</span><h3 id="shelf-identity">الهوية البصرية</h3></header>
+            <header class="shelf__head"><span class="shelf__key" lang="en">C</span><h3 id="shelf-identity" data-en="Brand identity">الهوية البصرية</h3></header>
             <ul class="files">
-              <li><a class="file" href="easy-food-identity-v2-green/index.html"><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title">صفحة الهوية الخضراء</span><span class="file__desc">الشعارات والألوان والقوالب</span></span><span class="file__size" lang="en">v2</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-              <li><a class="file" href="easy-food-identity-v2-green/docs/brand-guide.pdf"><span class="file__type" lang="en">PDF</span><span class="file__body"><span class="file__title">دليل الهوية</span><span class="file__desc">10 صفحات جاهزة للمشاركة</span></span><span class="file__size" lang="en">6.7 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="Easy-Food-Identity-v2-Green.zip" download><span class="file__type" lang="en">ZIP</span><span class="file__body"><span class="file__title">حزمة الهوية الخضراء</span><span class="file__desc">الحزمة الأصلية كما سُلّمت</span></span><span class="file__size" lang="en">11.6 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-              <li><a class="file" href="Easy-Food-Identity-v1.zip" download><span class="file__type" lang="en">ZIP</span><span class="file__body"><span class="file__title">الهوية الأولى</span><span class="file__desc">نسخة سابقة محفوظة للأرشيف</span></span><span class="file__size" lang="en">12.0 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+              <li><a class="file" href="easy-food-identity-v2-green/index.html"><span class="file__type" lang="en">HTML</span><span class="file__body"><span class="file__title" data-en="Green identity">صفحة الهوية الخضراء</span><span class="file__desc" data-en="Logos, colours and templates">الشعارات والألوان والقوالب</span></span><span class="file__size" lang="en">v2</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="file" href="easy-food-identity-v2-green/docs/brand-guide.pdf"><span class="file__type" lang="en">PDF</span><span class="file__body"><span class="file__title" data-en="Brand guide">دليل الهوية</span><span class="file__desc" data-en="10 pages for sharing">10 صفحات جاهزة للمشاركة</span></span><span class="file__size" lang="en">6.7 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="Easy-Food-Identity-v2-Green.zip" download><span class="file__type" lang="en">ZIP</span><span class="file__body"><span class="file__title" data-en="Green identity kit">حزمة الهوية الخضراء</span><span class="file__desc" data-en="Original package">الحزمة الأصلية كما سُلّمت</span></span><span class="file__size" lang="en">11.6 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+              <li><a class="file" href="Easy-Food-Identity-v1.zip" download><span class="file__type" lang="en">ZIP</span><span class="file__body"><span class="file__title" data-en="First identity">الهوية الأولى</span><span class="file__desc" data-en="Archived version">نسخة سابقة محفوظة للأرشيف</span></span><span class="file__size" lang="en">12.0 MB</span><svg class="file__icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
             </ul>
           </section>
 
           <section class="shelf" aria-labelledby="shelf-docs" data-reveal style="--d:80ms">
-            <header class="shelf__head"><span class="shelf__key" lang="en">D</span><h3 id="shelf-docs">الدراسات</h3></header>
+            <header class="shelf__head"><span class="shelf__key" lang="en">D</span><h3 id="shelf-docs" data-en="Design studies">الدراسات</h3></header>
             <ul class="files files--docs">
-              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/01-site-inventory.md"><span class="file__type" lang="en">01</span><span class="file__body"><span class="file__title">جرد الموقع</span><span class="file__desc">ما تثبته الصور، وما هو مفترض أو ناقص</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/02-feasibility-assessment.md"><span class="file__type" lang="en">02</span><span class="file__body"><span class="file__title">دراسة الجدوى</span><span class="file__desc">الموقع والمنافسون والقيود والقرار</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/03-brand-name.md"><span class="file__type" lang="en">03</span><span class="file__body"><span class="file__title">الاسم والعلامة</span><span class="file__desc"><span lang="en">Easy Food</span> والتقديم بالعربية</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/04-menu-operations-economics.md"><span class="file__type" lang="en">04</span><span class="file__body"><span class="file__title">المنيو والتشغيل والتكاليف</span><span class="file__desc">الأصناف والطاقم والطاقة الإنتاجية، بتقديرات أولية</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/05-kitchen-layouts-equipment.md"><span class="file__type" lang="en">05</span><span class="file__body"><span class="file__title">التوزيعات والتجهيزات</span><span class="file__desc">مقارنة A و B وجدول التجهيزات</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/06-budget-checklist-open-items.md"><span class="file__type" lang="en">06</span><span class="file__body"><span class="file__title">الميزانية والبنود المفتوحة</span><span class="file__desc">نطاقات تقديرية وقائمة التحضير</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/08-retained-wc-revision.md"><span class="file__type" lang="en">08</span><span class="file__body"><span class="file__title">تعديل المخطط مع الحفاظ على الحمّام</span><span class="file__desc">ما اعتُمد وما بقي افتراضياً</span></span><span class="file__size" lang="en">AR</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
-              <li><a class="file" href="plan.html"><span class="file__type" lang="en">09</span><span class="file__body"><span class="file__title">خطة الافتتاح والمنيو</span><span class="file__desc">منيو الصباح والغداء، الصوصات، الأسعار، وخطة الشهر</span></span><span class="file__size" lang="en">AR</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/01-site-inventory.md"><span class="file__type" lang="en">01</span><span class="file__body"><span class="file__title" data-en="Site inventory">جرد الموقع</span><span class="file__desc" data-en="Photo evidence, assumptions and missing information">ما تثبته الصور، وما هو مفترض أو ناقص</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/02-feasibility-assessment.md"><span class="file__type" lang="en">02</span><span class="file__body"><span class="file__title" data-en="Feasibility study">دراسة الجدوى</span><span class="file__desc" data-en="Location, competition and constraints">الموقع والمنافسون والقيود والقرار</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/03-brand-name.md"><span class="file__type" lang="en">03</span><span class="file__body"><span class="file__title" data-en="Brand name">الاسم والعلامة</span><span class="file__desc" data-en="and its Arabic presentation"><span lang="en">Easy Food</span> والتقديم بالعربية</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/04-menu-operations-economics.md"><span class="file__type" lang="en">04</span><span class="file__body"><span class="file__title" data-en="Menu, operations and costs">المنيو والتشغيل والتكاليف</span><span class="file__desc" data-en="Menu, staffing and capacity estimates">الأصناف والطاقم والطاقة الإنتاجية، بتقديرات أولية</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/05-kitchen-layouts-equipment.md"><span class="file__type" lang="en">05</span><span class="file__body"><span class="file__title" data-en="Layouts and equipment">التوزيعات والتجهيزات</span><span class="file__desc" data-en="A and B compared, with equipment schedule">مقارنة A و B وجدول التجهيزات</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/06-budget-checklist-open-items.md"><span class="file__type" lang="en">06</span><span class="file__body"><span class="file__title" data-en="Budget and open items">الميزانية والبنود المفتوحة</span><span class="file__desc" data-en="Estimates and preparation checklist">نطاقات تقديرية وقائمة التحضير</span></span><span class="file__size" lang="en">EN</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="https://github.com/amerkallajo/easy-food/blob/main/easy-food-kitchen-package/docs/08-retained-wc-revision.md"><span class="file__type" lang="en">08</span><span class="file__body"><span class="file__title" data-en="Retained restroom">تعديل المخطط مع الحفاظ على الحمّام</span><span class="file__desc" data-en="Decisions and assumptions">ما اعتُمد وما بقي افتراضياً</span></span><span class="file__size" lang="en">AR</span><svg class="file__icon" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+              <li><a class="file" href="plan.html"><span class="file__type" lang="en">09</span><span class="file__body"><span class="file__title" data-en="Opening plan and menu">خطة الافتتاح والمنيو</span><span class="file__desc" data-en="Breakfast, lunch, sauces, prices and opening schedule">منيو الصباح والغداء، الصوصات، الأسعار، وخطة الشهر</span></span><span class="file__size" lang="en">AR</span><svg class="file__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
             </ul>
           </section>
         </div>
@@ -457,43 +590,44 @@
   <footer class="site-footer on-dark">
     <div class="container">
       <div class="site-footer__top">
-        <a class="site-footer__brand" href="#top" aria-label="Easy Food — إلى أعلى الصفحة">
+        <a class="site-footer__brand" href="#top" aria-label="Easy Food — إلى أعلى الصفحة" data-en-aria-label="Easy Food — Back to top">
           <span class="logo-crop logo-crop--footer"><img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-cream.svg" alt="" width="1060" height="400" loading="lazy"></span>
         </a>
-        <p class="site-footer__line" lang="en" dir="ltr">Good food. <span>On repeat.</span></p>
+        <p class="site-footer__line" lang="en" dir="ltr">Eat smart. <span>Live easy.</span></p>
       </div>
 
       <div class="site-footer__cols">
-        <nav aria-label="أقسام الصفحة في التذييل">
-          <p class="site-footer__h">الصفحة</p>
+        <nav aria-label="أقسام الصفحة في التذييل" data-en-aria-label="Footer navigation">
+          <p class="site-footer__h" data-en="On this page">الصفحة</p>
           <ul>
-            <li><a href="#place">تصوّر المكان</a></li>
-            <li><a href="#kitchen">المطبخ والمخططات</a></li>
-            <li><a href="#identity">الهوية البصرية</a></li>
-            <li><a href="#files">مكتبة الملفات</a></li>
+            <li><a href="#menu" data-en="Lunch menu">منيو الغداء</a></li>
+            <li><a href="#place" data-en="Inside the space">تصوّر المكان</a></li>
+            <li><a href="#kitchen" data-en="Two ways to fit 14 m²">المطبخ والمخططات</a></li>
+            <li><a href="#identity" data-en="Brand identity">الهوية البصرية</a></li>
+            <li><a href="#files" data-en="Project library">مكتبة الملفات</a></li>
           </ul>
         </nav>
         <div>
-          <p class="site-footer__h">صفحات المشروع</p>
+          <p class="site-footer__h" data-en="Project pages">صفحات المشروع</p>
           <ul>
-            <li><a href="plan.html">خطة الافتتاح والمنيو</a></li>
-            <li><a href="easy-food-kitchen-package/model/viewer/viewer.html">العارض ثلاثي الأبعاد</a></li>
-            <li><a href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/index.html">معرض التصوّرات</a></li>
-            <li><a href="easy-food-identity-v2-green/index.html">الهوية الخضراء</a></li>
-            <li><a href="easy-food-identity-v1/index.html">الهوية الأولى (أرشيف)</a></li>
+            <li><a href="plan.html" data-en="Opening plan and menu">خطة الافتتاح والمنيو</a></li>
+            <li><a href="easy-food-kitchen-package/model/viewer/viewer.html" data-en="3D viewer">العارض ثلاثي الأبعاد</a></li>
+            <li><a href="easy-food-kitchen-package/visualizations/photoreal-2026-11-16/index.html" data-en="Concept gallery">معرض التصوّرات</a></li>
+            <li><a href="easy-food-identity-v2-green/index.html" data-en="Green identity">الهوية الخضراء</a></li>
+            <li><a href="easy-food-identity-v1/index.html" data-en="First identity (archive)">الهوية الأولى (أرشيف)</a></li>
           </ul>
         </div>
         <div>
-          <p class="site-footer__h">المشروع</p>
-          <p>إيزي فود · <span lang="en">Easy Food</span><br>دمشق، شارع البرازيل</p>
-          <p>آخر تحديث للواجهة: 17 نوفمبر 2026</p>
-          <p><a href="https://github.com/amerkallajo/easy-food">المصدر والتحميل على <span lang="en">GitHub</span> <svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+          <p class="site-footer__h" data-en="Project">المشروع</p>
+          <p data-en="Easy Food · Brazil Street, Damascus">إيزي فود · دمشق، شارع البرازيل</p>
+          <p><a href="https://amerkallajo.github.io/" data-portfolio data-en="More work by Amer Kallajo">أعمال عامر قلاجو <svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+          <p><a href="https://github.com/amerkallajo/easy-food" data-en="Source and downloads on">المصدر والتحميل على <span lang="en">GitHub</span> <svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
         </div>
       </div>
 
       <div class="site-footer__bottom">
-        <p>مخططات وتصوّرات أولية لمشروع قيد التحضير، تُراجع موقعياً قبل التنفيذ.</p>
-        <a class="site-footer__top-link" href="#top">إلى الأعلى <span aria-hidden="true">↑</span></a>
+        <p data-en="Preliminary design study. Verify site conditions before construction.">مخططات وتصوّرات أولية لمشروع قيد التحضير، تُراجع موقعياً قبل التنفيذ.</p>
+        <a class="site-footer__top-link" href="#top" data-en="Back to top">إلى الأعلى <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
@@ -503,17 +637,17 @@
       <p class="lightbox__count" lang="en" dir="ltr"><span data-lb-index>1</span> / <span data-lb-total>1</span></p>
       <h2 class="lightbox__title" id="lb-title" data-lb-title></h2>
       <div class="lightbox__tools">
-        <button class="lightbox__tool" type="button" data-lb-zoom aria-pressed="false"><svg aria-hidden="true"><use href="#i-zoom"/></svg><span data-lb-zoom-label>تكبير</span></button>
-        <a class="lightbox__tool lightbox__tool--file" data-lb-original href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-out"/></svg><span>الملف الأصلي</span></a>
-        <button class="lightbox__tool lightbox__close" type="button" data-lb-close autofocus><span>إغلاق</span><span class="lightbox__x" aria-hidden="true"></span></button>
+        <button class="lightbox__tool" type="button" data-lb-zoom aria-pressed="false"><svg aria-hidden="true"><use href="#i-zoom"/></svg><span data-lb-zoom-label data-en="Zoom in">تكبير</span></button>
+        <a class="lightbox__tool lightbox__tool--file" data-lb-original href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-out"/></svg><span data-en="Original file">الملف الأصلي</span></a>
+        <button class="lightbox__tool lightbox__close" type="button" data-lb-close autofocus><span data-en="Close">إغلاق</span><span class="lightbox__x" aria-hidden="true"></span></button>
       </div>
     </div>
     <div class="lightbox__stage" data-lb-stage>
       <img class="lightbox__img" data-lb-img alt="">
-      <p class="lightbox__loading" data-lb-loading hidden>جارٍ تحميل النسخة الأصلية…</p>
+      <p class="lightbox__loading" data-lb-loading hidden data-en="Loading original…">جارٍ تحميل النسخة الأصلية…</p>
     </div>
-    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="السابق"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="التالي"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="السابق" data-en-aria-label="Previous"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="التالي" data-en-aria-label="Next"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
     <p class="lightbox__caption" id="lb-caption" data-lb-caption></p>
   </dialog>
 </body>
