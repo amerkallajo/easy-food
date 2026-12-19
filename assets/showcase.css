@@ -23,7 +23,7 @@ html[lang="en"] body { font-family: var(--font-lat); line-height: 1.65; }
 .locale:hover { border-color: var(--forest); background: var(--lime); }
 html:not(.js) :is(.locale, .scenes, .lunch fieldset) { display: none; }
 
-/* Use the original board as an art-directed close-up of the packaging. */
+/* Project introduction and scene selector */
 .hero {
   --edge: max(var(--gutter), (100vw - var(--container)) / 2);
   grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
@@ -49,13 +49,15 @@ html:not(.js) :is(.locale, .scenes, .lunch fieldset) { display: none; }
   border-radius: 24px; background: var(--cream-deep);
 }
 .scene .hero__img { object-position: 70% center; }
-.packaging .hero__img {
-  inset: auto; top: -2.35%; left: -82%;
-  width: 194%; height: auto; max-width: none; object-fit: fill;
-}
+.packaging .hero__img { object-position: center top; }
 .js .scene .hero__img { animation: scene-enter .64s var(--ease) both; }
 @keyframes scene-enter { from { opacity: .65; scale: 1.025; } to { opacity: 1; scale: 1; } }
 .scene .hero__zoom { bottom: 14px; inset-inline-end: 14px; width: 44px; height: 44px; }
+.scene .hero__model {
+  display: flex; justify-content: center; gap: 6px;
+  inset-inline: 14px auto; width: 76px; border-radius: 24px;
+  font-weight: 800; font-size: .94rem; text-decoration: none;
+}
 .scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.5vw, 22px); margin-top: 21px; }
 .scenes button {
   position: relative; display: flex; align-items: baseline; gap: .72em;
@@ -141,6 +143,7 @@ html:not(.js) :is(.locale, .scenes, .lunch fieldset) { display: none; }
   .scenes { margin-top: 16px; }
   .scenes button { gap: .5em; padding-top: 9px; font-size: clamp(.76rem, 3.3vw, 1.05rem); }
   .scene .hero__zoom { bottom: 9px; inset-inline-end: 9px; width: 40px; height: 40px; }
+  .scene .hero__model { inset-inline: 9px auto; width: 70px; }
   .lunch-head { align-items: start; }
   .lunch .sec-index { margin-bottom: 14px; }
   .lunch fieldset { width: 100%; }

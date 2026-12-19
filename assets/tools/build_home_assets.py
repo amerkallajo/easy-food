@@ -36,8 +36,16 @@ IMAGES = {
 }
 
 
+def build_packaging():
+    # Just the framing used by the homepage. Keep the full board for the gallery.
+    board = Image.open(ROOT / IMAGES["brandboard"][0]).convert("RGB")
+    hero = board.crop((649, 13, 1441, 577))
+    hero.save(OUT_IMG / "packaging-792.webp", "WEBP", quality=92, method=6)
+
+
 def build_images():
     OUT_IMG.mkdir(parents=True, exist_ok=True)
+    build_packaging()
     for name, (src, widths, quality) in IMAGES.items():
         im = Image.open(ROOT / src).convert("RGB")
         for w in widths:
