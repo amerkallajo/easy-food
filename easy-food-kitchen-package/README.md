@@ -44,7 +44,7 @@ All money figures are estimates built on stated assumptions, except the agreed m
 | `11-A-retained-wc-accordion.png` | Retained rear-left toilet, folding door and the revised equipment arrangement |
 | `model/easy-food-kitchen-A.glb`, `-B.glb` | Portable 3D model (opens in Windows 3D Viewer, Blender, any glTF viewer) |
 | `model/easy-food-kitchen-A.obj` + `.mtl`, `-B` | Mesh for Blender, SketchUp, 3ds Max |
-| `model/viewer/viewer.html` | **Fast online 3D viewer**. Loads layout A or B on demand; needs the adjacent GLB files on a web server. Buttons switch views, layers, layout A/B and Arabic/English labels |
+| `model/viewer/viewer.html` | **Fast online 3D viewer**. Loads layout A or B on demand; serve both the compressed .glb.gz files and original .glb fallbacks from model/. Buttons switch views, layers, layout A/B and Arabic/English labels |
 | `model/viewer/viewer-offline.html` | **Self-contained offline viewer**. Download the single HTML file to use without internet. |
 | `model/layout-A.json`, `-B.json` | Equipment footprints in metres |
 | `model/source/build_model.py` | **Editable source.** Change dimensions or equipment, run it, and the GLB, OBJ, JSON and SVG plans are regenerated together |
@@ -58,7 +58,7 @@ cd model/source
 python build_model.py          # GLB, OBJ, JSON, SVG plans, viewer data  (needs numpy)
 node make_textures.cjs         # only if signage artwork changes
 npm run build:viewer           # rebuild bundle after viewer.src.js changes
-python make_viewer.py          # rebuilds viewer.html and viewer-offline.html
+python make_viewer.py          # rebuilds both viewer pages and lossless .glb.gz copies
 python verify_model.py         # mesh bounds, nearby widths, GLB/PBR validation
 node render.cjs                # eleven PNG renders in each language, plans and flow image
 npm run verify:viewer          # offline controls, languages, layouts, mobile and console

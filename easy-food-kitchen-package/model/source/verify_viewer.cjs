@@ -37,7 +37,7 @@ async function verifyOffline(browser) {
       await ready(page);
       assert.match(await page.locator('#title').textContent(), new RegExp('Layout ' + variant));
       await openSection(page, 'view');
-      for (const view of ['cutaway', 'top', 'interior_front', 'interior_back', 'exterior', 'flow', 'equipment', 'hood_detail', 'wc']) {
+      for (const view of ['cutaway', 'top', 'interior_front', 'interior_back', 'storefront', 'exterior', 'flow', 'equipment', 'hood_detail', 'wc']) {
         const choice = page.locator('#views button[data-v="' + view + '"]');
         await choice.click();
         assert.equal(await choice.getAttribute('class'), 'on');
@@ -48,7 +48,7 @@ async function verifyOffline(browser) {
           assert(labels.includes('E03') && labels.includes('E08') && labels.includes('E13') && labels.includes('WC'));
         }
       }
-      console.log(variant + ': all nine offline camera views available');
+      console.log(variant + ': all ten offline camera views available');
     }
     await openSection(page, 'settings');
     await page.locator('#b-lang').click();
@@ -82,18 +82,34 @@ async function verifyOffline(browser) {
   }
 }
 
+async function verifyMobileDetail(page) {
+  const canvas = page.locator('#stage canvas');
+  const { width, height, cssWidth } = await canvas.evaluate(c => ({
+    width: c.width, height: c.height, cssWidth: c.clientWidth
+  }));
+  assert(width > cssWidth && width * height <= 2_000_000, 'Use a bounded high-DPI canvas');
+  const moving = await canvas.evaluate(c => {
+    c.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, cancelable: true }));
+    return new Promise(resolve => requestAnimationFrame(() => resolve(c.width)));
+  });
+  assert(moving < width, 'Use a smaller buffer while zooming');
+  await page.waitForFunction(w => document.querySelector('#stage canvas').width === w, width);
+  console.log('Mobile zoom canvas widths:', width, moving, width);
+}
+
 async function verifyOnline(browser) {
-  const context = await browser.newContext(devices['Pixel 7']);
+  const context = await browser.newContext({ ...devices['Pixel 7'], locale: 'ar' });
   try {
     const page = await context.newPage();
     const requested = [], pageErrors = [], logs = [];
-    page.on('request', req => { if (req.url().endsWith('.glb')) requested.push(path.basename(req.url())); });
+    page.on('request', req => { if (/\.glb(\.gz)?$/.test(req.url())) requested.push(path.basename(req.url())); });
     page.on('pageerror', error => pageErrors.push(error.message));
     page.on('console', msg => { if (['error', 'warning'].includes(msg.type())) logs.push(msg.text()); });
     await page.goto(site, { waitUntil: 'domcontentloaded' });
-    await page.locator('.header-cta:visible, .hero a[href$="viewer.html"]:visible').first().click();
+    await page.locator('.hero__actions a[href*="viewer.html"]:visible').first().click();
     await ready(page);
-    assert.deepEqual(requested, ['easy-food-kitchen-A.glb']);
+    assert.deepEqual(requested, ['easy-food-kitchen-A.glb.gz']);
+    await verifyMobileDetail(page);
     assert.deepEqual(logs, []);
     assert.match(await page.locator('#title').textContent(), /المخطط A/);
     const arabicHome = page.getByRole('link', { name: 'العودة إلى الموقع' });
@@ -105,7 +121,7 @@ async function verifyOnline(browser) {
     await page.locator('#b-lang').click();
     let releaseDownload;
     const heldDownload = new Promise(resolve => { releaseDownload = resolve; });
-    await page.route('**/easy-food-kitchen-B.glb', async route => {
+    await page.route('**/easy-food-kitchen-B.glb.gz', async route => {
       await heldDownload;
       await route.fulfill({ status: 503 });
     });
@@ -128,7 +144,7 @@ async function verifyOnline(browser) {
     await openSection(page, 'settings');
     await page.locator('#b-layout').click();
     await page.locator('#b-retry').waitFor({ state: 'visible' });
-    await page.unroute('**/easy-food-kitchen-B.glb');
+    await page.unroute('**/easy-food-kitchen-B.glb.gz');
     await page.locator('#b-retry').click();
     await ready(page);
     assert.match(await page.locator('#title').textContent(), /Layout B/);
@@ -136,10 +152,13 @@ async function verifyOnline(browser) {
     await page.keyboard.press('Enter');
     await page.waitForURL(site);
 
+    // Browsers without native gzip support must still open the original GLB.
+    await page.addInitScript(() => { window.DecompressionStream = undefined; });
     await page.goto(new URL(viewerPath + '?m=invalid&lang=invalid&view=__proto__', site).href);
     await ready(page);
     assert.equal(await page.locator('html').getAttribute('lang'), 'ar');
     assert.match(await page.locator('#title').textContent(), /المخطط A/);
+    assert.equal(requested.at(-1), 'easy-food-kitchen-A.glb');
     assert.deepEqual(pageErrors, []);
     // The HTTP diagnostic can arrive after the fallback has already become visible.
     assert.deepEqual(logs.filter(log => !/status of 503|model failed to load Error: Model download returned HTTP 503/.test(log)), []);
