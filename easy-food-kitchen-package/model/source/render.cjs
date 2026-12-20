@@ -23,7 +23,7 @@ const shots = [
   ['A', 'wc', '11-A-retained-wc-accordion.png'],
 ];
 (async () => {
-  const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  const browser = await chromium.launch({ headless: true, ...(process.platform === 'win32' ? { channel: 'chrome' } : {}),
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] });
   const only = process.argv[2];
   for (const lang of ['ar', 'en']) for (const [m, view, file] of shots) {

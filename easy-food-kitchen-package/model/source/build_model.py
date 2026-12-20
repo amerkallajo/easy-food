@@ -5,7 +5,8 @@ Easy Food - Al Brazil St, Damascus - parametric shop + kitchen model.
 Single source of truth for geometry. Edit the numbers in SITE and the
 equipment lists in layout_A()/layout_B(), then run:
 
-    python build_model.py
+    node make_textures.cjs   # if changing brand artwork or typography
+    python build_model.py [--model-only]
 
 Outputs (relative to the package root):
     model/easy-food-kitchen-A.glb / -B.glb      portable 3D (glTF binary)
@@ -55,7 +56,7 @@ def configure_site(**measurements):
 
 configure_site()
 
-HEX = dict(forest='#146B45', lime='#DDF45B', cream='#FFF8EA', ink='#17251C')
+HEX = dict(forest='#083F32', lime='#FFCF52', cream='#FFFAEF', ink='#102D26')
 
 
 def lin(c):
@@ -1018,6 +1019,13 @@ def metal_uv(pos, normals):
     return [(u / 0.35, v / 0.35) for u, v in result]
 
 
+def panel_texture(variant, filename):
+    # The single service window needs a combined label and narrower apron artwork.
+    if variant == 'B':
+        return {'label_order.png': 'label_service.png', 'apron.png': 'apron_single.png'}.get(filename, filename)
+    return filename
+
+
 def write_glb(m, path):
     buf = bytearray()
     views, accs, meshes, nodes, images, textures, materials = [], [], [], [], [], [], []
@@ -1050,7 +1058,7 @@ def write_glb(m, path):
             md['normalTexture'] = dict(index=texture('steel-normal.png'), scale=0.22)
         if a < 1: md['alphaMode'] = 'BLEND'
         if tex:
-            pbr['baseColorTexture'] = dict(index=texture(tex))
+            pbr['baseColorTexture'] = dict(index=texture(panel_texture(m.name, tex)))
         materials.append(md)
         mat_index[name] = len(materials) - 1
         return mat_index[name]
@@ -1102,7 +1110,7 @@ def write_obj(m, path):
         for k, (rgb, a, metal, rough, tex) in MATS.items():
             fh.write(f'newmtl {k}\nKd {rgb[0]:.3f} {rgb[1]:.3f} {rgb[2]:.3f}\nd {a}\n')
             fh.write(f'Pr {rough}\nPm {metal}\n')
-            if tex: fh.write(f'map_Kd source/textures/{tex}\n')
+            if tex: fh.write(f'map_Kd source/textures/{panel_texture(m.name, tex)}\n')
             fh.write('\n')
     with open(path, 'w') as fh:
         fh.write(f'# Easy Food kitchen layout {m.name} - metres, Y-up\nmtllib {base}.mtl\n')
@@ -1271,9 +1279,14 @@ def write_svg(m, path, title, subtitle, notes):
 
 # --------------------------------------------------------------------------------------
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--model-only', action='store_true', help='Leave the drawing package untouched')
+    model_only = parser.parse_args().model_only
     make_metal_textures()
     os.makedirs(os.path.join(PKG, 'model', 'viewer'), exist_ok=True)
-    os.makedirs(os.path.join(PKG, 'plans'), exist_ok=True)
+    if not model_only:
+        os.makedirs(os.path.join(PKG, 'plans'), exist_ok=True)
     data = {}
     common = ['S1-S3 = staff working positions at peak.',
               'Dashed = under-counter or overhead items.',
@@ -1293,7 +1306,8 @@ if __name__ == '__main__':
         glb = os.path.join(PKG, 'model', f'easy-food-kitchen-{m.name}.glb')
         cnt = write_glb(m, glb)
         write_obj(m, os.path.join(PKG, 'model', f'easy-food-kitchen-{m.name}.obj'))
-        write_svg(m, os.path.join(PKG, 'plans', f'layout-{m.name}.svg'), title, sub, notes)
+        if not model_only:
+            write_svg(m, os.path.join(PKG, 'plans', f'layout-{m.name}.svg'), title, sub, notes)
         with open(os.path.join(PKG, 'model', f'layout-{m.name}.json'), 'w', encoding='utf-8') as fh:
             json.dump(dict(site=SITE, units='metres', equipment=m.items, staff_positions=m.staff, rooms=m.rooms), fh, indent=1, ensure_ascii=False)
         with open(glb, 'rb') as fh:

@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#146B45">
-  <title data-en="Easy Food · Project guide">إيزي فود · دليل المشروع</title>
-  <meta name="description" content="ثماني دراسات مصوّرة لمشروع إيزي فود في دمشق، من قياسات المحل إلى تفاصيل المطبخ وتكلفة التشغيل.">
-  <link rel="icon" type="image/svg+xml" href="easy-food-identity-v2-green/assets/logos/symbol-forest.svg">
-  <link rel="stylesheet" href="assets/guide.css">
-  <script src="assets/guide.js" defer></script>
+  <meta name="theme-color" content="#083F32">
+  <title data-en="Easy Food · Kitchen study and break-even calculator">إيزي فود · دراسة المشروع وحاسبة التعادل</title>
+  <meta name="description" content="دراسة مصوّرة لمطبخ إيزي فود بدمشق. جرّب حاسبة التعادل وراجع قياسات المحلّ واختبار الطلب وتكلفة التجهيز.">
+  <link rel="icon" type="image/svg+xml" href="assets/daylight/icon.svg">
+  <link rel="stylesheet" href="assets/daylight.css">
+  <link rel="stylesheet" href="assets/guide.css?v=daylight">
+  <script src="assets/guide.js?v=daylight" defer></script>
 </head>
 <body id="top">
   <header class="wrap head">
     <a class="brand" href="index.html?lang=ar" data-en-href="index.html?lang=en">
-      <img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-forest.svg" width="1060" height="400" alt="Easy Food">
+      <img class="day-logo" src="assets/daylight/logo.svg" width="230" height="64" alt="Easy Food">
     </a>
-    <a class="back" href="index.html?lang=ar#files" data-en-href="index.html?lang=en#files" data-en="Project library">مكتبة المشروع</a>
+    <a class="back" href="index.html?lang=ar#files" data-en-href="index.html?lang=en#files" data-en="Project guide">دليل المشروع</a>
     <a class="language" lang="en" hreflang="en" href="?lang=en">English</a>
   </header>
 
@@ -23,27 +24,48 @@
     <div class="cover">
       <div class="wrap spread">
         <div>
-          <p class="eyebrow" data-en="Brazil Street · Damascus">شارع البرازيل · دمشق</p>
-          <h1 data-en="Easy Food guide">دليل إيزي فود</h1>
-          <p data-en="How could a 14 m² shop serve breakfast and lunch? Explore the site, the kitchen and the cost of each order.">كيف يتّسع محلّ بمساحة 14 م² للفطور والغداء؟ من معاينة المكان إلى تجهيز المطبخ وحساب كلفة الطلب.</p>
-          <small data-en="The images illustrate a proposal. The layout, menu, sauces, prices and hours can all change as we test the idea.">الصور للتوضيح. المخطط والمنيو والصلصات والأسعار والمواعيد كلها مقترحات قابلة للتعديل مع التجربة.</small>
+          <p class="eyebrow">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 13c0 8-11 16-11 16S5 21 5 13a11 11 0 1 1 22 0Z"/><circle cx="16" cy="13" r="4"/></svg>
+            <span data-en="Kitchen study · Brazil Street, Damascus">دراسة المشروع · شارع البرازيل، دمشق</span>
+          </p>
+          <h1><span data-en="How many orders">كم طلباً يحتاج</span>
+            <strong><span data-en="cover the bills?">إيزي فود؟</span>
+              <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15Q89 -3 296 8Q177 6 91 15"/></svg>
+            </strong>
+          </h1>
+          <p data-en="Follow a sandwich from the prep bench to the pickup window. Then see how breakfast sales could change the lunch target.">تتبّع الساندويش من طاولة التحضير إلى نافذة الاستلام. ثم احسب كيف يخفّف الفطور عدد طلبات الغداء اللازمة لتغطية المصاريف.</p>
+          <a class="action" href="#economics">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="2" width="20" height="24" rx="4"/><path d="M9 8h10M9 14h.1m5 0h.1m5 0h.1M9 20h.1m5 0h.1m5-2v3"/></svg>
+            <span data-en="Break-even calculator">جرّب حاسبة التعادل</span>
+          </a>
         </div>
-        <img src="assets/img/cutaway-1000.webp" width="1000" height="624"
-          srcset="assets/img/cutaway-640.webp 640w, assets/img/cutaway-1000.webp 1000w, assets/img/cutaway-1587.webp 1587w"
-          sizes="(min-width: 860px) min(50vw, 600px), 92vw"
-          alt="مقطع في المطبخ المقترح يوضح خط الخدمة على طول المحل" data-en-alt="Cutaway showing the proposed service line along the shop.">
+        <figure class="sketch">
+          <img src="assets/img/cutaway-1000.webp" width="1000" height="624"
+            srcset="assets/img/cutaway-640.webp 640w, assets/img/cutaway-1000.webp 1000w, assets/img/cutaway-1587.webp 1587w"
+            sizes="(min-width: 860px) min(49vw, 600px), 88vw" fetchpriority="high"
+            alt="مقطع في المطبخ المقترح يوضح خط الخدمة على طول المحل" data-en-alt="Cutaway showing the proposed service line along the shop.">
+          <figcaption>
+            <span data-en="Proposed kitchen">تصوّر المطبخ</span>
+            <bdi dir="ltr">2.79 × 5.06 m</bdi>
+          </figcaption>
+          <svg class="rays" viewBox="0 0 76 72" aria-hidden="true"><path d="M10 40 14 9M28 42Q37 24 48 15M36 58Q50 53 68 54"/></svg>
+        </figure>
       </div>
+      <p class="wrap caveat" data-en="An early concept with illustrative images. The space, recipes, sauces, costs and hours may all change after testing.">الصور للتوضيح. المخطط والوصفات والصلصات والتكاليف والمواعيد كلّها مقترحات قابلة للتعديل بعد التجربة.</p>
     </div>
 
     <div class="wrap reading">
       <nav aria-label="فهرس الدراسات" data-en-label="Study contents">
         <details id="contents" open>
-          <summary><span data-en="In this guide">فهرس الدراسات</span><span id="current"></span></summary>
+          <summary>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.2M3 12h.2M3 19h.2"/></svg>
+            <span data-en="In this guide">فهرس الدراسة</span><span id="current"></span>
+          </summary>
           <ol>
             <li><a href="#site" data-en="The site">المحلّ والقياسات</a></li>
             <li><a href="#feasibility" data-en="Testing demand">دراسة الجدوى</a></li>
             <li><a href="#name" data-en="Name and identity">الاسم والهوية</a></li>
-            <li><a href="#economics" data-en="Service and costs">التشغيل والتكاليف</a></li>
+            <li><a href="#economics" data-en="Break-even calculator">حاسبة التعادل</a></li>
             <li><a href="#equipment" data-en="Layout and equipment">التوزيع والمعدات</a></li>
             <li><a href="#budget" data-en="Opening budget">ميزانية الافتتاح</a></li>
             <li><a href="#model" data-en="The 3D model">النموذج الثلاثي الأبعاد</a></li>
@@ -57,16 +79,16 @@
           <h2 data-en="One shopfront, two windows">واجهة واحدة ونافذتان</h2>
           <p data-en="The narrow end faces Brazil Street beside Al Nawras. Keep the left door for staff and deliveries. Split the fixed glass on the right into an order window and a pickup window.">يطلّ الضلع القصير للمحلّ على شارع البرازيل بجوار النورس. الفكرة أن يبقى الباب اليساري للموظفين والتوريد، ويتحوّل الزجاج الثابت على يمينه إلى نافذة للطلب وأخرى للاستلام.</p>
           <figure>
-            <img src="assets/img/shopfront-site-1100.webp" width="1100" height="825"
-              srcset="assets/img/shopfront-site-720.webp 720w, assets/img/shopfront-site-1100.webp 1100w, assets/img/shopfront-site-1448.webp 1448w"
+            <img src="assets/daylight/window.webp" width="1448" height="1086"
+              srcset="assets/daylight/window-760.webp 760w, assets/daylight/window.webp 1448w"
               sizes="(min-width: 860px) min(65vw, 780px), 92vw" loading="lazy"
-              alt="تصوّر الواجهة الخضراء بجانب النورس وتحت المظلّة" data-en-alt="Proposed green frontage beside Al Nawras under the existing awning.">
+              alt="تصوّر واجهة إيزي فود بجانب النورس بنافذتين للطلب والاستلام" data-en-alt="Proposed green frontage beside Al Nawras with separate ordering and pickup windows.">
             <figcaption data-en="Storefront concept. The queue should leave the step, manhole and pedestrian route clear.">تصوّر للواجهة. نترك الدرجة وغطاء المنهل وممرّ المشاة خالية من صف الانتظار.</figcaption>
           </figure>
           <dl class="facts">
-            <div><dt data-en="Width · m">العرض بالمتر</dt><dd>2.79</dd></div>
-            <div><dt data-en="Depth · m">العمق بالمتر</dt><dd>5.06</dd></div>
-            <div><dt data-en="Area · m²">المساحة بالمتر المربّع</dt><dd>14.1</dd></div>
+            <div><dt data-en="Width · m">العرض (م)</dt><dd>2.79</dd></div>
+            <div><dt data-en="Depth · m">العمق (م)</dt><dd>5.06</dd></div>
+            <div><dt data-en="Area · m²">المساحة (م²)</dt><dd>14.1</dd></div>
           </dl>
           <details>
             <summary data-en="Which dimensions still need checking?">ما القياسات التي تحتاج تأكيداً؟</summary>
@@ -79,15 +101,25 @@
         </section>
 
         <section id="feasibility">
-          <h2 data-en="Who would come back for lunch?">مَن سيعود للغداء؟</h2>
-          <p data-en="A nearby school, offices and shops suggest two busy periods. Test whether a wrap near the price of shawarma brings customers back, and how many will pay more for a rice bowl.">المدرسة القريبة والمكاتب والمحالّ توحي بفرصتين، قبل الدوام وعند الغداء. هل يعود الزبون لساندويش قريب من سعر الشاورما؟ وكم شخصاً يختار طبق رز بسعر أعلى؟</p>
-          <figure>
-            <img src="assets/img/menu/morning-lineup-1000.webp" width="1000" height="667" loading="lazy"
-              srcset="assets/img/menu/morning-lineup-640.webp 640w, assets/img/menu/morning-lineup-1000.webp 1000w, assets/img/menu/morning-lineup-1536.webp 1536w"
-              sizes="(min-width: 860px) min(65vw, 780px), 92vw"
-              alt="تشكيلة ساندويشات الصباح المقترحة" data-en-alt="A selection of proposed breakfast sandwiches.">
-            <figcaption data-en="Breakfast from 6 am to noon, with a possible extension to 1 pm. Lunch follows.">ساندويشات الصباح من السادسة حتى الظهر، مع إمكانية التمديد للواحدة ظهراً. بعدها يبدأ الغداء.</figcaption>
-          </figure>
+          <h2 data-en="What would bring people back?">ما الذي يعيد الزبون؟</h2>
+          <p data-en="The school across the street and nearby offices suggest two busy periods. Start with one signature sandwich for each. Count repeat orders separately for breakfast and lunch.">المدرسة المقابلة والمكاتب القريبة تعطينا فرصتين في اليوم. نختبر ساندويشاً مميّزاً لكلّ فترة ونسجّل تكرار الطلبات للفطور والغداء بشكل منفصل.</p>
+          <div class="signatures">
+            <figure>
+              <img src="assets/daylight/morning-760.webp" width="760" height="760" loading="lazy"
+                srcset="assets/daylight/morning-760.webp 760w, assets/daylight/morning.webp 1254w"
+                sizes="(min-width: 860px) min(32vw, 390px), 44vw"
+                alt="ساندويش لبنة مع النعنع والزعتر" data-en-alt="Labneh sandwich with fresh mint and za’atar.">
+              <figcaption><b data-en="Breakfast">الفطور</b><span data-en="Labneh, mint and za’atar">لبنة ونعنع وزعتر</span></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/daylight/saj-760.webp" width="760" height="760" loading="lazy"
+                srcset="assets/daylight/saj-760.webp 760w, assets/daylight/saj.webp 1254w"
+                sizes="(min-width: 860px) min(32vw, 390px), 44vw"
+                alt="دجاج مشوي بخبز الصاج وصلصة اللبن والثوم" data-en-alt="Grilled chicken in saj bread with garlic yogurt.">
+              <figcaption><b data-en="Lunch">الغداء</b><span data-en="Grilled chicken saj with garlic yogurt">صاج دجاج مشوي بصلصة اللبن والثوم</span></figcaption>
+            </figure>
+          </div>
+          <p class="note" data-en="Try breakfast from 6 am to noon, or until 1 pm if demand holds. Lunch follows.">نجرّب الفطور من السادسة صباحاً حتى الظهر، ونمدّده إلى الواحدة إذا استمرّ الطلب. بعدها يبدأ الغداء.</p>
           <details>
             <summary data-en="A small test before fitting out the shop">تجربة صغيرة قبل تجهيز المحلّ</summary>
             <ol>
@@ -103,15 +135,16 @@
         </section>
 
         <section id="name">
-          <h2 data-en="Why Easy Food?">لماذا إيزي فود؟</h2>
-          <p data-en="Easy sounds familiar in Arabic. The initials EZ could be read as E-Zed. The sign gives both scripts equal weight, with the line “Eat smart. Live easy.”">كلمة «إيزي» سهلة التداول بالعربي، بينما قد يقرأ البعض الاختصار «إي زد». نضع الاسم العربي يمين اللافتة والإنجليزي يسارها بالحجم البصري نفسه، ومعهما عبارة «أكلك الصحي، بكل بساطة».</p>
-          <figure>
-            <img src="assets/img/brandboard-1000.webp" width="1000" height="667" loading="lazy"
-              srcset="assets/img/brandboard-640.webp 640w, assets/img/brandboard-1000.webp 1000w, assets/img/brandboard-1536.webp 1536w"
-              sizes="(min-width: 860px) min(65vw, 780px), 92vw"
-              alt="تطبيقات الشعار على التغليف والملابس واللافتات" data-en-alt="Logo applications on packaging, uniforms and signs.">
-            <figcaption data-en="Three lime strokes on forest green carry the identity from the sign to the takeaway bag.">ثلاث شرطات ليمونية على خلفية خضراء تربط اللافتة بالكيس وورق التغليف.</figcaption>
-          </figure>
+          <h2 data-en="From shop sign to sandwich wrap">من اللافتة إلى ورق التغليف</h2>
+          <p data-en="Easy Food sounds familiar in Arabic. The initials EZ could be read as E-Zed. Before printing, check that a passer-by can read both names from across the street and recognise the same mark on a small bag.">اسم «إيزي فود» سهل التداول بالعربية. أمّا الاختصار فقد يقرؤه البعض «إي زد». قبل الطباعة نختبر قراءة الاسم باللغتين من الرصيف المقابل، وتمييز الشعار نفسه على كيس صغير.</p>
+          <div class="proof">
+            <img class="pack" src="assets/daylight/pack-760.webp" width="760" height="760" loading="lazy"
+              srcset="assets/daylight/pack-760.webp 760w, assets/daylight/pack.webp 1254w"
+              sizes="(min-width: 860px) min(32vw, 410px), 46vw"
+              alt="الشعار على كيس ورقي وعلبة وورق لفّ الساندويش" data-en-alt="The logo on a takeaway bag, bowl and sandwich wrap.">
+            <img class="day-logo" src="assets/daylight/logo.svg" width="230" height="64" alt="Easy Food">
+            <img class="day-logo" src="assets/daylight/logo-light.svg" width="230" height="64" alt="">
+          </div>
           <details>
             <summary data-en="What does “healthy” mean on this menu?">كيف تظهر فكرة الأكل الصحي في الوجبة؟</summary>
             <p data-en="Grill with measured oil, offer bulgur or freekeh for the same price as rice, and portion the sauces. Weigh the final recipes before listing calories, protein or nutrition claims.">نقيس الزيت عند الشوي، ونقدّم البرغل أو الفريكة بسعر الرز نفسه، ونحدّد حصة الصلصة. نزن الوصفات النهائية قبل نشر السعرات وكمية البروتين وأي وصف غذائي.</p>
@@ -123,17 +156,69 @@
         </section>
 
         <section id="economics">
-          <h2 data-en="What does one order cover?">كم يغطّي الطلب من التكاليف؟</h2>
-          <p data-en="Each sale helps cover monthly bills after ingredients, packaging, waste and any delivery fees. Here is how breakfast could reduce the number of lunches needed to break even.">بعد خصم المكونات والتغليف والهدر وأي عمولة توصيل، يساهم الباقي من كل طلب في دفع المصاريف الشهرية. كيف يخفّف الفطور عدد وجبات الغداء اللازمة لتغطيتها؟</p>
-          <div class="comparison">
-            <div><b>51</b><span data-en="lunch orders per day without breakfast">طلب غداء يومياً من دون فطور</span></div>
-            <div><b>28</b><span data-en="lunch orders per day with 80 sandwiches each school morning">طلب غداء يومياً عند بيع 80 ساندويشاً كل صباح مدرسي</span></div>
-          </div>
-          <p class="note" data-en="Illustrative break-even, excluding recovery of the opening investment. Assumes the morning shift fits the existing payroll.">مثال لتغطية مصاريف التشغيل فقط، بافتراض أن دوام الصباح مشمول بالرواتب. استرداد كلفة التجهيز يحتاج مبيعات إضافية.</p>
+          <h2 data-en="How many lunches break even?">كم وجبة غداء تكفي للتعادل؟</h2>
+          <p data-en="The amount left from a sale after ingredients, packaging, waste and any commission helps pay the monthly bills. Adjust breakfast sales to see what lunch still needs to cover.">ما يتبقّى من سعر الطلب بعد المكوّنات والتغليف والهدر وأي عمولة يُساهم في دفع المصاريف الشهرية. غيّر مبيعات الفطور لترى كم يبقى على الغداء تغطيته.</p>
+          <form id="break-even" aria-label="حاسبة التعادل" data-en-label="Break-even calculator" hidden>
+            <div class="volume">
+              <div class="recipes" role="group" aria-label="تقدير المساهمة" data-en-label="Contribution estimate">
+                <button type="button" data-breakfast="90" data-lunch="265" data-en="Menu average">متوسّط المنيو</button>
+                <button type="button" data-breakfast="80" data-lunch="220" data-en="Labneh &amp; chicken saj only">لبنة وصاج دجاج فقط</button>
+              </div>
+              <label for="sandwiches" data-en="Sandwiches per school morning">ساندويشات كلّ صباح مدرسي</label>
+              <output for="sandwiches" id="quantity" dir="ltr">80</output>
+              <input id="sandwiches" type="range" min="0" max="200" value="80">
+              <div class="presets">
+                <button type="button" id="no-breakfast" data-en="No breakfast">من دون فطور</button>
+                <button type="reset" data-en="Reset example">استعادة المثال</button>
+              </div>
+            </div>
+            <div class="result" aria-live="polite" aria-atomic="true">
+              <div>
+                <strong id="target" dir="ltr"></strong>
+                <span data-en="lunch orders per day">طلب غداء يومياً</span>
+              </div>
+              <div>
+                <strong id="baseline" dir="ltr"></strong>
+                <span data-en="per day without breakfast">يومياً من دون فطور</span>
+              </div>
+            </div>
+            <div class="ledger">
+              <div class="split" aria-hidden="true"><span id="breakfast-share"></span></div>
+              <dl>
+                <div><dt data-en="Fixed costs per month">المصاريف الثابتة شهرياً</dt><dd id="total"></dd></div>
+                <div><dt data-en="Breakfast contribution">مساهمة الفطور</dt><dd id="morning-cover"></dd></div>
+                <div><dt data-en="Left for lunch to cover">المتبقّي على الغداء</dt><dd id="remaining"></dd></div>
+              </dl>
+              <p class="note"><span data-en="Estimated contribution in new SYP">المساهمة التقديرية بالليرة السورية الجديدة</span>
+                · <span data-en="Breakfast">فطور</span> <bdi id="breakfast-amount"></bdi>
+                · <span data-en="Lunch">غداء</span> <bdi id="lunch-amount"></bdi>
+              </p>
+            </div>
+            <details class="assumptions">
+              <summary data-en="Adjust costs, contributions and days">عدّل المصاريف والمساهمات والأيام</summary>
+              <div class="fields">
+                <label><span data-en="Monthly fixed costs · USD">المصاريف الشهرية بالدولار</span>
+                  <input id="monthly" type="number" inputmode="decimal" min="0" step="0.01" value="2336" required></label>
+                <label><span data-en="New SYP per USD">سعر الدولار بالليرة الجديدة</span>
+                  <input id="exchange" type="number" inputmode="decimal" min="0.01" step="0.01" value="150" required></label>
+                <label><span data-en="Contribution per sandwich · SYP">مساهمة الساندويش بالليرة</span>
+                  <input id="breakfast-net" type="number" inputmode="decimal" min="0" step="0.01" value="90" required></label>
+                <label><span data-en="Contribution per lunch · SYP">مساهمة طلب الغداء بالليرة</span>
+                  <input id="lunch-net" type="number" inputmode="decimal" min="0.01" step="0.01" value="265" required></label>
+                <label><span data-en="School mornings per month">الصباحات المدرسية في الشهر</span>
+                  <input id="mornings" type="number" inputmode="numeric" min="0" max="31" value="22" required></label>
+                <label><span data-en="Lunch days per month">أيام الغداء في الشهر</span>
+                  <input id="days" type="number" inputmode="numeric" min="1" max="31" value="26" required></label>
+              </div>
+            </details>
+            <p id="calc-error" role="alert" hidden data-en="Check the highlighted values. Use 0–31 mornings, 1–31 lunch days, a positive exchange rate and lunch contribution, and non-negative costs. Use up to two decimals for money.">راجع الحقول المحدّدة. أدخل من 0 إلى 31 صباحاً، ومن 1 إلى 31 يوم غداء. سعر الصرف ومساهمة الغداء أكبر من صفر، وباقي المبالغ صفر أو أكثر، بمنزلتين عشريّتين كحدّ أقصى.</p>
+          </form>
+          <p class="note" data-en="The estimate assumes breakfast fits the staffing budget. Include extra wages if needed. Breaking even covers operations only. Recovering setup costs takes additional sales.">يفترض المثال أن رواتب الفريق تشمل الفطور. أضِف أجوراً إذا احتجت إلى وردية إضافية. التعادل يغطّي التشغيل فقط، واسترداد كلفة التجهيز يحتاج مبيعات أكثر.</p>
           <details>
-            <summary data-en="How the two examples were calculated">كيف حسبنا المثالين؟</summary>
-            <p data-en="The plan assumes 26 lunch days and 22 school mornings per month. Each lunch contributes an estimated 265 new Syrian pounds and each sandwich 90. At a planning rate of 150 pounds per dollar, monthly costs are 350,400 pounds.">نفترض شهرياً 26 يوم غداء و22 صباحاً مدرسياً، ومساهمة تقديرية قدرها 265 ليرة سورية جديدة للغداء و90 للساندويش. وبسعر صرف افتراضي 150 ليرة للدولار تصبح المصاريف الشهرية 350,400 ليرة.</p>
-            <p data-en="Selling 80 sandwiches each school morning covers 158,400 pounds per month. Lunch then needs to cover 192,000. Round required orders up to the nearest whole meal.">بيع 80 ساندويشاً في كل صباح مدرسي يغطّي 158,400 ليرة شهرياً، فيبقى على الغداء تغطية 192,000 ليرة. نقرّب عدد الطلبات للأعلى إلى وجبة كاملة.</p>
+            <summary data-en="Check the calculation">كيف نحسبها؟</summary>
+            <p data-en="The first example uses average orders across the menu. To try the signature sandwiches only, use the opening plan’s direct sales estimates. Labneh leaves 80 SYP from a price of 125 and a cost of 45. Chicken saj leaves 220 from 375 after a cost of 155.">المثال الأوّل يعتمد متوسّط الطلبات عبر المنيو. لتجربة الصنفين المميّزين فقط نستخدم تقديرات البيع المباشر في خطة الافتتاح. من سعر اللبنة البالغ 125 ليرة نطرح كلفة 45 فتبقى 80 ليرة. ومن سعر صاج الدجاج البالغ 375 نطرح كلفة 155 فتبقى 220 ليرة.</p>
+            <p data-en="Subtract monthly breakfast contribution from fixed costs. Divide any shortfall by lunch days and by contribution per lunch, then round up to a whole order. If breakfast covers the bills, the lunch target is zero.">نطرح مساهمة الفطور الشهرية من المصاريف الثابتة. نقسم المتبقّي على عدد أيام الغداء ثم على مساهمة كل طلب، ونقرّب إلى أول عدد صحيح أعلى. إذا غطّى الفطور المصاريف يصبح المطلوب للغداء صفراً.</p>
+            <p data-en="The study uses $2,336 at 150 new SYP per dollar, or 350,400 SYP. At 265 SYP per lunch over 26 days, that takes 51 lunches a day. Selling 80 sandwiches on each of 22 mornings at 90 SYP contribution each covers 158,400 SYP. The remaining 192,000 SYP needs 28 lunches a day.">تقدّر الدراسة المصاريف بمبلغ 2,336 دولاراً بسعر صرف افتراضي 150 ليرة للدولار، أي 350,400 ليرة. بمساهمة 265 ليرة للغداء على مدى 26 يوماً نحتاج 51 طلباً يومياً. بيع 80 ساندويشاً في كلّ من 22 صباحاً بمساهمة 90 ليرة للساندويش يغطّي 158,400 ليرة. يتبقّى 192,000 ليرة، أي 28 طلب غداء يومياً.</p>
           </details>
           <details>
             <summary data-en="Monthly costs and delivery fees">المصاريف الشهرية وعمولة التوصيل</summary>
@@ -155,7 +240,7 @@
             <p data-en="One person takes payment and packs, another assembles, a third cooks. Grill small batches during the rush. Finish wraps on the griddle for 40–60 seconds. Call the order number at the second window.">موظف للدفع والتغليف، وآخر لتجميع الوجبات، وثالث للطبخ. نشوي دفعات صغيرة وقت الذروة، ونضغط الساندويش على الصاج من 40 إلى 60 ثانية، وننادي رقم الطلب عند النافذة الثانية.</p>
             <p data-en="Keep raw meats separate from ready food and plan frequent fresh deliveries. Test the original estimate of 35–50 orders per peak hour with three staff after choosing compact chillers and checking the aisle.">نعزل اللحوم النيئة عن الطعام الجاهز ونخطّط لتوريد طازج متكرّر. التقدير الأولي لثلاثة موظفين هو 35 إلى 50 طلباً في ساعة الذروة. نختبره عملياً بعد اختيار البرّادات الصغيرة وفحص الممرّ.</p>
           </details>
-          <a class="action" href="plan.html" data-en="Opening plan and menu (Arabic)">خطة الافتتاح والمنيو</a>
+          <a class="action" href="plan.html?lang=ar" data-en-href="plan.html?lang=en" data-en="Opening plan and menu">خطة الافتتاح والمنيو</a>
         </section>
 
         <section id="equipment">
@@ -272,8 +357,8 @@
 
   <footer>
     <div class="wrap">
-      <a href="index.html?lang=ar#files" data-en-href="index.html?lang=en#files" data-en="Project library">مكتبة المشروع</a>
-      <a href="plan.html" data-en="Opening plan (Arabic)">خطة الافتتاح</a>
+      <a href="index.html?lang=ar#files" data-en-href="index.html?lang=en#files" data-en="Project guide">دليل المشروع</a>
+      <a href="plan.html?lang=ar" data-en-href="plan.html?lang=en" data-en="Opening plan">خطة الافتتاح</a>
       <a href="#top" data-en="Back to top ↑">إلى الأعلى ↑</a>
     </div>
   </footer>

@@ -30,8 +30,8 @@ const VIEWS = {
     hide: ['flow', 'people_in'], labels: 'none', interior: true },
   storefront: { en: 'Storefront close-up', ar: 'الواجهة عن قرب', btn: 'الواجهة عن قرب',
     pos: P(0.12, -6.8, 1.83), tgt: P(CX, 0, 1.78), fov: 41,
-    hide: ['flow', 'context', 'site', 'people_out'], labels: 'none', exterior: true },
-  exterior: { en: 'Exterior - signage, order and collect positions', ar: 'الواجهة - اللافتة ونافذتا الطلب والاستلام', btn: 'الواجهة',
+    hide: ['flow', 'context', 'site', 'people_out', 'people_in'], labels: 'none', exterior: true },
+  exterior: { en: 'Exterior - signage, order and collect positions', ar: 'الواجهة - اللافتة ونافذتا الطلب والاستلام', btn: 'الواجهة والرصيف',
     pos: P(-0.7, -6.8, 1.85), tgt: P(1.5, 0, 1.80), fov: 56,
     hide: ['flow', 'ceiling'], labels: 'ext', exterior: true },
   flow: { en: 'Staff movement and food flow', ar: 'حركة الموظفين ومسار الطعام', btn: 'مسار العمل',
@@ -49,12 +49,36 @@ const VIEWS = {
     pos: P(3.90, 1.50, 5.20), tgt: P(0.80, 4.10, 0.55), fov: 44,
     hide: ['ceiling', 'wall_right', 'front', 'people_out', 'people_in', 'context', 'site', 'flow', 'mep', 'highshelf', 'shelves', 'wc_upper'], labels: 'wc' },
 };
+// Begin the tour on the street before moving inside the working kitchen.
+const tour = ['storefront', 'exterior', 'cutaway', 'top', 'interior_front', 'interior_back', 'flow', 'equipment', 'hood_detail', 'wc'];
+const viewLabels = {
+  storefront: 'Storefront', exterior: 'Street view', cutaway: '3D cutaway', top: 'Floor plan',
+  interior_front: 'From the door', interior_back: 'From the back', flow: 'Food flow',
+  equipment: 'Equipment', hood_detail: 'Hood detail', wc: 'Restroom'
+};
+const viewLabel = name => lang === 'ar' ? VIEWS[name].btn : viewLabels[name];
+const layerLabels = {
+  ceiling: ['Ceiling', 'السقف'], context: ['Surroundings', 'المحيط الخارجي'], equip: ['Equipment', 'المعدات'],
+  flow: ['Food flow', 'مسار العمل'], front: ['Storefront', 'الواجهة'], highshelf: ['High shelves', 'الرفوف العلوية'],
+  mep: ['Utilities', 'تمديدات الخدمات'], people_in: ['Kitchen team', 'فريق المطبخ'], people_out: ['Customers', 'الزبائن'],
+  shell: ['Structure', 'هيكل المحل'], shelves: ['Shelves', 'الرفوف'], site: ['Sidewalk', 'الرصيف'],
+  wall_back: ['Back wall', 'الجدار الخلفي'], wall_left: ['Left wall', 'الجدار الأيسر'], wall_right: ['Right wall', 'الجدار الأيمن'],
+  wc: ['Restroom', 'الحمّام'], wc_upper: ['Restroom ceiling', 'سقف الحمّام']
+};
 const requestedView = q.get('view');
 let viewName = Object.prototype.hasOwnProperty.call(VIEWS, requestedView) ? requestedView : 'cutaway';
 
 const T = {
-  note: { en: `Concept model: ${site.W.toFixed(2)} x ${site.D.toFixed(2)} m from the owner + photographs. Ceiling ${site.H.toFixed(2)} m, wall thickness, sidewalk depth and service points are ASSUMED. Rear-left WC retained; its size is provisional.`,
-          ar: `نموذج تصوّري: ${site.W.toFixed(2)} × ${site.D.toFixed(2)} م حسب قياس المالك + الصور. السقف ${site.H.toFixed(2)} م وسماكة الجدران وعرض الرصيف ونقاط الخدمات افتراضية. الحمّام محفوظ ومقاسه افتراضي.` },
+  controls: { en: 'Controls', ar: 'خيارات العرض' },
+  close: { en: 'Close', ar: 'إغلاق' },
+  settings: { en: 'Settings', ar: 'الإعدادات' },
+  prev: { en: 'Previous view', ar: 'المشهد السابق' },
+  next: { en: 'Next view', ar: 'المشهد التالي' },
+  reset: { en: 'Reset view', ar: 'إعادة ضبط المشهد' },
+  show: { en: 'Show labels', ar: 'إظهار التسميات' },
+  hide: { en: 'Hide labels', ar: 'إخفاء التسميات' },
+  note: { en: `This concept uses the owner’s ${site.W.toFixed(2)} × ${site.D.toFixed(2)} m measurements and photos. The ${site.H.toFixed(2)} m ceiling height, wall thickness, sidewalk depth and utility locations are estimates. The rear-left restroom stays in place. Its size needs verification.`,
+          ar: `نموذج تصوّري: ${site.W.toFixed(2)} × ${site.D.toFixed(2)} م حسب قياسات المالك والصور. السقف ${site.H.toFixed(2)} م وسماكة الجدران وعرض الرصيف ونقاط الخدمات افتراضية. الحمّام محفوظ ومقاسه افتراضي.` },
   raw: { en: 'Raw / incoming goods (steps 1-4)', ar: 'مواد نيئة / واردة (الخطوات 1-4)' },
   rte: { en: 'Cooked / ready-to-eat (steps 5-8)', ar: 'مطبوخ / جاهز للأكل (الخطوات 5-8)' },
   staff: { en: 'Staff positions at peak', ar: 'مواقع الموظفين وقت الذروة' },
@@ -77,8 +101,8 @@ const T = {
   offline: { en: 'Download offline viewer', ar: 'نزّل العارض دون اتصال' },
 };
 const EXT = [  // exterior annotations: x, depth, up, en, ar
-  [1.42, -0.25, 2.25, '1 Order + pay window', '1 نافذة الطلب والدفع'],
-  [2.27, -0.25, 2.25, '2 Collect window', '2 نافذة الاستلام'],
+  [1.42, -0.25, 2.25, '1 Order & pay', '1 الطلب والدفع'],
+  [2.27, -0.25, 2.25, '2 Pick up', '2 الاستلام'],
   [0.52, -0.25, 1.2, 'Staff door + deliveries', 'باب الموظفين والتوريد'],
   [2.35, -0.25, 0.35, 'LPG locker (opens outward)', 'خزانة الغاز (تُفتح للخارج)'],
   [2.38, -0.3, 2.45, 'Kitchen exhaust louvre', 'مخرج شفط المطبخ'],
@@ -89,7 +113,7 @@ const EXT = [  // exterior annotations: x, depth, up, en, ar
 const mobileGraphics = !shot && matchMedia('(max-width: 800px), (pointer: coarse)').matches;
 const scene = new THREE.Scene();
 const inner = [], strips = [];
-let renderer, hemi, sun;
+let renderer, hemi, sun, contactShadow;
 
 function initGraphics() {
   // Keep the last frame visible when WebKit composites an idle canvas.
@@ -101,7 +125,24 @@ function initGraphics() {
   renderer.toneMappingExposure = 1.0;
   document.getElementById('stage').appendChild(renderer.domElement);
 
-  scene.background = new THREE.Color(0xf3f1ea);
+  scene.background = new THREE.Color(0xfffaef);
+  // A soft contact shadow grounds the freestanding model, including on phones.
+  // One small alpha texture avoids another per-frame shadow or post-processing pass.
+  const shadow = canvasTex(128, (g, n) => {
+    const grad = g.createRadialGradient(n/2, n/2, 0, n/2, n/2, n/2);
+    grad.addColorStop(0, '#241d17aa');
+    grad.addColorStop(0.55, '#241d1744');
+    grad.addColorStop(1, '#241d1700');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, n, n);
+  });
+  contactShadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(site.W * 2.15, site.D * 1.65),
+    new THREE.MeshBasicMaterial({ map: shadow, transparent: true, depthWrite: false, toneMapped: false })
+  );
+  contactShadow.rotation.x = -Math.PI / 2;
+  contactShadow.position.copy(P(CX + 0.1, site.D * 0.43, -site.step - 0.003));
+  scene.add(contactShadow);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const environment = new RoomEnvironment();
   // Long neutral reflection cards reveal curved steel edges without external HDR files.
@@ -171,7 +212,7 @@ const TEX = {
   tile: canvasTex(512, tiles(4, 8, [236, 240, 236], '#9aa39c', 8, true), 0.8),           // 20 x 10 cm wall tile
   floor: canvasTex(512, tiles(2, 2, [112, 118, 116], '#4c5150', 14, false), 0.6),        // 30 cm floor tile
   pave: canvasTex(512, tiles(4, 4, [176, 172, 162], '#8f8b82', 22, true), 0.8),          // 20 cm pavers
-  stone: canvasTex(256, (g, n) => { g.fillStyle = '#3a3b40'; g.fillRect(0, 0, n, n); noise(g, n, 5000, 0.18, true); noise(g, n, 3000, 0.25, false); }, 0.5),
+  stone: canvasTex(256, (g, n) => { g.fillStyle = '#333832'; g.fillRect(0, 0, n, n); noise(g, n, 3600, 0.09, true); noise(g, n, 3000, 0.25, false); }, 0.5),
   asphalt: canvasTex(256, (g, n) => { g.fillStyle = '#3d3d40'; g.fillRect(0, 0, n, n); noise(g, n, 7000, 0.2, true); noise(g, n, 5000, 0.3, false); }, 0.6),
   carton: canvasTex(256, (g, n) => { g.fillStyle = '#b98d5c'; g.fillRect(0, 0, n, n); for (let y = 0; y < n; y += 4) { g.fillStyle = `rgba(90,60,30,${0.05 + random() * 0.06})`; g.fillRect(0, y, n, 1); } g.fillStyle = 'rgba(70,45,20,0.5)'; g.fillRect(0, n * 0.46, n, n * 0.08); }, 0.45),
   context: canvasTex(256, (g, n) => { g.fillStyle = '#cfcbc1'; g.fillRect(0, 0, n, n); noise(g, n, 4000, 0.07, false); g.fillStyle = 'rgba(0,0,0,0.10)'; g.fillRect(0, 0, n, 2); g.fillRect(0, n / 2, n, 2); }, 1.2),
@@ -250,12 +291,13 @@ let renderPending = false;
 
 function setControlsEnabled(enabled) {
   $('b-menu').hidden = !enabled;
+  $('tour').hidden = !enabled;
   $('ui').inert = !enabled;
   $('ui').style.visibility = enabled ? '' : 'hidden';
 }
 
 function setStatus(message) {
-  $('loading').firstElementChild.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $('loading').classList.toggle('busy', ['loading', 'slow', 'preparing'].includes(message));
   $('status').textContent = T[message][lang];
   $('loading').hidden = false;
 }
@@ -303,17 +345,31 @@ function b64ToBuffer(b64) {
   return u8.buffer;
 }
 
-function applyView(name) {
-  viewName = name;
-  const v = VIEWS[name];
-  const pos = variant === 'B' && v.posB ? v.posB : v.pos;
-  const target = variant === 'B' && v.tgtB ? v.tgtB : v.tgt;
-  updateLanguage();
+function describeView() {
+  const v = VIEWS[viewName];
+  $('current-view').textContent = viewLabel(viewName);
+  $('current-number').textContent = variant + '  ·  ' + String(tour.indexOf(viewName) + 1).padStart(2, '0') + ' / ' + tour.length;
+  $('b-reset').setAttribute('aria-label', T.reset[lang] + ' · ' + viewLabel(viewName));
+  $('b-reset').title = T.reset[lang];
   $('title').textContent = lang === 'ar' ? `إيزي فود - المخطط ${variant} - ${v.ar}` : `Easy Food - Layout ${variant} - ${v.en}`;
   document.title = $('title').textContent;
   $('note').textContent = T.note[lang];
   $('lg-raw').textContent = T.raw[lang]; $('lg-rte').textContent = T.rte[lang]; $('lg-staff').textContent = T.staff[lang];
   $('t-view').textContent = T.view[lang]; $('t-layers').textContent = T.layers[lang]; $('t-help').textContent = T.help[lang];
+  buildLabels(v.labels);
+  document.querySelectorAll('#views button').forEach(button => {
+    const current = button.dataset.v === viewName;
+    button.classList.toggle('on', current);
+    button.setAttribute('aria-pressed', current);
+  });
+  $('legend').style.display = v.labels === 'stations' ? 'block' : 'none';
+}
+
+function applyView(name) {
+  viewName = name;
+  const v = VIEWS[name];
+  const pos = variant === 'B' && v.posB ? v.posB : v.pos;
+  const target = variant === 'B' && v.tgtB ? v.tgtB : v.tgt;
   camera = v.ortho
     ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 60)
     : new THREE.PerspectiveCamera(v.fov, 1, 0.05, 80);
@@ -324,24 +380,26 @@ function applyView(name) {
   controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(target); controls.update();
   for (const [ln, objs] of Object.entries(layers)) objs.forEach(o => (o.visible = !v.hide.includes(ln)));
-  document.querySelectorAll('#layers button').forEach(b => b.classList.toggle('on', !v.hide.includes(b.dataset.l)));
+  markLayers();
   if (v.interior) {
     sun.intensity = 0.15; hemi.intensity = 0.24; inner.forEach(l => (l.intensity = 2.7)); strips.forEach(l => (l.intensity = 3.0)); scene.background.set(0xdfe8ee); scene.environmentIntensity = 0.8;
     sun.position.copy(P(-3, -8, 7));
   } else if (v.exterior) {
-    sun.intensity = 3.2; hemi.intensity = 0.45; inner.forEach(l => (l.intensity = 4.0)); scene.background.set(0xbcd9ee); scene.environmentIntensity = 0.7;
+    sun.intensity = 2.7;
+    hemi.intensity = 0.45;
+    inner.forEach(l => (l.intensity = 4.0));
+    scene.background.set(0xe4dfd5);
+    scene.environmentIntensity = 0.48;
     strips.forEach(l => (l.intensity = 2.0));
     sun.position.copy(P(-5, -9, 9));
-    if (name === 'storefront') scene.background.set(0xe9e4d6);
+    if (name === 'storefront') scene.background.set(0xfffaef);
   } else {
-    sun.intensity = 3.0; hemi.intensity = 0.42; inner.forEach(l => (l.intensity = 0)); scene.background.set(0xe9e4d6); scene.environmentIntensity = 0.75;
+    sun.intensity = 3.0; hemi.intensity = 0.42; inner.forEach(l => (l.intensity = 0)); scene.background.set(0xfffaef); scene.environmentIntensity = 0.75;
     strips.forEach(l => (l.intensity = 0));
     sun.position.copy(P(5, -5, 10));
   }
   sun.target.position.copy(P(CX, 2.5, 0));
-  buildLabels(v.labels);
-  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.v === name));
-  $('legend').style.display = v.labels === 'stations' ? 'block' : 'none';
+  describeView();
   renderer.shadowMap.needsUpdate = true;
   resize();
   controls.addEventListener('change', mobileGraphics ? renderMotion : requestRender);
@@ -379,14 +437,35 @@ function buildLabels(mode) {
 }
 
 function placeLabels() {
+  if (labelsHidden || !labelNodes.length) return;
   const w = innerWidth, h = innerHeight;
-  for (const L of labelNodes) {
-    const p = L.pos.clone().project(camera);
-    const vis = p.z < 1 && (!L.obj || L.obj.visible);
-    L.el.style.display = vis ? 'block' : 'none';
-    L.el.style.left = ((p.x * 0.5 + 0.5) * w) + 'px';
-    L.el.style.top = ((-p.y * 0.5 + 0.5) * h) + 'px';
-  }
+  const occupied = [];
+  // Batch all layout reads. Labels stay aligned to their anchors as the camera moves.
+  const sizes = labelNodes.map(({ el }) => [el.offsetWidth, el.offsetHeight]);
+  labelNodes.forEach(({ el, pos, obj }, index) => {
+    const p = pos.clone().project(camera);
+    const x = (p.x + 1) * w / 2;
+    const y = (1 - p.y) * h / 2;
+    const [width, height] = sizes[index];
+    el.style.visibility = 'hidden';
+    if (p.z >= 1 || p.z < -1 || obj?.visible === false || x < 0 || x > w || y < 0 || y > h) return;
+    const left = Math.max(4, Math.min(w - width - 4, x - width / 2));
+    const right = left + width;
+    for (const step of [0, -1, 1, -2, 2, -3, 3]) {
+      const cy = y + step * (height + 5);
+      const top = cy - height / 2;
+      const bottom = top + height;
+      if (top < 0 || bottom > h) continue;
+      if (occupied.some(b => left < b.right + 3 && right + 3 > b.left && top < b.bottom + 3 && bottom + 3 > b.top)) continue;
+      occupied.push({ left, right, top, bottom });
+      el.style.left = left + width / 2 + 'px';
+      el.style.top = cy + 'px';
+      el.style.setProperty('--leader', Math.max(0, Math.abs(y - cy) - height / 2) + 'px');
+      el.classList.toggle('below', step > 0);
+      el.style.visibility = 'visible';
+      break;
+    }
+  });
 }
 
 function resize() {
@@ -416,12 +495,10 @@ function resize() {
 // OrbitControls emits changes for drag, pinch and wheel. Restore detail once
 // movement stops, without a permanent animation loop or new texture downloads.
 let settleTimer;
+let moving = false;
 function renderMotion() {
   clearTimeout(settleTimer);
-  settleTimer = setTimeout(() => {
-    settleTimer = undefined;
-    requestRender();
-  }, 180);
+  moving = true;
   requestRender();
 }
 
@@ -433,7 +510,7 @@ function fitDrawingBuffer() {
   else if (mobileGraphics) {
     // Bound MSAA colour/depth memory on tablets and memory-constrained phones.
     const pixels = navigator.deviceMemory <= 2 ? 1_000_000 : 2_000_000;
-    ratio = Math.min(devicePixelRatio, settleTimer ? 1.25 : 3, Math.sqrt(pixels / (w * h)));
+    ratio = Math.min(devicePixelRatio, moving ? 1.25 : 3, Math.sqrt(pixels / (w * h)));
   }
   renderer.getSize(bufferSize);
   if (bufferSize.x !== w || bufferSize.y !== h || renderer.getPixelRatio() !== ratio) {
@@ -451,6 +528,15 @@ function requestRender() {
       fitDrawingBuffer();
       renderer.render(scene, camera);
       placeLabels();
+      // Start the idle delay after the lighter frame is drawn. On slower devices
+      // an animation frame can take longer to arrive than the entire delay.
+      if (moving) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          moving = false;
+          requestRender();
+        }, 180);
+      }
       if ($('loading').hidden || !$('recovery').hidden || activeDownload) return;
       $('loading').hidden = true;
       setControlsEnabled(true);
@@ -464,19 +550,32 @@ function requestRender() {
   });
 }
 
+function markLayers() {
+  contactShadow.visible = layers.shell[0].visible && !layers.site[0].visible;
+  document.querySelectorAll('#layers button').forEach(button => {
+    const on = layers[button.dataset.l][0].visible;
+    button.classList.toggle('on', on);
+    button.setAttribute('aria-pressed', on);
+  });
+}
+
 function buildUi() {
   const vb = $('views'); vb.innerHTML = '';
-  for (const [k, v] of Object.entries(VIEWS)) {
-    const b = document.createElement('button'); b.textContent = lang === 'ar' ? v.btn : k.replace('_', ' '); b.dataset.v = k;
-    b.onclick = () => applyView(k); vb.appendChild(b);
+  for (const k of tour) {
+    const b = document.createElement('button'); b.textContent = viewLabel(k); b.dataset.v = k;
+    b.onclick = () => {
+      applyView(k);
+      if (matchMedia('(max-width: 760px), (max-height: 460px)').matches) showPanel(false, true);
+    };
+    vb.appendChild(b);
   }
   const lb = $('layers'); lb.innerHTML = '';
   for (const k of Object.keys(layers).sort()) {
-    const b = document.createElement('button'); b.textContent = k; b.dataset.l = k;
+    const b = document.createElement('button'); b.textContent = layerLabels[k]?.[lang === 'ar' ? 1 : 0] || k; b.dataset.l = k;
     b.onclick = () => {
       const on = !layers[k][0].visible;
       layers[k].forEach(o => (o.visible = on));
-      b.classList.toggle('on', on);
+      markLayers();
       renderer.shadowMap.needsUpdate = true;
       requestRender();
     };
@@ -485,8 +584,11 @@ function buildUi() {
   $('b-lang').textContent = lang === 'ar' ? 'English' : 'العربية';
   $('b-lang').onclick = () => {
     lang = lang === 'ar' ? 'en' : 'ar';
+    updateLanguage();
     buildUi();
-    applyView(viewName);
+    markLayers();
+    describeView();
+    requestRender();
   };
   $('b-layout').textContent = `${T.layout[lang]} ${variant === 'A' ? 'B' : 'A'}`;
   $('b-layout').onclick = () => load(variant === 'A' ? 'B' : 'A');
@@ -609,10 +711,49 @@ async function load(layout) {
   }
 }
 
+let labelsHidden = !shot && matchMedia('(max-width: 640px)').matches;
+function syncLabels() {
+  document.body.classList.toggle('no-annotations', labelsHidden);
+  $('b-labels').textContent = T[labelsHidden ? 'show' : 'hide'][lang];
+  $('b-labels').setAttribute('aria-pressed', !labelsHidden);
+}
+
+function showPanel(open, returnFocus = false) {
+  $('ui').hidden = !open;
+  document.body.classList.toggle('menu-open', open);
+  $('b-menu').setAttribute('aria-expanded', open);
+  $('b-menu-text').textContent = T[open ? 'close' : 'controls'][lang];
+  if (returnFocus) $('b-menu').focus();
+}
+
+$('b-labels').onclick = () => { labelsHidden = !labelsHidden; syncLabels(); placeLabels(); };
+$('b-menu').onclick = () => showPanel($('ui').hidden);
+document.addEventListener('pointerdown', event => {
+  if (!$('ui').hidden && !$('ui').contains(event.target) && !$('b-menu').contains(event.target)) showPanel(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !$('ui').hidden) showPanel(false, true);
+});
+
+function stepView(offset) {
+  applyView(tour[(tour.indexOf(viewName) + offset + tour.length) % tour.length]);
+}
+$('b-prev').onclick = () => stepView(-1);
+$('b-next').onclick = () => stepView(1);
+$('b-reset').onclick = () => applyView(viewName);
+
 function updateLanguage() {
   document.documentElement.lang = lang;
-  document.body.classList.toggle('rtl', lang === 'ar');
-  $('home-link').dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  showPanel(!$('ui').hidden);
+  syncLabels();
+  $('settings-title').textContent = T.settings[lang];
+  $('tour').setAttribute('aria-label', T.view[lang]);
+  for (const id of ['prev', 'next']) {
+    const button = $('b-' + id);
+    button.title = T[id][lang];
+    button.setAttribute('aria-label', button.title);
+  }
   $('home-text').textContent = T.home[lang];
 }
 
@@ -626,6 +767,7 @@ if (!offline && location.protocol === 'file:') {
     initGraphics();
     graphicsAvailable = true;
     addEventListener('resize', resize);
+    document.fonts.addEventListener('loadingdone', placeLabels);
     load(variant);
   } catch (error) {
     console.warn('Easy Food 3D graphics unavailable', error);

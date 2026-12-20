@@ -3,61 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>خطة الافتتاح والمنيو — Easy Food إيزي فود</title>
-  <meta name="description" content="مراحل افتتاح إيزي فود في دمشق، من تجربة الوصفات إلى أول طلب. تصوّر أولي للفطور والغداء والصوصات والتكلفة، قابل للتعديل.">
-  <meta name="theme-color" content="#146B45">
+  <title data-en="Opening and tasting guide — Easy Food">دليل الافتتاح والتذوّق — Easy Food إيزي فود</title>
+  <meta data-en-content="Breakfast to lunch on Brazil Street in Damascus. Try the sauce tasting card and explore Easy Food’s proposed menu, opening plan and estimated costs." name="description" content="من الصبح للظهر في شارع البرازيل بدمشق. جرّب بطاقة تذوّق الصوصات واستكشف المنيو وخطّة افتتاح إيزي فود وتكلفتها التقديرية.">
+  <meta name="theme-color" content="#083F32">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Easy Food — خطة الافتتاح والمنيو">
-  <meta property="og:description" content="مراحل افتتاح إيزي فود في دمشق، من تجربة الوصفات إلى أول طلب. تصوّر أولي للفطور والغداء والصوصات والتكلفة، قابل للتعديل.">
+  <meta data-en-content="Easy Food — Opening and tasting guide" property="og:title" content="Easy Food — دليل الافتتاح والتذوّق">
+  <meta data-en-content="Breakfast to lunch on Brazil Street in Damascus. Try the sauce tasting card and explore Easy Food’s proposed menu, opening plan and estimated costs." property="og:description" content="من الصبح للظهر في شارع البرازيل بدمشق. جرّب بطاقة تذوّق الصوصات واستكشف المنيو وخطّة افتتاح إيزي فود وتكلفتها التقديرية.">
   <meta property="og:image" content="https://amerkallajo.github.io/easy-food/assets/img/menu/full/morning-lineup.jpg">
   <meta property="og:locale" content="ar_SY">
-  <link rel="icon" type="image/svg+xml" href="easy-food-identity-v2-green/assets/logos/symbol-forest.svg">
-  <link rel="preload" href="assets/fonts/Cairo-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/daylight/icon.svg">
+  <script>
+    const planRoot = document.documentElement;
+    planRoot.classList.add('js');
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+      planRoot.lang = 'en';
+      planRoot.dir = 'ltr';
+    }
+    const planFont = document.createElement('link');
+    planFont.rel = 'preload';
+    planFont.as = 'font';
+    planFont.type = 'font/woff2';
+    planFont.crossOrigin = 'anonymous';
+    planFont.href = 'assets/fonts/' + (planRoot.lang === 'en' ? 'BricolageGrotesque' : 'Alexandria') + '-Variable.woff2';
+    document.head.append(planFont);
+  </script>
   <link rel="stylesheet" href="assets/site.css?v=20261203">
-  <link rel="stylesheet" href="assets/plan.css?v=2">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="assets/daylight.css">
+  <link rel="stylesheet" href="assets/plan.css?v=4">
+  <script src="assets/plan.js?v=4" defer></script>
   <script src="assets/site.js?v=20261216-2" defer></script>
-  <script src="assets/plan.js?v=2" defer></script>
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-slashes" viewBox="0 0 117 74"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round"><path d="M9 64 36 10"/><path d="M45 64 72 10"/><path d="M81 64 108 10"/></g></symbol>
+    <symbol id="i-rise" viewBox="0 0 52 42">
+      <g fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+        <path d="M4 31q22-2 44 0M15 38q12-1.6 23 0M13 30a13 13 0 0 1 26 0M26 3l.6 7M10 9l5 5M41 8l-4 6M2 21l5 2M49 21l-5 2"/>
+      </g>
+    </symbol>
+    <symbol id="i-noon" viewBox="0 0 52 52">
+      <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+        <path d="M38 26c0 16-24 16-24 0 0-17 24-16 24 0ZM26 3l1 5M9 10l5 4M43 9l-5 5M3 26l5 1M49 26l-5-1M10 43l4-5M43 43l-5-5M26 49l-.5-5"/>
+      </g>
+    </symbol>
+    <symbol id="i-taste" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M5 4v9q0 6 6 6t6-6l1-9m-7 0v9m0 6-1 16M30 35V20c-4-1-6-4-5-9 1-10 11-10 11 0q1 7-6 9"/>
+      </g>
+    </symbol>
+    <symbol id="i-window" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 14 4-9h26l4 9q0 7-8 2-4 6-9 0-5 6-9 0-7 5-8-2Zm8 2 2-10m7 10V6m9 10-2-10M6 19v15h28V19M4 28h32"/>
+      </g>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 23c0 17-26 17-26 0S32 6 32 23ZM20 5v5M15 4h10M30 13l4-4M19 15v9l6 2"/>
+      </g>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 12h26l2 23H5Zm7 4q-1-13 6-13t6 13M14 25l4 4 8-9"/>
+      </g>
+    </symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></g></symbol>
   </svg>
 
-  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <a data-en="Skip to content" class="skip-link" href="#main">انتقل إلى المحتوى</a>
 
   <header class="site-header" data-header>
     <div class="container site-header__row">
-      <a class="brand" href="index.html?lang=ar" aria-label="Easy Food — إيزي فود، الصفحة الرئيسية">
-        <span class="logo-crop"><img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-forest.svg" alt="" width="1060" height="400"></span>
+      <a data-en-aria-label="Easy Food home" class="brand" href="index.html?lang=ar" data-local aria-label="Easy Food — إيزي فود، الصفحة الرئيسية">
+        <img class="day-logo" src="assets/daylight/logo.svg" width="230" height="64" alt="Easy Food">
       </a>
 
+      <a class="locale" lang="en" hreflang="en" href="?lang=en" aria-label="View in English" data-en-aria-label="View in Arabic">EN</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-        <span class="menu-toggle__label">القائمة</span>
+        <span data-en="Menu" class="menu-toggle__label">القائمة</span>
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
       </button>
 
-      <nav class="site-nav" id="site-nav" aria-label="أقسام الخطة" data-nav>
+      <nav data-en-aria-label="Plan sections" class="site-nav" id="site-nav" aria-label="أقسام الخطة" data-nav>
         <ul class="site-nav__list">
-          <li><a href="#road" data-nav-link><span class="site-nav__no" lang="en">01</span>الافتتاح</a></li>
-          <li><a href="#day" data-nav-link><span class="site-nav__no" lang="en">02</span>يوم العمل</a></li>
-          <li><a href="#menu" data-nav-link><span class="site-nav__no" lang="en">03</span>المنيو</a></li>
-          <li><a href="#sauces" data-nav-link><span class="site-nav__no" lang="en">04</span>الصوصات</a></li>
-          <li><a href="#numbers" data-nav-link><span class="site-nav__no" lang="en">05</span>التكاليف</a></li>
-          <li><a href="#month" data-nav-link><span class="site-nav__no" lang="en">06</span>التحضير</a></li>
+          <li><a data-en="Opening" href="#road" data-nav-link><span class="site-nav__no" lang="en">01</span>الافتتاح</a></li>
+          <li><a data-en="Daily service" href="#day" data-nav-link><span class="site-nav__no" lang="en">02</span>يوم العمل</a></li>
+          <li><a data-en="Menu" href="#menu" data-nav-link><span class="site-nav__no" lang="en">03</span>المنيو</a></li>
+          <li><a data-en="Sauces" href="#sauces" data-nav-link><span class="site-nav__no" lang="en">04</span>الصوصات</a></li>
+          <li><a data-en="Costs" href="#numbers" data-nav-link><span class="site-nav__no" lang="en">05</span>التكاليف</a></li>
+          <li><a data-en="Checklist" href="#month" data-nav-link><span class="site-nav__no" lang="en">06</span>التحضير</a></li>
         </ul>
-        <a class="btn btn--lime site-nav__cta" href="index.html?lang=ar">
-          <svg class="btn__mark" aria-hidden="true"><use href="#i-slashes"/></svg>الصفحة الرئيسية للمشروع
+        <a data-en="Project home" class="btn btn--lime site-nav__cta" href="index.html?lang=ar" data-local>
+          <svg class="btn__icon" aria-hidden="true"><use href="#i-rise"/></svg>الصفحة الرئيسية للمشروع
         </a>
       </nav>
 
-      <a class="header-cta" href="index.html?lang=ar" aria-label="الصفحة الرئيسية">
-        <span>الرئيسية</span>
-        <span class="header-cta__badge" aria-hidden="true"><svg><use href="#i-slashes"/></svg></span>
+      <a data-en-aria-label="Homepage" class="header-cta" href="index.html?lang=ar" data-local aria-label="الصفحة الرئيسية">
+        <span data-en="Home">الرئيسية</span>
+        <span class="header-cta__badge" aria-hidden="true"><svg><use href="#i-rise"/></svg></span>
       </a>
     </div>
   </header>
@@ -67,30 +111,34 @@
     <section class="hero plan-hero" aria-labelledby="hero-title">
       <div class="hero__panel">
         <div class="hero__content">
-          <p class="eyebrow" data-hero><svg class="eyebrow__mark" aria-hidden="true"><use href="#i-slashes"/></svg>خطة الافتتاح · شارع البرازيل، دمشق</p>
-          <h1 class="hero__title" id="hero-title" data-hero>من الفكرة <span>لأوّل طلب.</span></h1>
-          <p class="hero__lead" data-hero>إيزي فود مشروع مطعم صغير للسفري. الفكرة أن نبدأ بساندويشات الفطور من الساعة 6 صباحاً حتى 12 ظهراً، أو حتى الواحدة حسب الطلب، ثم نقدّم الغداء.</p>
+          <p data-en="Opening and tasting guide · Damascus" class="eyebrow" data-hero><svg class="eyebrow__mark" aria-hidden="true"><use href="#i-rise"/></svg>دليل الافتتاح والتذوّق · دمشق</p>
+          <h1 data-en="Breakfast" class="hero__title" id="hero-title" data-hero>من الصبح <span data-en="to lunch">للغدا<svg viewBox="0 0 270 24" preserveAspectRatio="none" aria-hidden="true"><path d="M5 17Q119-4 265 11Q181 9 107 21" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
+          <p data-en="Labneh with mint and za’atar from 6 am to noon, or 1 pm if there’s demand. Then grilled chicken in saj bread with garlic yogurt. That’s the idea for our takeaway window on Brazil Street." class="hero__lead" data-hero>بشبّاك سفري على شارع البرازيل، منجرّب لبنة بالنعناع والزعتر من السادسة للظهر أو الواحدة حسب الطلب. وبعدها صاج دجاج مشوي مع ثوم باللبن.</p>
           <div class="hero__actions" data-hero>
-            <a class="btn btn--lime" href="#road">مراحل الافتتاح</a>
-            <a class="btn btn--line-light" href="#menu">المنيو بالصور</a>
+            <a data-en="Opening plan" class="btn btn--lime" href="#road">مراحل الافتتاح<svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a data-en="Tasting card" class="btn btn--line-light" href="#tasting"><svg class="btn__icon" aria-hidden="true"><use href="#i-taste"/></svg>بطاقة التذوّق</a>
           </div>
-          <p class="plan-status" data-hero>الخطة أولية. شكل المحل والنموذج ثلاثي الأبعاد والمنيو والصوصات والمواعيد كلّها قابلة للتعديل.</p>
+          <p data-en="The storefront, model, menu and plan are all open to change." class="plan-status" data-hero>شكل المحل والنموذج والمنيو والخطة كلّها مقترحات قابلة للتعديل.</p>
         </div>
-        <svg class="hero__mark" aria-hidden="true" focusable="false"><use href="#i-slashes"/></svg>
       </div>
 
       <figure class="hero__media">
-        <img class="hero__img"
+        <svg class="sun-doodle" viewBox="0 0 130 110" aria-hidden="true">
+          <g fill="none" stroke-linecap="round" stroke-width="8" stroke="currentColor">
+            <path d="M7 50Q26 57 43 70M42 13Q57 33 65 54M100 6Q98 25 93 45M8 100l21-1"/>
+          </g>
+        </svg>
+        <img data-en-alt="Breakfast counter concept with sandwiches in green paper, color-coded labels, fruit and bottled water." class="hero__img"
              src="assets/img/menu/morning-lineup-1000.webp"
              srcset="assets/img/menu/morning-lineup-640.webp 640w, assets/img/menu/morning-lineup-1000.webp 1000w, assets/img/menu/morning-lineup-1536.webp 1536w"
-             sizes="(min-width: 1000px) 56vw, 100vw"
+             sizes="(min-width: 1400px) 709px, (min-width: 1000px) 51vw, 94vw"
              width="1536" height="1024" fetchpriority="high" decoding="async"
              alt="تصوّر لكاونتر الصباح: صف من الساندويشات الملفوفة بورق أخضر مع ستيكرات، بعضها مفتوح يظهر اللبنة والجبنة والبيض والمرتديلا، مع مياه وفواكه.">
         <figcaption class="hero__caption">
-          <span class="tag tag--lime">صورة مولّدة</span>
-          <span>كاونتر الفطور</span>
+          <svg aria-hidden="true"><use href="#i-rise"/></svg>
+          <span data-en="Breakfast at">فطور من</span> <strong lang="en">06:00</strong>
         </figcaption>
-        <a class="hero__zoom" href="assets/img/menu/full/morning-lineup.jpg" data-lightbox="hero"
+        <a data-en-title="Breakfast counter" data-en-caption="Wrap sandwiches in small batches. Label each filling with a name and a color so it’s easy to spot." data-en-aria-label="Enlarge the breakfast counter image" class="hero__zoom" href="assets/img/menu/full/morning-lineup.jpg" data-lightbox="hero"
            data-preview="assets/img/menu/morning-lineup-1536.webp" data-title="كاونتر الصباح"
            data-caption="نقترح لفّ الساندويشات على دفعات وتمييز كل حشوة بملصق يحمل اسمها ولوناً خاصاً." aria-label="تكبير صورة كاونتر الصباح">
           <svg aria-hidden="true"><use href="#i-zoom"/></svg>
@@ -101,44 +149,48 @@
     <section class="section section--road" id="road" aria-labelledby="road-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en">01</span> مراحل الافتتاح</p>
-          <h2 class="sec-head__title" id="road-title">كيف نبدأ؟</h2>
-          <div class="sec-head__aside"><p>المدد تقديرية، ويتوقّف الافتتاح على التراخيص وجاهزية المطبخ ونتائج التجربة.</p></div>
+          <p data-en="Opening plan" class="sec-index"><svg aria-hidden="true"><use href="#i-rise"/></svg><span lang="en">01</span> مراحل الافتتاح</p>
+          <h2 data-en="Before we open" class="sec-head__title" id="road-title">قبل ما نفتح الشبّاك</h2>
+          <div class="sec-head__aside"><p data-en="Four stages from the first tasting to the first order. Timing depends on permits, kitchen readiness and trial results.">أربع مراحل من تجربة الوصفات إلى أول طلب. المدد تقديرية وترتبط بالتراخيص وجاهزية المطبخ ونتائج التجربة.</p></div>
         </header>
         <ol class="road">
           <li class="stop">
-            <p class="stop__when">الشهر السابق للاستلام</p>
-            <h3>تجربة المنيو</h3>
-            <p>تذوّق الأصناف مع الطلاب والأهالي، ومقارنة أسعار الموردين ووزن الحصص.</p>
-            <a href="#month">مهام الأسابيع الأربعة</a>
+            <svg class="stop-icon" aria-hidden="true"><use href="#i-taste"/></svg>
+            <p data-en="Month before handover" class="stop__when">الشهر السابق للاستلام</p>
+            <h3 data-en="Test the menu">تجربة المنيو</h3>
+            <p data-en="Invite 15 to 20 people to try both sandwiches. Compare three sauces and weigh the portions.">نجرّب الصنفين مع 15 إلى 20 شخصاً، ونقارن ثلاث صوصات ونزن الحصص.</p>
+            <a data-en="Four-week checklist" href="#month">مهام الأسابيع الأربعة</a>
           </li>
           <li class="stop">
-            <p class="stop__when">من 4 إلى 6 أسابيع</p>
-            <h3>تجهيز المحل</h3>
-            <p>تأكيد القياسات والتراخيص، ثم تمديدات المياه والكهرباء والتهوية وتركيب المعدات.</p>
-            <a href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow">جولة في المطبخ</a>
+            <svg class="stop-icon" aria-hidden="true"><use href="#i-window"/></svg>
+            <p data-en="4 to 6 weeks" class="stop__when">من 4 إلى 6 أسابيع</p>
+            <h3 data-en="Fit out the shop">تجهيز المحل</h3>
+            <p data-en="Check dimensions, permits, water, power and ventilation before installing equipment.">نتحقّق من القياسات والتراخيص والمياه والكهرباء والتهوية قبل تركيب المعدات.</p>
+            <a data-en="Tour the kitchen" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow">جولة في المطبخ</a>
           </li>
           <li class="stop">
-            <p class="stop__when">أسبوع أو أسبوعان</p>
-            <h3>تشغيل تجريبي</h3>
-            <p>اختبار التبريد، ومحاكاة ثلاث فترات خدمة لقياس وقت الطلب والهدر قبل استقبال الزبائن.</p>
+            <svg class="stop-icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <p data-en="1 or 2 weeks" class="stop__when">أسبوع أو أسبوعان</p>
+            <h3 data-en="Run a trial">تشغيل تجريبي</h3>
+            <p data-en="Check refrigeration and rehearse three service periods to measure prep time and waste.">نفحص التبريد ونحاكي ثلاث فترات خدمة لقياس وقت التجهيز والهدر.</p>
           </li>
           <li class="stop">
-            <p class="stop__when">بعد تقييم التجربة</p>
-            <h3>فتح النافذة</h3>
-            <p>تقديم الفطور والغداء للسفري. نراجع الإقبال في الشهر الأول قبل إضافة التوصيل أو الدوام المسائي.</p>
+            <svg class="stop-icon" aria-hidden="true"><use href="#i-bag"/></svg>
+            <p data-en="After reviewing the trial" class="stop__when">بعد تقييم التجربة</p>
+            <h3 data-en="Open the window">فتح النافذة</h3>
+            <p data-en="Start with breakfast and lunch. Track demand for a month before considering delivery or evening service.">نبدأ بالفطور والغداء ونراقب الإقبال شهراً قبل إضافة التوصيل أو الدوام المسائي.</p>
           </li>
         </ol>
         <details class="fold" id="decisions">
-          <summary>كيف يمكن أن يتغيّر الدوام في رمضان والعطل؟</summary>
+          <summary data-en="How could Ramadan and school holidays affect hours?">كيف يمكن أن يتغيّر الدوام في رمضان والعطل؟</summary>
           <div class="seasons">
             <div>
-              <h3>رمضان</h3>
-              <p>إذا تزامن التجهيز مع رمضان، يمكن تجربة علب الإفطار بالحجز المسبق وتأجيل الدوام الكامل إلى ما بعد العيد. ينتهي الحجز المقترح ظهراً ويبدأ التجهيز عند الواحدة للتسليم قبل المغرب.</p>
+              <h3 data-en="Ramadan">رمضان</h3>
+              <p data-en="If the fit-out overlaps with Ramadan, we could test preordered iftar boxes and start regular hours after Eid. Orders would close at noon, with prep from 1 pm for pickup before sunset.">إذا تزامن التجهيز مع رمضان، يمكن تجربة علب الإفطار بالحجز المسبق وتأجيل الدوام الكامل إلى ما بعد العيد. ينتهي الحجز المقترح ظهراً ويبدأ التجهيز عند الواحدة للتسليم قبل المغرب.</p>
             </div>
             <div>
-              <h3>الامتحانات والعطلة الصيفية</h3>
-              <p>تتغيّر أوقات خروج الطلاب في الامتحانات، فنجرّب دفعات أصغر. وفي الصيف يمكن تجربة فطور للمكاتب والعاملين في الحيّ.</p>
+              <h3 data-en="Exams and summer holidays">الامتحانات والعطلة الصيفية</h3>
+              <p data-en="Try smaller batches when school dismissal times vary during exams. In summer, test breakfast for nearby offices and local workers.">تتغيّر أوقات خروج الطلاب في الامتحانات، فنجرّب دفعات أصغر. وفي الصيف يمكن تجربة فطور للمكاتب والعاملين في الحيّ.</p>
             </div>
           </div>
         </details>
@@ -148,39 +200,65 @@
     <section class="section section--day" id="day" aria-labelledby="day-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en">02</span> يوم العمل</p>
-          <h2 class="sec-head__title" id="day-title">فطور وبعده غداء</h2>
-          <div class="sec-head__aside"><p>نقترح تقديم الوجبتين من الأحد إلى الخميس، والغداء فقط يوم السبت، وإغلاق المحل يوم الجمعة. نختبر هذه المواعيد خلال الشهر الأول.</p></div>
+          <p data-en="Daily service" class="sec-index"><svg aria-hidden="true"><use href="#i-rise"/></svg><span lang="en">02</span> يوم العمل</p>
+          <h2 data-en="Two sandwiches, one day" class="sec-head__title" id="day-title">ساندويشتان ليوم واحد</h2>
+          <div class="sec-head__aside"><p data-en="The proposed schedule covers breakfast and lunch Sunday to Thursday, lunch only on Saturday and a day off on Friday. Review hours after the first month.">نقترح تجربة الصنفين من الأحد إلى الخميس. السبت للغداء فقط والجمعة عطلة. نعدّل المواعيد بعد الشهر الأول.</p></div>
         </header>
         <div class="day-split" id="concept">
           <article class="half">
-            <h3 class="half__title">ساندويشات الفطور</h3>
-            <p class="half__time" dir="ltr">06:00 – 12:00</p>
-            <p>يمكن تمديد الفطور حتى الواحدة ظهراً بحسب الإقبال. خمس حشوات بخبز أبيض أو أسمر، مع ملصق لكل حشوة لتسهيل الاستلام قبل المدرسة.</p>
-            <a href="#breakfast">خيارات الفطور</a>
+            <a data-en-title="Labneh, mint and za’atar" href="assets/daylight/morning.webp" data-lightbox="pair" data-title="لبنة بالنعناع والزعتر" class="pair-photo">
+              <img data-en-alt="Labneh sandwich with mint, za’atar and cucumber" src="assets/daylight/morning-760.webp"
+                   srcset="assets/daylight/morning-760.webp 760w, assets/daylight/morning.webp 1254w"
+                   sizes="(min-width: 1440px) 644px, (min-width: 760px) 45vw, 92vw" alt="ساندويشة لبنة ونعناع مع زعتر وخيار" width="1254" height="1254" loading="lazy" decoding="async">
+              <svg aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
+            <p data-en="Breakfast" class="half__time"><svg aria-hidden="true"><use href="#i-rise"/></svg>الفطور <b lang="en">06:00 – 12:00</b></p>
+            <h3 data-en="Labneh, mint and za’atar" class="half__title">لبنة بالنعناع والزعتر</h3>
+            <p data-en="Soft bread, strained yogurt and crunchy cucumber. Wrap in small batches before the school bell. Breakfast could run until 1 pm if there’s demand.">خبز طري، لبنة مصفّاة وخيار مقرمش. نلفّها على دفعات صغيرة قبل جرس المدرسة. ممكن نمدّد الفطور حتى الواحدة حسب الإقبال.</p>
+            <a data-en="Breakfast menu" href="#breakfast">خيارات الفطور <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
           <article class="half half--lunch">
-            <h3 class="half__title">وجبات الغداء</h3>
-            <p class="half__time" dir="ltr">12:00 – 16:00</p>
-            <p>يبدأ الغداء بعد الفطور مباشرة، عند الثانية عشرة أو الواحدة إذا امتدّ الفطور. رز أو سلطة أو ساندويش صاج مع جاج أو لحمة مشوية وصوص حسب الاختيار. نقترح الشوي على الصاج والشواية من دون قلي.</p>
-            <a href="#lunch">خيارات الغداء</a>
+            <a data-en-title="Grilled chicken saj" href="assets/daylight/saj.webp" data-lightbox="pair" data-title="صاج دجاج مشوي" class="pair-photo">
+              <img data-en-alt="Grilled chicken wrapped in thin saj flatbread" src="assets/daylight/saj-760.webp"
+                   srcset="assets/daylight/saj-760.webp 760w, assets/daylight/saj.webp 1254w"
+                   sizes="(min-width: 1440px) 644px, (min-width: 760px) 45vw, 92vw" alt="ساندويشة دجاج مشوي ملفوفة بخبز الصاج" width="1254" height="1254" loading="lazy" decoding="async">
+              <svg aria-hidden="true"><use href="#i-zoom"/></svg>
+            </a>
+            <p data-en="Lunch" class="half__time"><svg aria-hidden="true"><use href="#i-noon"/></svg>الغداء <b lang="en">12:00 – 16:00</b></p>
+            <h3 data-en="Grilled chicken saj" class="half__title">صاج دجاج مشوي</h3>
+            <p data-en="Grilled chicken, lettuce, pickles and garlic yogurt, pressed on a hot griddle. Lunch starts when breakfast ends, at noon or 1 pm on extended days.">دجاج مشوي، خسّ ومخلّل مع ثوم باللبن. نكبس اللفّة على الصاج من دون قلي. يبدأ الغداء بعد الفطور مباشرة، عند الظهر أو الواحدة إذا مدّدنا الفطور.</p>
+            <a data-en="Lunch menu" href="#lunch">خيارات الغداء <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </article>
         </div>
+        <p data-en="AI-generated images show how the meals might look." class="photo-credit">الصور تصوّرات مولّدة بالذكاء الاصطناعي لتجربة شكل الوجبات.</p>
+        <details class="fold" id="prep">
+          <summary data-en="How do we test the filling, packaging and food safety?">كيف نختبر الحشوة والتغليف وسلامة التحضير؟</summary>
+          <div class="seasons">
+            <div>
+              <h3 data-en="Will the bread hold up?">هل يبقى الخبز متماسكاً؟</h3>
+              <p data-en="Weigh the filling and test the wrap right away, then again after 10 minutes in takeaway paper. Check for soggy bread or leaking sauce. Change one thing at a time, such as the amount of sauce or the wrapping method.">نزن الحشوة ونجرّب اللفّة فور تجهيزها وبعد 10 دقائق في ورق السفري. نراقب رطوبة الخبز وتسرّب الصوص. نعدّل كمية الصوص أو طريقة اللفّ، عاملاً واحداً في كل تجربة.</p>
+            </div>
+            <div>
+              <h3 data-en="Before tasting">قبل أي تذوّق</h3>
+              <p data-en="Review allergens with participants. Keep utensils for raw chicken separate from ready-to-eat food. Use a thermometer to check that the center of the chicken reaches at least 74°C. Keep labneh and cold sauces at 4°C or below and log temperatures.">نراجع مسبّبات الحساسية مع المشاركين. نفصل أدوات الدجاج النيّئ عن الطعام الجاهز، ونتحقّق بميزان حرارة من وصول وسط الدجاج إلى 74°م على الأقل. نحفظ اللبنة والصلصات الباردة عند 4°م أو أقل ونسجّل الحرارة.</p>
+            </div>
+          </div>
+        </details>
         <details class="fold">
-          <summary>من التحضير إلى الإغلاق · جدول الفريق المقترح</summary>
+          <summary data-en="Proposed shifts from prep to closing">من التحضير إلى الإغلاق · جدول الفريق المقترح</summary>
           <ol class="timeline">
-            <li><time dir="ltr">05:00</time><div><h3>قبل فتح النافذة</h3><p>استلام الخبز وفحص البرادات وتسجيل حرارتها. تُلفّ الدفعة الأولى بحسب الطلبات المسبقة وتُحفظ مبردة.</p></div></li>
-            <li><time dir="ltr">06:00</time><div><h3>فتح نافذة الفطور</h3><p>تسليم الطلبات المحجوزة وتجهيز دفعات صغيرة خلال ذروة المدارس بين السابعة والثامنة. الهدف تسليم الطلب الجاهز خلال 30 ثانية.</p></div></li>
-            <li><time dir="ltr">08:00</time><div><h3>تحضير الغداء بالتوازي مع الفطور</h3><p>غسل الخضار وتقطيعها وتجهيز الصوصات. ينضمّ الطبّاخ عند العاشرة لتحضير الرز والشواية.</p></div></li>
-            <li><time dir="ltr">12:00</time><div><h3>موعد الانتقال للغداء</h3><p>حسب حجم الطلب، ينتهي الفطور عند الظهر أو يستمرّ حتى 13:00. يبدأ الشوي على دفعات صغيرة مع الانتقال للغداء.</p></div></li>
-            <li><time dir="ltr">13:00</time><div><h3>ذروة الغداء المتوقعة</h3><p>نقيس سرعة الخدمة حتى 14:30. الهدف تجهيز الصحن خلال دقيقة وساندويش الصاج خلال دقيقة ونصف.</p></div></li>
-            <li><time dir="ltr">16:00</time><div><h3>انتهاء الخدمة</h3><p>إقفال الطلبات ومراجعة المبيعات والهدر، ثم التنظيف وتجهيز طلبات الموردين لليوم التالي.</p></div></li>
+            <li><time dir="ltr">05:00</time><div><h3 data-en="Before opening">قبل فتح النافذة</h3><p data-en="Receive the bread and log fridge temperatures. Wrap the first batch based on preorders and keep it refrigerated.">استلام الخبز وفحص البرادات وتسجيل حرارتها. تُلفّ الدفعة الأولى بحسب الطلبات المسبقة وتُحفظ مبردة.</p></div></li>
+            <li><time dir="ltr">06:00</time><div><h3 data-en="Open for breakfast">فتح نافذة الفطور</h3><p data-en="Hand out preorders and prep small batches through the 7 to 8 am school rush. Aim to hand over ready orders within 30 seconds.">تسليم الطلبات المحجوزة وتجهيز دفعات صغيرة خلال ذروة المدارس بين السابعة والثامنة. الهدف تسليم الطلب الجاهز خلال 30 ثانية.</p></div></li>
+            <li><time dir="ltr">08:00</time><div><h3 data-en="Start lunch prep during breakfast">تحضير الغداء بالتوازي مع الفطور</h3><p data-en="Wash and cut vegetables and make sauces. The cook arrives at 10 am to prepare the rice and grill.">غسل الخضار وتقطيعها وتجهيز الصوصات. ينضمّ الطبّاخ عند العاشرة لتحضير الرز والشواية.</p></div></li>
+            <li><time dir="ltr">12:00</time><div><h3 data-en="Switch to lunch">موعد الانتقال للغداء</h3><p data-en="Finish breakfast at noon or extend it to 1 pm depending on demand. Start grilling in small batches as lunch begins.">حسب حجم الطلب، ينتهي الفطور عند الظهر أو يستمرّ حتى 13:00. يبدأ الشوي على دفعات صغيرة مع الانتقال للغداء.</p></div></li>
+            <li><time dir="ltr">13:00</time><div><h3 data-en="Expected lunch rush">ذروة الغداء المتوقعة</h3><p data-en="Track service speed until 2:30 pm. Aim for one minute per bowl and 90 seconds per wrap.">نقيس سرعة الخدمة حتى 14:30. الهدف تجهيز الصحن خلال دقيقة وساندويش الصاج خلال دقيقة ونصف.</p></div></li>
+            <li><time dir="ltr">16:00</time><div><h3 data-en="End of service">انتهاء الخدمة</h3><p data-en="Close orders, review sales and waste, clean up and prepare supplier orders for the next day.">إقفال الطلبات ومراجعة المبيعات والهدر، ثم التنظيف وتجهيز طلبات الموردين لليوم التالي.</p></div></li>
           </ol>
           <div class="staff">
-            <div><b>مسؤول التحضير</b><span>05:00 – 13:00</span><p>ساندويشات الفطور والخضار والصوصات.</p></div>
-            <div><b>مسؤول النافذة</b><span>05:45 – 13:45</span><p>استلام الطلبات والمحاسبة والتسليم.</p></div>
-            <div><b>الطبّاخ</b><span>10:00 – 18:00</span><p>تحضير الغداء والشوي وتنظيف المطبخ.</p></div>
-            <div><b>مساعد لوقت الغداء</b><span>12:00 – 16:30</span><p>تجميع الأطباق ثم استلام النافذة وإقفال الصندوق.</p></div>
+            <div><b data-en="Prep lead">مسؤول التحضير</b><span>05:00 – 13:00</span><p data-en="Breakfast sandwiches, vegetables and sauces.">ساندويشات الفطور والخضار والصوصات.</p></div>
+            <div><b data-en="Window lead">مسؤول النافذة</b><span>05:45 – 13:45</span><p data-en="Orders, payments and handoff.">استلام الطلبات والمحاسبة والتسليم.</p></div>
+            <div><b data-en="Cook">الطبّاخ</b><span>10:00 – 18:00</span><p data-en="Lunch prep, grilling and kitchen cleanup.">تحضير الغداء والشوي وتنظيف المطبخ.</p></div>
+            <div><b data-en="Lunch assistant">مساعد لوقت الغداء</b><span>12:00 – 16:30</span><p data-en="Assemble meals, then cover the window and close the till.">تجميع الأطباق ثم استلام النافذة وإقفال الصندوق.</p></div>
           </div>
         </details>
       </div>
@@ -191,201 +269,250 @@
       <span class="menu-anchor" id="lunch"></span>
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en">03</span> المنيو المقترح</p>
-          <h2 class="sec-head__title" id="menu-title">شو في عالمنيو؟</h2>
-          <div class="sec-head__aside"><p>الصور مولّدة بالذكاء الاصطناعي لتوضيح شكل الأطباق. الوصفات والحصص قابلة للتغيير، والقيم الغذائية والأسعار بالليرة السورية الجديدة تقديرية.</p></div>
+          <p data-en="Proposed menu" class="sec-index"><svg aria-hidden="true"><use href="#i-rise"/></svg><span lang="en">03</span> المنيو المقترح</p>
+          <h2 data-en="What’s on the menu?" class="sec-head__title" id="menu-title">شو في عالمنيو؟</h2>
+          <div class="sec-head__aside"><p data-en="Images are illustrative. Recipes and portions are still being tested. Nutrition figures and prices in new Syrian pounds (SYP) are estimates.">الصور مولّدة للتوضيح. الوصفات والحصص قيد التجربة، والقيم الغذائية والأسعار بالليرة السورية الجديدة تقديرية.</p></div>
         </header>
-        <nav class="menu-switch" aria-label="اختر الوجبة">
-          <a href="#breakfast" aria-controls="breakfast-menu">الفطور</a>
-          <a href="#lunch" aria-controls="lunch-menu">الغداء</a>
+        <nav data-en-aria-label="Choose a meal" class="menu-switch" aria-label="اختر الوجبة">
+          <a data-en="Breakfast" href="#breakfast" aria-controls="breakfast-menu">الفطور</a>
+          <a data-en="Lunch" href="#lunch" aria-controls="lunch-menu">الغداء</a>
         </nav>
 
         <div id="breakfast-menu" class="menu-panel">
-          <h3>الفطور من السادسة صباحاً حتى الظهر، وقد يمتدّ حتى الواحدة حسب الطلب.</h3>
+          <h3 data-en="Breakfast runs from 6 am to noon, with an optional extension to 1 pm.">الفطور من السادسة صباحاً حتى الظهر، وقد يمتدّ حتى الواحدة حسب الطلب.</h3>
           <div class="menu-grid">
             <article class="dish" data-reveal>
-              <a class="dish__media" href="assets/img/menu/full/morning-labneh.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-labneh-1536.webp" data-title="لبنة وزعتر" data-caption="لبنة، خيار، نعناع، زيتون، زعتر، ورشّة زيت زيتون.">
-                <img src="assets/img/menu/morning-labneh-640.webp" srcset="assets/img/menu/morning-labneh-640.webp 640w, assets/img/menu/morning-labneh-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة لبنة مع خيار ونعناع وزيتون وزعتر، ملفوفة بورق أخضر.">
+              <a data-en-title="Labneh, mint and za’atar" data-en-caption="Labneh, cucumber, mint, olives, za’atar and a drizzle of olive oil." class="dish__media" href="assets/img/menu/full/morning-labneh.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-labneh-1536.webp" data-title="لبنة بالنعناع والزعتر" data-caption="لبنة، خيار، نعناع، زيتون، زعتر، ورشّة زيت زيتون.">
+                <img data-en-alt="A labneh sandwich with cucumber, mint, olives and za’atar in green paper." src="assets/img/menu/morning-labneh-640.webp" srcset="assets/img/menu/morning-labneh-640.webp 640w, assets/img/menu/morning-labneh-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة لبنة مع خيار ونعناع وزيتون وزعتر، ملفوفة بورق أخضر.">
               </a>
               <div class="dish__body">
-                <div class="dish__name"><div><h3>لبنة وزعتر</h3><span class="dish__en">Labneh &amp; Za'atar</span></div><span class="dish__price">125 <small>ل.س</small></span></div>
-                <p>لبنة، خيار، نعناع، زيتون، زعتر، ورشّة زيت زيتون.</p>
-                <div class="dish__meta"><span class="sticker" style="--dot:#146B45">ستيكر أخضر</span><span lang="en">~310 kcal</span><span>12غ بروتين</span></div>
+                <div class="dish__name"><div><h3 data-en="Labneh, mint and za’atar">لبنة بالنعناع والزعتر</h3><span class="dish__en">Labneh &amp; Za'atar</span></div><span class="dish__price">125 <small data-en="SYP">ل.س</small></span></div>
+                <p data-en="Labneh, cucumber, mint, olives, za’atar and a drizzle of olive oil.">لبنة، خيار، نعناع، زيتون، زعتر، ورشّة زيت زيتون.</p>
+                <div class="dish__meta"><span data-en="Green label" class="sticker" style="--dot:#083F32">ستيكر أخضر</span><span lang="en">~310 kcal</span><span data-en="12 g protein">12غ بروتين</span></div>
               </div>
             </article>
 
             <article class="dish" data-reveal style="--d:60ms">
-              <a class="dish__media" href="assets/img/menu/full/morning-cheese.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-cheese-1536.webp" data-title="جبنة بيضا وبندورة" data-caption="جبنة عكاوي منقوعة (قليلة الملح)، بندورة، خيار، نعناع، زيتون أسود.">
-                <img src="assets/img/menu/morning-cheese-640.webp" srcset="assets/img/menu/morning-cheese-640.webp 640w, assets/img/menu/morning-cheese-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة جبنة بيضاء مع بندورة وخيار ونعناع.">
+              <a data-en-title="White cheese and tomato" data-en-caption="Soaked, lower-salt Akkawi cheese, tomato, cucumber, mint and black olives." class="dish__media" href="assets/img/menu/full/morning-cheese.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-cheese-1536.webp" data-title="جبنة بيضا وبندورة" data-caption="جبنة عكاوي منقوعة (قليلة الملح)، بندورة، خيار، نعناع، زيتون أسود.">
+                <img data-en-alt="White cheese sandwich with tomato, cucumber and mint." src="assets/img/menu/morning-cheese-640.webp" srcset="assets/img/menu/morning-cheese-640.webp 640w, assets/img/menu/morning-cheese-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة جبنة بيضاء مع بندورة وخيار ونعناع.">
               </a>
               <div class="dish__body">
-                <div class="dish__name"><div><h3>جبنة بيضا وبندورة</h3><span class="dish__en">White Cheese</span></div><span class="dish__price">160 <small>ل.س</small></span></div>
-                <p>جبنة عكاوي منقوعة (قليلة الملح)، بندورة، خيار، نعناع، زيتون.</p>
-                <div class="dish__meta"><span class="sticker" style="--dot:#FFF8EA">ستيكر كريمي</span><span lang="en">~350 kcal</span><span>17غ بروتين</span></div>
+                <div class="dish__name"><div><h3 data-en="White cheese and tomato">جبنة بيضا وبندورة</h3><span class="dish__en">White Cheese</span></div><span class="dish__price">160 <small data-en="SYP">ل.س</small></span></div>
+                <p data-en="Soaked, lower-salt Akkawi cheese, tomato, cucumber, mint and olives.">جبنة عكاوي منقوعة (قليلة الملح)، بندورة، خيار، نعناع، زيتون.</p>
+                <div class="dish__meta"><span data-en="Cream label" class="sticker" style="--dot:#FFF8EA">ستيكر كريمي</span><span lang="en">~350 kcal</span><span data-en="17 g protein">17غ بروتين</span></div>
               </div>
             </article>
 
             <article class="dish" data-reveal style="--d:120ms">
-              <a class="dish__media" href="assets/img/menu/full/morning-mortadella.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-mortadella-1536.webp" data-title="مرتديلا جاج وجبنة" data-caption="مرتديلا جاج قليلة الدسم، شريحة جبنة لايت، خيار مخلل، بندورة، خس.">
-                <img src="assets/img/menu/morning-mortadella-640.webp" srcset="assets/img/menu/morning-mortadella-640.webp 640w, assets/img/menu/morning-mortadella-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة مرتديلا جاج مع جبنة وخيار مخلل وبندورة وخس.">
+              <a data-en-title="Chicken mortadella and cheese" data-en-caption="Lean chicken mortadella, a slice of light cheese, pickled cucumber, tomato and lettuce." class="dish__media" href="assets/img/menu/full/morning-mortadella.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-mortadella-1536.webp" data-title="مرتديلا دجاج وجبنة" data-caption="مرتديلا دجاج قليلة الدسم، شريحة جبنة لايت، خيار مخلل، بندورة، خس.">
+                <img data-en-alt="Chicken mortadella sandwich with cheese, pickles, tomato and lettuce." src="assets/img/menu/morning-mortadella-640.webp" srcset="assets/img/menu/morning-mortadella-640.webp 640w, assets/img/menu/morning-mortadella-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة مرتديلا دجاج مع جبنة وخيار مخلل وبندورة وخس.">
               </a>
               <div class="dish__body">
-                <div class="dish__name"><div><h3>مرتديلا جاج وجبنة</h3><span class="dish__en">Chicken Mortadella</span></div><span class="dish__price">175 <small>ل.س</small></span></div>
-                <p>مرتديلا جاج قليلة الدسم، جبنة لايت، خيار مخلل، بندورة، خس.</p>
-                <div class="dish__meta"><span class="sticker" style="--dot:#E8899A">ستيكر زهري</span><span lang="en">~380 kcal</span><span>18غ بروتين</span></div>
+                <div class="dish__name"><div><h3 data-en="Chicken mortadella and cheese">مرتديلا دجاج وجبنة</h3><span class="dish__en">Chicken Mortadella</span></div><span class="dish__price">175 <small data-en="SYP">ل.س</small></span></div>
+                <p data-en="Lean chicken mortadella, light cheese, pickled cucumber, tomato and lettuce.">مرتديلا دجاج قليلة الدسم، جبنة لايت، خيار مخلل، بندورة، خس.</p>
+                <div class="dish__meta"><span data-en="Pink label" class="sticker" style="--dot:#E8899A">ستيكر زهري</span><span lang="en">~380 kcal</span><span data-en="18 g protein">18غ بروتين</span></div>
               </div>
             </article>
 
             <article class="dish" data-reveal>
-              <a class="dish__media" href="assets/img/menu/full/morning-egg.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-egg-1536.webp" data-title="بيض وبطاطا" data-caption="بيض مسلوق، بطاطا مسلوقة بالبقدونس، بندورة، كمون وفلفل حلو. البيض يُسلق ويبرّد عصر اليوم السابق.">
-                <img src="assets/img/menu/morning-egg-640.webp" srcset="assets/img/menu/morning-egg-640.webp 640w, assets/img/menu/morning-egg-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة بيض مسلوق مع بطاطا وبقدونس وبندورة.">
+              <a data-en-title="Egg and potato" data-en-caption="Boiled egg and potato with parsley, tomato, cumin and bell pepper. The eggs are boiled and chilled the afternoon before." class="dish__media" href="assets/img/menu/full/morning-egg.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-egg-1536.webp" data-title="بيض وبطاطا" data-caption="بيض مسلوق، بطاطا مسلوقة بالبقدونس، بندورة، كمون وفلفل حلو. البيض يُسلق ويبرّد عصر اليوم السابق.">
+                <img data-en-alt="Boiled egg sandwich with potato, parsley and tomato." src="assets/img/menu/morning-egg-640.webp" srcset="assets/img/menu/morning-egg-640.webp 640w, assets/img/menu/morning-egg-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة بيض مسلوق مع بطاطا وبقدونس وبندورة.">
               </a>
               <div class="dish__body">
-                <div class="dish__name"><div><h3>بيض وبطاطا</h3><span class="dish__en">Egg &amp; Potato</span></div><span class="dish__price">140 <small>ل.س</small></span></div>
-                <p>بيض مسلوق، بطاطا مسلوقة بالبقدونس، بندورة، كمون.</p>
-                <div class="dish__meta"><span class="sticker" style="--dot:#F2C230">ستيكر أصفر</span><span lang="en">~340 kcal</span><span>15غ بروتين</span></div>
+                <div class="dish__name"><div><h3 data-en="Egg and potato">بيض وبطاطا</h3><span class="dish__en">Egg &amp; Potato</span></div><span class="dish__price">140 <small data-en="SYP">ل.س</small></span></div>
+                <p data-en="Boiled egg and potato with parsley, tomato and cumin.">بيض مسلوق، بطاطا مسلوقة بالبقدونس، بندورة، كمون.</p>
+                <div class="dish__meta"><span data-en="Yellow label" class="sticker" style="--dot:#F2C230">ستيكر أصفر</span><span lang="en">~340 kcal</span><span data-en="15 g protein">15غ بروتين</span></div>
               </div>
             </article>
 
             <article class="dish" data-reveal style="--d:60ms">
-              <a class="dish__media" href="assets/img/menu/full/morning-tahini.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-tahini-1536.webp" data-title="طحينة ودبس" data-caption="طحينة مع دبس عنب وموز وسمسم.">
-                <img src="assets/img/menu/morning-tahini-640.webp" srcset="assets/img/menu/morning-tahini-640.webp 640w, assets/img/menu/morning-tahini-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة طحينة ودبس مع موز وسمسم.">
+              <a data-en-title="Tahini and grape molasses" data-en-caption="Tahini with grape molasses, banana and sesame." class="dish__media" href="assets/img/menu/full/morning-tahini.jpg" data-lightbox="morning" data-preview="assets/img/menu/morning-tahini-1536.webp" data-title="طحينة ودبس" data-caption="طحينة مع دبس عنب وموز وسمسم.">
+                <img data-en-alt="Tahini and grape molasses sandwich with banana and sesame." src="assets/img/menu/morning-tahini-640.webp" srcset="assets/img/menu/morning-tahini-640.webp 640w, assets/img/menu/morning-tahini-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويشة طحينة ودبس مع موز وسمسم.">
               </a>
               <div class="dish__body">
-                <div class="dish__name"><div><h3>طحينة ودبس</h3><span class="dish__en">Tahini &amp; Dibs</span></div><span class="dish__price">125 <small>ل.س</small></span></div>
-                <p>طحينة مع دبس عنب وموز وسمسم.</p>
-                <div class="dish__meta"><span class="sticker" style="--dot:#8A5A2B">ستيكر بني</span><span lang="en">~390 kcal</span><span>10غ بروتين</span></div>
+                <div class="dish__name"><div><h3 data-en="Tahini and grape molasses">طحينة ودبس</h3><span class="dish__en">Tahini &amp; Dibs</span></div><span class="dish__price">125 <small data-en="SYP">ل.س</small></span></div>
+                <p data-en="Tahini with grape molasses, banana and sesame.">طحينة مع دبس عنب وموز وسمسم.</p>
+                <div class="dish__meta"><span data-en="Brown label" class="sticker" style="--dot:#8A5A2B">ستيكر بني</span><span lang="en">~390 kcal</span><span data-en="10 g protein">10غ بروتين</span></div>
               </div>
             </article>
 
             <article class="dish" data-reveal style="--d:120ms">
-              <a class="dish__media" href="assets/img/menu/full/prep-station.jpg" data-lightbox="morning" data-preview="assets/img/menu/prep-station-1536.webp" data-title="محطة التحضير" data-caption="كل شيء موزون ومقسّم مسبقاً في علب، فالتجميع سريع صباحاً وظهراً.">
-                <img src="assets/img/menu/prep-station-640.webp" srcset="assets/img/menu/prep-station-640.webp 640w, assets/img/menu/prep-station-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="منضدة تحضير من الستانلس عليها علب جاج ولحمة ورز وخضار مقطعة وصوصات وميزان.">
+              <a data-en-title="Prep station" data-en-caption="Weigh and portion ingredients ahead of time to keep assembly quick at breakfast and lunch." class="dish__media" href="assets/img/menu/full/prep-station.jpg" data-lightbox="morning" data-preview="assets/img/menu/prep-station-1536.webp" data-title="محطة التحضير" data-caption="كل شيء موزون ومقسّم مسبقاً في علب، فالتجميع سريع صباحاً وظهراً.">
+                <img data-en-alt="Stainless steel counter with containers of chicken, beef, rice, vegetables and sauces next to a scale." src="assets/img/menu/prep-station-640.webp" srcset="assets/img/menu/prep-station-640.webp 640w, assets/img/menu/prep-station-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="منضدة تحضير من الستانلس عليها علب دجاج ولحمة ورز وخضار مقطعة وصوصات وميزان.">
               </a>
               <div class="dish__body">
-                <div class="dish__name"><div><h3>الخبز والمشروبات</h3><span class="dish__en">Bread &amp; Drinks</span></div></div>
-                <p>خبز فرنجي أو أسمر بنفس السعر. يمكن إضافة مياه أو عيران أو كوب فاكهة موسمية.</p>
-                <div class="dish__meta"><span>مياه 40</span><span>عيران 60</span><span>كوب فاكهة 75</span></div>
+                <div class="dish__name"><div><h3 data-en="Bread and drinks">الخبز والمشروبات</h3><span class="dish__en">Bread &amp; Drinks</span></div></div>
+                <p data-en="White or wholemeal bread for the same price. Add water, ayran or a cup of seasonal fruit.">خبز فرنجي أو أسمر بنفس السعر. يمكن إضافة مياه أو عيران أو كوب فاكهة موسمية.</p>
+                <div class="dish__meta"><span data-en="Water 40">مياه 40</span><span data-en="Ayran 60">عيران 60</span><span data-en="Fruit cup 75">كوب فاكهة 75</span></div>
               </div>
             </article>
           </div>
 
           <details class="fold" id="ideas">
-            <summary>أفكار للطلاب · باكيت المدرسة والطلب المسبق</summary>
+            <summary data-en="School packs, student passes and preorders">أفكار للطلاب · باكيت المدرسة والطلب المسبق</summary>
             <ul class="school">
-              <li>إضافة مياه وفاكهة موسمية إلى الساندويشة مقابل 60 ل.س.</li>
-              <li>بطاقة مسبقة الدفع لعشر ساندويشات بسعر تسع.</li>
-              <li>إمكانية الحجز من المساء عبر واتساب والاستلام من السادسة صباحاً.</li>
+              <li data-en="Add water and seasonal fruit to a sandwich for 60 SYP.">إضافة مياه وفاكهة موسمية إلى الساندويشة مقابل 60 ل.س.</li>
+              <li data-en="A prepaid pass for ten sandwiches at the price of nine.">بطاقة مسبقة الدفع لعشر ساندويشات بسعر تسع.</li>
+              <li data-en="Order via WhatsApp the night before for pickup from 6 am.">إمكانية الحجز من المساء عبر واتساب والاستلام من السادسة صباحاً.</li>
             </ul>
           </details>
         </div>
 
         <div id="lunch-menu" class="menu-panel">
-          <h3>الغداء بعد الفطور حتى الرابعة عصراً. اختر الطبق، ثم الجاج أو اللحمة، ثم الصوص.</h3>
+          <h3 data-en="Lunch follows breakfast and runs until 4 pm. Choose a dish, chicken or beef, then a sauce.">الغداء بعد الفطور حتى الرابعة عصراً. اختر الطبق، ثم الدجاج أو اللحمة، ثم الصوص.</h3>
           <div class="menu-grid">
             <article class="dish" data-reveal>
-              <a class="dish__media" href="assets/img/menu/full/rice-chicken.jpg" data-lightbox="lunch" data-preview="assets/img/menu/rice-chicken-1536.webp" data-title="Easy Rice · جاج" data-caption="رز (أو برغل/فريكة)، صدر جاج مشوي، خضار مشوية، بقدونس وصوص من اختيارك.">
-                <img src="assets/img/menu/rice-chicken-640.webp" srcset="assets/img/menu/rice-chicken-640.webp 640w, assets/img/menu/rice-chicken-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن رز مع صدر جاج مشوي وخضار مشوية وعلبة صوص ثوم باللبن.">
-                <span class="dish__badge">الطبق الرئيسي</span>
+              <a data-en-title="Easy Rice · Chicken" data-en-caption="Rice, bulgur or freekeh with grilled chicken breast, grilled vegetables, parsley and your choice of sauce." class="dish__media" href="assets/img/menu/full/rice-chicken.jpg" data-lightbox="lunch" data-preview="assets/img/menu/rice-chicken-1536.webp" data-title="Easy Rice · دجاج" data-caption="رز (أو برغل/فريكة)، صدر دجاج مشوي، خضار مشوية، بقدونس وصوص من اختيارك.">
+                <img data-en-alt="Rice bowl with grilled chicken breast, vegetables and a cup of garlic yogurt sauce." src="assets/img/menu/rice-chicken-640.webp" srcset="assets/img/menu/rice-chicken-640.webp 640w, assets/img/menu/rice-chicken-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن رز مع صدر دجاج مشوي وخضار مشوية وعلبة صوص ثوم باللبن.">
+                <span data-en="Main dish" class="dish__badge">الطبق الرئيسي</span>
               </a>
               <div class="dish__body">
-                <div class="dish__name"><div><h3>رز مع جاج أو لحمة</h3><span class="dish__en">Easy Rice</span></div></div>
-                <p>رز أبيض أو برغل أو فريكة (نفس السعر)، خضار مشوية، بقدونس، سلطة جانبية صغيرة، وصوص واحد.</p>
-                <dl class="protein-prices"><div><dt>جاج · 150غ مطبوخ</dt><dd>525 <small>ل.س</small></dd></div><div><dt>لحمة · 100غ مطبوخ</dt><dd>675 <small>ل.س</small></dd></div></dl>
-                <div class="dish__meta"><span lang="en">~550 / 620 kcal</span><span>42 / 36غ بروتين</span></div>
+                <div class="dish__name"><div><h3 data-en="Chicken or beef rice bowl">رز مع دجاج أو لحمة</h3><span class="dish__en">Easy Rice</span></div></div>
+                <p data-en="Choose white rice, bulgur or freekeh for the same price. Served with grilled vegetables, parsley, a side salad and one sauce.">رز أبيض أو برغل أو فريكة (نفس السعر)، خضار مشوية، بقدونس، سلطة جانبية صغيرة، وصوص واحد.</p>
+                <dl class="protein-prices"><div><dt data-en="Chicken · 150 g cooked">دجاج · 150غ مطبوخ</dt><dd>525 <small data-en="SYP">ل.س</small></dd></div><div><dt data-en="Beef · 100 g cooked">لحمة · 100غ مطبوخ</dt><dd>675 <small data-en="SYP">ل.س</small></dd></div></dl>
+                <div class="dish__meta"><span lang="en">~550 / 620 kcal</span><span data-en="42 / 36 g protein">42 / 36غ بروتين</span></div>
               </div>
             </article>
 
             <article class="dish" data-reveal style="--d:60ms">
-              <a class="dish__media" href="assets/img/menu/full/salad-chicken.jpg" data-lightbox="lunch" data-preview="assets/img/menu/salad-chicken-1536.webp" data-title="Easy Salad · جاج" data-caption="خس، خيار، بندورة كرزية، جزر، ذرة، فجل، صدر جاج مشوي، وصوص أعشاب أخضر.">
-                <img src="assets/img/menu/salad-chicken-640.webp" srcset="assets/img/menu/salad-chicken-640.webp 640w, assets/img/menu/salad-chicken-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن سلطة مع شرائح جاج مشوي وخضار ملوّنة وعلبة صوص أخضر.">
+              <a data-en-title="Easy Salad · Chicken" data-en-caption="Lettuce, cucumber, cherry tomatoes, carrots, corn, radishes, grilled chicken breast and green herb sauce." class="dish__media" href="assets/img/menu/full/salad-chicken.jpg" data-lightbox="lunch" data-preview="assets/img/menu/salad-chicken-1536.webp" data-title="Easy Salad · دجاج" data-caption="خس، خيار، بندورة كرزية، جزر، ذرة، فجل، صدر دجاج مشوي، وصوص أعشاب أخضر.">
+                <img data-en-alt="Salad topped with grilled chicken strips and a cup of green sauce." src="assets/img/menu/salad-chicken-640.webp" srcset="assets/img/menu/salad-chicken-640.webp 640w, assets/img/menu/salad-chicken-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن سلطة مع شرائح دجاج مشوي وخضار ملوّنة وعلبة صوص أخضر.">
               </a>
               <div class="dish__body">
-                <div class="dish__name"><div><h3>سلطة مع جاج أو لحمة</h3><span class="dish__en">Easy Salad</span></div></div>
-                <p>خس، خيار، بندورة، جزر، ملفوف أحمر، ذرة، رمان بالموسم، والبروتين فوقها. الأخف بالقائمة.</p>
-                <dl class="protein-prices"><div><dt>جاج · 130غ مطبوخ</dt><dd>475 <small>ل.س</small></dd></div><div><dt>لحمة · 90غ مطبوخ</dt><dd>625 <small>ل.س</small></dd></div></dl>
-                <div class="dish__meta"><span lang="en">~340 / 410 kcal</span><span>36 / 31غ بروتين</span></div>
+                <div class="dish__name"><div><h3 data-en="Chicken or beef salad">سلطة مع دجاج أو لحمة</h3><span class="dish__en">Easy Salad</span></div></div>
+                <p data-en="Lettuce, cucumber, tomato, carrot, red cabbage, corn and seasonal pomegranate topped with chicken or beef. The lightest lunch option.">خس، خيار، بندورة، جزر، ملفوف أحمر، ذرة، رمان بالموسم، والبروتين فوقها. الأخف بالقائمة.</p>
+                <dl class="protein-prices"><div><dt data-en="Chicken · 130 g cooked">دجاج · 130غ مطبوخ</dt><dd>475 <small data-en="SYP">ل.س</small></dd></div><div><dt data-en="Beef · 90 g cooked">لحمة · 90غ مطبوخ</dt><dd>625 <small data-en="SYP">ل.س</small></dd></div></dl>
+                <div class="dish__meta"><span lang="en">~340 / 410 kcal</span><span data-en="36 / 31 g protein">36 / 31غ بروتين</span></div>
               </div>
             </article>
 
             <article class="dish" data-reveal style="--d:120ms">
-              <a class="dish__media" href="assets/img/menu/full/wrap-chicken.jpg" data-lightbox="lunch" data-preview="assets/img/menu/wrap-chicken-1536.webp" data-title="Easy Wrap · جاج" data-caption="خبز صاج رقيق، جاج مشوي، خس، بندورة، مخلل وصوص ثوم باللبن، مكبوس على الصاج 40–60 ثانية.">
-                <img src="assets/img/menu/wrap-chicken-640.webp" srcset="assets/img/menu/wrap-chicken-640.webp 640w, assets/img/menu/wrap-chicken-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويش صاج بالجاج مقطوع لنصفين يظهر الجاج والخس والبندورة.">
+              <a data-en-title="Easy Wrap · Chicken" data-en-caption="Thin saj bread with grilled chicken, lettuce, tomato, pickles and garlic yogurt. Press the wrap on the griddle after cooking the chicken through." class="dish__media" href="assets/img/menu/full/wrap-chicken.jpg" data-lightbox="lunch" data-preview="assets/img/menu/wrap-chicken-1536.webp" data-title="Easy Wrap · دجاج" data-caption="خبز صاج رقيق، دجاج مشوي، خس، بندورة، مخلل وصوص ثوم باللبن. تُكبس اللفّة على الصاج بعد نضج الدجاج.">
+                <img data-en-alt="A chicken saj wrap cut in half to show the chicken, lettuce and tomato." src="assets/img/menu/wrap-chicken-640.webp" srcset="assets/img/menu/wrap-chicken-640.webp 640w, assets/img/menu/wrap-chicken-1000.webp 1000w" sizes="(min-width: 1000px) 30vw, (min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويش صاج بالدجاج مقطوع لنصفين يظهر الدجاج والخس والبندورة.">
               </a>
               <div class="dish__body">
-                <div class="dish__name"><div><h3>ساندويش جاج أو لحمة</h3><span class="dish__en">Easy Wrap</span></div></div>
-                <p>خبز صاج رقيق، البروتين، خس، بندورة، مخلل، وصوص من اختيارك. يُكبس على الصاج دقيقة.</p>
-                <dl class="protein-prices"><div><dt>جاج · 110غ مطبوخ</dt><dd>375 <small>ل.س</small></dd></div><div><dt>لحمة · 80غ مطبوخ</dt><dd>475 <small>ل.س</small></dd></div></dl>
-                <div class="dish__meta"><span lang="en">~430 / 480 kcal</span><span>30 / 26غ بروتين</span></div>
+                <div class="dish__name"><div><h3 data-en="Chicken or beef wrap">ساندويش دجاج أو لحمة</h3><span class="dish__en">Easy Wrap</span></div></div>
+                <p data-en="Thin saj bread with lettuce, tomato and pickles. Try garlic yogurt with chicken or lemon tahini with beef.">خبز صاج رقيق مع خس وبندورة ومخلّل. نقترح الثوم باللبن للدجاج والطحينة بالليمون للحمة.</p>
+                <dl class="protein-prices"><div><dt data-en="Chicken · 110 g cooked">دجاج · 110غ مطبوخ</dt><dd>375 <small data-en="SYP">ل.س</small></dd></div><div><dt data-en="Beef · 80 g cooked">لحمة · 80غ مطبوخ</dt><dd>475 <small data-en="SYP">ل.س</small></dd></div></dl>
+                <div class="dish__meta"><span lang="en">~430 / 480 kcal</span><span data-en="30 / 26 g protein">30 / 26غ بروتين</span></div>
               </div>
             </article>
           </div>
 
           <details class="fold">
-            <summary>صور وجبات اللحمة وعلبة إفطار رمضان</summary>
+            <summary data-en="See the beef dishes and Ramadan iftar box">صور وجبات اللحمة وعلبة إفطار رمضان</summary>
             <div class="photo-strip">
               <figure data-reveal>
-                <a href="assets/img/menu/full/rice-beef.jpg" data-lightbox="lunch" data-preview="assets/img/menu/rice-beef-1536.webp" data-title="Easy Rice · لحمة" data-caption="رز مع شرائح لحمة مشوية بتتبيلة شاورما خفيفة، بصل بالسماق، وصوص بندورة حار.">
-                  <img src="assets/img/menu/rice-beef-640.webp" srcset="assets/img/menu/rice-beef-640.webp 640w, assets/img/menu/rice-beef-1000.webp 1000w" sizes="(min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن رز مع شرائح لحمة مشوية وخضار وبصل بالسماق وعلبة صوص أحمر.">
+                <a data-en-title="Easy Rice · Beef" data-en-caption="Rice with lightly spiced shawarma-style grilled beef, sumac onions and spicy tomato sauce." href="assets/img/menu/full/rice-beef.jpg" data-lightbox="lunch" data-preview="assets/img/menu/rice-beef-1536.webp" data-title="Easy Rice · لحمة" data-caption="رز مع شرائح لحمة مشوية بتتبيلة شاورما خفيفة، بصل بالسماق، وصوص بندورة حار.">
+                  <img data-en-alt="Rice bowl with grilled beef strips, vegetables, sumac onions and red sauce." src="assets/img/menu/rice-beef-640.webp" srcset="assets/img/menu/rice-beef-640.webp 640w, assets/img/menu/rice-beef-1000.webp 1000w" sizes="(min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن رز مع شرائح لحمة مشوية وخضار وبصل بالسماق وعلبة صوص أحمر.">
                 </a>
-                <figcaption><b>رز مع لحمة</b> · شرائح لحمة بتتبيلة شاورما خفيفة، بصل بالسماق، صوص بندورة حار.</figcaption>
+                <figcaption data-en="· Shawarma-style beef strips, sumac onions and spicy tomato sauce."><b data-en="Beef rice bowl">رز مع لحمة</b> · شرائح لحمة بتتبيلة شاورما خفيفة، بصل بالسماق، صوص بندورة حار.</figcaption>
               </figure>
               <figure data-reveal style="--d:60ms">
-                <a href="assets/img/menu/full/salad-beef.jpg" data-lightbox="lunch" data-preview="assets/img/menu/salad-beef-1536.webp" data-title="Easy Salad · لحمة" data-caption="خضار مشكّلة وبقلة ورمان مع شرائح لحمة مشوية، وصوص دبس رمان وليمون.">
-                  <img src="assets/img/menu/salad-beef-640.webp" srcset="assets/img/menu/salad-beef-640.webp 640w, assets/img/menu/salad-beef-1000.webp 1000w" sizes="(min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن سلطة مع بقلة ورمان وشرائح لحمة مشوية وعلبة صوص دبس رمان.">
+                <a data-en-title="Easy Salad · Beef" data-en-caption="Mixed vegetables, purslane, pomegranate, grilled beef strips and pomegranate lemon sauce." href="assets/img/menu/full/salad-beef.jpg" data-lightbox="lunch" data-preview="assets/img/menu/salad-beef-1536.webp" data-title="Easy Salad · لحمة" data-caption="خضار مشكّلة وبقلة ورمان مع شرائح لحمة مشوية، وصوص دبس رمان وليمون.">
+                  <img data-en-alt="Grilled beef salad with purslane, pomegranate and a cup of pomegranate molasses sauce." src="assets/img/menu/salad-beef-640.webp" srcset="assets/img/menu/salad-beef-640.webp 640w, assets/img/menu/salad-beef-1000.webp 1000w" sizes="(min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="صحن سلطة مع بقلة ورمان وشرائح لحمة مشوية وعلبة صوص دبس رمان.">
                 </a>
-                <figcaption><b>سلطة مع لحمة</b> · بقلة، رمان، ملفوف أحمر، وصوص دبس رمان وليمون.</figcaption>
+                <figcaption data-en="· Purslane, pomegranate, red cabbage and pomegranate lemon sauce."><b data-en="Grilled beef salad">سلطة مع لحمة</b> · بقلة، رمان، ملفوف أحمر، وصوص دبس رمان وليمون.</figcaption>
               </figure>
               <figure data-reveal>
-                <a href="assets/img/menu/full/wrap-beef.jpg" data-lightbox="lunch" data-preview="assets/img/menu/wrap-beef-1536.webp" data-title="Easy Wrap · لحمة" data-caption="صاج مع لحمة مشوية، بقدونس، بصل بالسماق، بندورة وطحينة بالليمون.">
-                  <img src="assets/img/menu/wrap-beef-640.webp" srcset="assets/img/menu/wrap-beef-640.webp 640w, assets/img/menu/wrap-beef-1000.webp 1000w" sizes="(min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويش صاج باللحمة مقطوع لنصفين يظهر اللحمة والبقدونس والبصل.">
+                <a data-en-title="Easy Wrap · Beef" data-en-caption="Saj bread with grilled beef, parsley, sumac onions, tomato and lemon tahini." href="assets/img/menu/full/wrap-beef.jpg" data-lightbox="lunch" data-preview="assets/img/menu/wrap-beef-1536.webp" data-title="Easy Wrap · لحمة" data-caption="صاج مع لحمة مشوية، بقدونس، بصل بالسماق، بندورة وطحينة بالليمون.">
+                  <img data-en-alt="A beef saj wrap cut in half to show beef, parsley and onions." src="assets/img/menu/wrap-beef-640.webp" srcset="assets/img/menu/wrap-beef-640.webp 640w, assets/img/menu/wrap-beef-1000.webp 1000w" sizes="(min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ساندويش صاج باللحمة مقطوع لنصفين يظهر اللحمة والبقدونس والبصل.">
                 </a>
-                <figcaption><b>ساندويش لحمة</b> · بقدونس، بصل بالسماق، بندورة، وطحينة بالليمون.</figcaption>
+                <figcaption data-en="· Parsley, sumac onions, tomato and lemon tahini."><b data-en="Beef wrap">ساندويش لحمة</b> · بقدونس، بصل بالسماق، بندورة، وطحينة بالليمون.</figcaption>
               </figure>
               <figure data-reveal style="--d:60ms">
-                <a href="assets/img/menu/full/iftar-box.jpg" data-lightbox="lunch" data-preview="assets/img/menu/iftar-box-1536.webp" data-title="علبة الإفطار في رمضان" data-caption="Easy Rice + سلطة صغيرة + 3 تمرات + عيران + صوص. جاج 650 / لحمة 800 ل.س، بالحجز المسبق.">
-                  <img src="assets/img/menu/iftar-box-640.webp" srcset="assets/img/menu/iftar-box-640.webp 640w, assets/img/menu/iftar-box-1000.webp 1000w" sizes="(min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="علبة إفطار خضراء فيها رز وجاج مع سلطة وتمر وعيران وفانوس.">
+                <a data-en-title="Ramadan iftar box" data-en-caption="Easy Rice, a small salad, three dates, ayran and sauce. Preorder for 650 SYP with chicken or 800 SYP with beef." href="assets/img/menu/full/iftar-box.jpg" data-lightbox="lunch" data-preview="assets/img/menu/iftar-box-1536.webp" data-title="علبة الإفطار في رمضان" data-caption="Easy Rice + سلطة صغيرة + 3 تمرات + عيران + صوص. دجاج 650 / لحمة 800 ل.س، بالحجز المسبق.">
+                  <img data-en-alt="Green iftar box with chicken and rice, salad, dates and ayran next to a lantern." src="assets/img/menu/iftar-box-640.webp" srcset="assets/img/menu/iftar-box-640.webp 640w, assets/img/menu/iftar-box-1000.webp 1000w" sizes="(min-width: 760px) 46vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="علبة إفطار خضراء فيها رز ودجاج مع سلطة وتمر وعيران وفانوس.">
                 </a>
-                <figcaption><b>علبة الإفطار (رمضان)</b> · رز + سلطة + تمر + عيران. جاج 650 / لحمة 800 ل.س. فكرة موسمية بالحجز المسبق.</figcaption>
+                <figcaption data-en="· Rice, salad, dates and ayran. A seasonal preorder idea at 650 SYP for chicken or 800 SYP for beef."><b data-en="Ramadan iftar box">علبة الإفطار (رمضان)</b> · رز + سلطة + تمر + عيران. دجاج 650 / لحمة 800 ل.س. فكرة موسمية بالحجز المسبق.</figcaption>
               </figure>
             </div>
           </details>
 
           <div class="extras" data-reveal>
-            <div class="extra"><span>نص رز ونص سلطة</span><b>مجاناً</b></div>
-            <div class="extra"><span>صوص إضافي</span><b dir="ltr">+25</b></div>
-            <div class="extra"><span>بروتين إضافي جاج / لحمة</span><b dir="ltr">+175 / +250</b></div>
-            <div class="extra"><span>صوص مع كل طبق</span><b>مجاناً</b></div>
+            <div class="extra"><span data-en="Half rice, half salad">نص رز ونص سلطة</span><b data-en="Included">مجاناً</b></div>
+            <div class="extra"><span data-en="Extra sauce">صوص إضافي</span><b dir="ltr">+25</b></div>
+            <div class="extra"><span data-en="Extra chicken / beef">بروتين إضافي دجاج / لحمة</span><b dir="ltr">+175 / +250</b></div>
+            <div class="extra"><span data-en="One sauce per dish">صوص مع كل طبق</span><b data-en="Included">مجاناً</b></div>
           </div>
 
         </div>
-        <p class="note"><strong>مسبّبات الحساسية المحتملة</strong> تشمل الحليب والغلوتين والسمسم والبيض والخردل. تتحدّد القائمة الكاملة مع اعتماد الوصفات.</p>
+        <p data-en="include milk, gluten, sesame, egg and mustard. The full list depends on the final recipes." class="note"><strong data-en="Possible allergens">مسبّبات الحساسية المحتملة</strong> تشمل الحليب والغلوتين والسمسم والبيض والخردل. تتحدّد القائمة الكاملة مع اعتماد الوصفات.</p>
       </div>
     </section>
 
     <section class="section section--sauces on-dark" id="sauces" aria-labelledby="sauces-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en">04</span> صوصات الغداء</p>
-          <h2 class="sec-head__title" id="sauces-title">ستّ نكهات للتجربة</h2>
-          <div class="sec-head__aside"><p>نقترح علبة واحدة مع كل وجبة غداء، وعلبة إضافية مقابل 25 ل.س. الأسماء والمكوّنات قابلة للتغيير، والسعرات تقديرية لحصّة من 30 إلى 40 غراماً.</p></div>
+          <p data-en="Lunch sauces" class="sec-index"><svg aria-hidden="true"><use href="#i-rise"/></svg><span lang="en">04</span> صوصات الغداء</p>
+          <h2 data-en="Six on the side" class="sec-head__title" id="sauces-title">ستّ نكهات على جنب</h2>
+          <div class="sec-head__aside"><p data-en="We propose one cup per lunch, with an extra cup for 25 SYP. Names and ingredients may change. Calories are estimates per 30–40 g serving.">نقترح علبة واحدة مع كل وجبة غداء، وعلبة إضافية مقابل 25 ل.س. الأسماء والمكوّنات قابلة للتغيير، والسعرات تقديرية لحصّة من 30 إلى 40 غراماً.</p></div>
         </header>
         <div class="sauce-wrap">
           <div data-reveal>
-            <a class="sauce-photo" href="assets/img/menu/full/sauces.jpg" data-lightbox="sauces" data-preview="assets/img/menu/sauces-1536.webp" data-title="الصوصات الستة" data-caption="ثوم باللبن، طحينة بالليمون، بندورة حارة، نعناع وخيار، أعشاب خضراء، دبس رمان وليمون.">
-              <img src="assets/img/menu/sauces-1000.webp" srcset="assets/img/menu/sauces-640.webp 640w, assets/img/menu/sauces-1000.webp 1000w, assets/img/menu/sauces-1536.webp 1536w" sizes="(min-width: 1000px) 45vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ست علب صوص صغيرة بألوان مختلفة: أبيض، بيج، أحمر، أخضر فاتح، أخضر غامق، وعنابي.">
+            <a data-en-title="Six sauces" data-en-caption="Garlic yogurt, lemon tahini, spicy tomato, mint and cucumber, green herb, and pomegranate lemon." class="sauce-photo" href="assets/img/menu/full/sauces.jpg" data-lightbox="sauces" data-preview="assets/img/menu/sauces-1536.webp" data-title="الصوصات الستة" data-caption="ثوم باللبن، طحينة بالليمون، بندورة حارة، نعناع وخيار، أعشاب خضراء، دبس رمان وليمون.">
+              <img data-en-alt="Six small cups of sauce in white, beige, red, light green, dark green and burgundy." src="assets/img/menu/sauces-1000.webp" srcset="assets/img/menu/sauces-640.webp 640w, assets/img/menu/sauces-1000.webp 1000w, assets/img/menu/sauces-1536.webp 1536w" sizes="(min-width: 1000px) 45vw, 92vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ست علب صوص صغيرة بألوان مختلفة: أبيض، بيج، أحمر، أخضر فاتح، أخضر غامق، وعنابي.">
             </a>
-            <p class="sauce-note">الفكرة أن تُحضّر الصوصات يومياً مع قليل من الزيت المضاف أو بدونه وتُقدّم على الجانب، ليختار كل شخص الكمية التي تناسبه.</p>
+            <p data-en="Make sauces daily with little or no added oil. Serve on the side so each person can choose how much to use." class="sauce-note">نحضّر الصوصات يومياً بقليل من الزيت المضاف أو بدونه. نقدّمها على الجانب لتختار الكمية.</p>
           </div>
 
           <div class="sauces">
-            <div class="sauce" data-reveal><span class="sauce__dot" style="--c:#F7F3E8"></span><div><h3>ثوم باللبن<span lang="en">Light Garlic</span></h3><p>لبن مصفّى، ثوم، ليمون، ملح. «توم» خفيف بدون زيت. يليق بالجاج.</p></div><p class="sauce__kcal">25<small>سعرة</small></p></div>
-            <div class="sauce" data-reveal style="--d:50ms"><span class="sauce__dot" style="--c:#D9C39A"></span><div><h3>طحينة بالليمون<span lang="en">Tahini Lemon</span></h3><p>طحينة مخففة بالماء (1:2)، ليمون، ثوم. يليق باللحمة.</p></div><p class="sauce__kcal">60<small>سعرة</small></p></div>
-            <div class="sauce" data-reveal style="--d:100ms"><span class="sauce__dot" style="--c:#C8372D"></span><div><h3>بندورة حارة<span lang="en">Spicy Tomato</span></h3><p>بندورة وفليفلة حمرا مشوية، فلفل حار، ثوم، خل. بدون زيت.</p></div><p class="sauce__kcal">15<small>سعرة</small></p></div>
-            <div class="sauce" data-reveal style="--d:150ms"><span class="sauce__dot" style="--c:#BFD9A8"></span><div><h3>نعناع وخيار<span lang="en">Mint Cucumber</span></h3><p>لبن، خيار مبشور، نعناع يابس وأخضر. يناسب ساندويش الصاج.</p></div><p class="sauce__kcal">20<small>سعرة</small></p></div>
-            <div class="sauce" data-reveal style="--d:200ms"><span class="sauce__dot" style="--c:#2F7D3A"></span><div><h3>أعشاب خضراء<span lang="en">Green Herb</span></h3><p>بقدونس، كزبرة، ليمون، ثوم، قليل من اللبن. للسلطة والجاج.</p></div><p class="sauce__kcal">25<small>سعرة</small></p></div>
-            <div class="sauce" data-reveal style="--d:250ms"><span class="sauce__dot" style="--c:#6E1F2B"></span><div><h3>دبس رمان وليمون<span lang="en">Pomegranate</span></h3><p>دبس رمان، ليمون، خردل، ماء، وملعقة زيت زيتون للتر. للسلطة واللحمة.</p></div><p class="sauce__kcal">30<small>سعرة</small></p></div>
+            <div class="sauce" data-reveal><span class="sauce__dot" style="--c:#F7F3E8"></span><div><h3 data-en="Garlic yogurt">ثوم باللبن<span lang="en">Light Garlic</span></h3><p data-en="Strained yogurt, garlic, lemon and salt. A light, oil-free garlic sauce for chicken.">لبن مصفّى، ثوم، ليمون، ملح. «توم» خفيف بدون زيت. يليق بالدجاج.</p></div><p class="sauce__kcal">25<small data-en="kcal">سعرة</small></p></div>
+            <div class="sauce" data-reveal style="--d:50ms"><span class="sauce__dot" style="--c:#D9C39A"></span><div><h3 data-en="Lemon tahini">طحينة بالليمون<span lang="en">Tahini Lemon</span></h3><p data-en="Tahini thinned with two parts water, lemon and garlic. Pairs with beef.">طحينة مخففة بالماء (1:2)، ليمون، ثوم. يليق باللحمة.</p></div><p class="sauce__kcal">60<small data-en="kcal">سعرة</small></p></div>
+            <div class="sauce" data-reveal style="--d:100ms"><span class="sauce__dot" style="--c:#C8372D"></span><div><h3 data-en="Spicy tomato">بندورة حارة<span lang="en">Spicy Tomato</span></h3><p data-en="Roasted tomato and red pepper, chili, garlic and vinegar. No added oil.">بندورة وفليفلة حمرا مشوية، فلفل حار، ثوم، خل. بدون زيت.</p></div><p class="sauce__kcal">15<small data-en="kcal">سعرة</small></p></div>
+            <div class="sauce" data-reveal style="--d:150ms"><span class="sauce__dot" style="--c:#BFD9A8"></span><div><h3 data-en="Mint and cucumber">نعناع وخيار<span lang="en">Mint Cucumber</span></h3><p data-en="Yogurt, grated cucumber, dried and fresh mint. Try it in a saj wrap.">لبن، خيار مبشور، نعناع يابس وأخضر. يناسب ساندويش الصاج.</p></div><p class="sauce__kcal">20<small data-en="kcal">سعرة</small></p></div>
+            <div class="sauce" data-reveal style="--d:200ms"><span class="sauce__dot" style="--c:#2F7D3A"></span><div><h3 data-en="Green herb">أعشاب خضراء<span lang="en">Green Herb</span></h3><p data-en="Parsley, cilantro, lemon, garlic and a little yogurt for salads and chicken.">بقدونس، كزبرة، ليمون، ثوم، قليل من اللبن. للسلطة والدجاج.</p></div><p class="sauce__kcal">25<small data-en="kcal">سعرة</small></p></div>
+            <div class="sauce" data-reveal style="--d:250ms"><span class="sauce__dot" style="--c:#6E1F2B"></span><div><h3 data-en="Pomegranate lemon">دبس رمان وليمون<span lang="en">Pomegranate</span></h3><p data-en="Pomegranate molasses, lemon, mustard, water and a spoonful of olive oil per liter. Pairs with salad or beef.">دبس رمان، ليمون، خردل، ماء، وملعقة زيت زيتون للتر. للسلطة واللحمة.</p></div><p class="sauce__kcal">30<small data-en="kcal">سعرة</small></p></div>
           </div>
+        </div>
+
+        <div class="tasting" id="tasting">
+          <div class="tasting__intro">
+            <svg aria-hidden="true"><use href="#i-taste"/></svg>
+            <h3 data-en="Which sauce works best with chicken?">أيّ صوص بيلبق للدجاج؟</h3>
+            <p data-en="Try three equal bites of the chicken wrap. Use the same filling and amount of sauce each time, changing only the flavor. Rate each bite from 1 to 5 for flavor balance and bread texture.">جرّب ثلاث لقم متساوية من صاج الدجاج. ثبّت الحشوة وكمية الصوص وغيّر النكهة فقط. قيّم كل لقمة من 1 إلى 5 بحسب توازن الطعم وقوام الخبز.</p>
+            <a data-en="Review food safety before tasting" href="#prep">قبل التذوّق، راجع سلامة التحضير</a>
+          </div>
+          <form data-en-aria-label="Sauce tasting card" class="tasting-sheet" autocomplete="off" aria-label="بطاقة تذوّق الصوصات">
+            <div class="sheet-heading">
+              <strong data-en="Tasting card">بطاقة التذوّق</strong>
+              <span data-en="1 needs work · 5 excellent">1 يحتاج تعديلاً · 5 ممتاز</span>
+            </div>
+            <fieldset>
+              <legend data-en="Garlic yogurt">ثوم باللبن</legend>
+              <div class="ratings">
+                <label><input type="radio" name="garlic" value="1"><span>1</span></label>
+                <label><input type="radio" name="garlic" value="2"><span>2</span></label>
+                <label><input type="radio" name="garlic" value="3"><span>3</span></label>
+                <label><input type="radio" name="garlic" value="4"><span>4</span></label>
+                <label><input type="radio" name="garlic" value="5"><span>5</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend data-en="Spicy tomato">بندورة حارّة</legend>
+              <div class="ratings">
+                <label><input type="radio" name="tomato" value="1"><span>1</span></label>
+                <label><input type="radio" name="tomato" value="2"><span>2</span></label>
+                <label><input type="radio" name="tomato" value="3"><span>3</span></label>
+                <label><input type="radio" name="tomato" value="4"><span>4</span></label>
+                <label><input type="radio" name="tomato" value="5"><span>5</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend data-en="Green herb">أعشاب خضراء</legend>
+              <div class="ratings">
+                <label><input type="radio" name="herb" value="1"><span>1</span></label>
+                <label><input type="radio" name="herb" value="2"><span>2</span></label>
+                <label><input type="radio" name="herb" value="3"><span>3</span></label>
+                <label><input type="radio" name="herb" value="4"><span>4</span></label>
+                <label><input type="radio" name="herb" value="5"><span>5</span></label>
+              </div>
+            </fieldset>
+            <div class="sheet-footer">
+              <output data-en="These ratings stay on this page and are never sent." data-tasting-result aria-live="polite">التقييم للتجربة فقط، ولا يُرسل لأي جهة.</output>
+              <button data-en="Start over" type="reset">تجربة جديدة</button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -393,40 +520,41 @@
     <section class="section section--numbers" id="numbers" aria-labelledby="numbers-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en">05</span> تقديرات مالية</p>
-          <h2 class="sec-head__title" id="numbers-title">متى نغطّي التكلفة؟</h2>
-          <div class="sec-head__aside"><p>مثال حسابي يقارن الغداء وحده بإضافة فطور المدارس. تتغيّر النتيجة مع أسعار الموردين وعدد أيام الخدمة ومزيج الطلبات.</p></div>
+          <p data-en="Financial estimates" class="sec-index"><svg aria-hidden="true"><use href="#i-rise"/></svg><span lang="en">05</span> تقديرات مالية</p>
+          <h2 data-en="How many orders to break even?" class="sec-head__title" id="numbers-title">كم طلباً لنغطّي المصاريف؟</h2>
+          <div class="sec-head__aside"><p data-en="In this example, selling 80 sandwiches on each of 22 school mornings covers about 45% of fixed costs. Results depend on ingredient prices and the mix of orders.">بيع 80 ساندويشة يومياً على مدى 22 صباحاً مدرسياً يغطّي نحو 45% من المصاريف الثابتة في هذا المثال. تتغيّر النتيجة مع أسعار المكوّنات ومزيج الطلبات.</p></div>
         </header>
         <dl class="estimates">
-          <div><dt>من دون خدمة الفطور</dt><dd><b dir="ltr">51</b> طلب غداء يومياً تقريباً</dd></div>
-          <div><dt>مع بيع 80 ساندويشة في كل صباح مدرسي</dt><dd><b dir="ltr">28</b> طلب غداء يومياً تقريباً</dd></div>
+          <div><dt data-en="Without breakfast">من دون خدمة الفطور</dt><dd data-en="lunch orders a day"><b dir="ltr">51</b> طلب غداء يومياً تقريباً</dd></div>
+          <div><dt data-en="With 80 sandwiches each school morning">مع بيع 80 ساندويشة في كل صباح مدرسي</dt><dd data-en="lunch orders a day"><b dir="ltr">28</b> طلب غداء يومياً تقريباً</dd></div>
         </dl>
-        <a class="guide-link" href="guide.html?lang=ar#economics">كيف حُسبت نقطة التعادل؟ <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a data-en="How is break-even calculated?" class="guide-link" data-local href="guide.html?lang=ar#economics">كيف حُسبت نقطة التعادل؟ <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <details class="fold">
-          <summary>أسعار الأصناف وتكلفتها التقديرية</summary>
-          <p>الأرقام بالليرة السورية الجديدة وفق تقديرات نوفمبر 2026. تشمل التكلفة المكوّنات والتغليف و4% للهدر. المساهمة هي ما يتبقّى من السعر بعد هذه التكلفة، وقبل خصم المصاريف الثابتة.</p>
-          <div class="table-wrap" tabindex="0" role="region" aria-label="تكلفة الأصناف بالليرة السورية الجديدة">
+          <summary data-en="Estimated prices and costs by dish">أسعار الأصناف وتكلفتها التقديرية</summary>
+          <p data-en="November 2026 estimates in new Syrian pounds. Costs include ingredients, packaging and 4% waste. Contribution is what remains after these costs, before fixed expenses.">الأرقام بالليرة السورية الجديدة وفق تقديرات نوفمبر 2026. تشمل التكلفة المكوّنات والتغليف و4% للهدر. المساهمة هي ما يتبقّى من السعر بعد هذه التكلفة، وقبل خصم المصاريف الثابتة.</p>
+          <div data-en-aria-label="Item costs in new Syrian pounds" class="table-wrap" tabindex="0" role="region" aria-label="تكلفة الأصناف بالليرة السورية الجديدة">
             <table class="t">
-              <thead><tr><th>الصنف</th><th>السعر</th><th>التكلفة</th><th>نسبة التكلفة</th><th>المساهمة</th></tr></thead>
+              <thead><tr><th data-en="Item">الصنف</th><th data-en="Price">السعر</th><th data-en="Cost">التكلفة</th><th data-en="Cost %">نسبة التكلفة</th><th data-en="Contribution">المساهمة</th></tr></thead>
               <tbody>
-                <tr class="group"><td colspan="5">الفطور · التكلفة المستهدفة أقل من 40%</td></tr>
-                <tr><td>لبنة وزعتر</td><td class="num">125</td><td class="num">45</td><td><span class="bar" style="width:36px"></span>36%</td><td class="num">80</td></tr>
-                <tr><td>جبنة بيضا</td><td class="num">160</td><td class="num">62</td><td><span class="bar" style="width:39px"></span>39%</td><td class="num">98</td></tr>
-                <tr><td>بيض وبطاطا</td><td class="num">140</td><td class="num">50</td><td><span class="bar" style="width:36px"></span>36%</td><td class="num">90</td></tr>
-                <tr><td>مرتديلا جاج</td><td class="num">175</td><td class="num">65</td><td><span class="bar" style="width:37px"></span>37%</td><td class="num">110</td></tr>
-                <tr><td>طحينة ودبس</td><td class="num">125</td><td class="num">38</td><td><span class="bar" style="width:30px"></span>30%</td><td class="num">87</td></tr>
-                <tr class="group"><td colspan="5">الغداء · التكلفة المستهدفة أقل من 50% مع التغليف</td></tr>
-                <tr><td>ساندويش جاج</td><td class="num">375</td><td class="num">155</td><td><span class="bar" style="width:41px"></span>41%</td><td class="num">220</td></tr>
-                <tr><td>ساندويش لحمة</td><td class="num">475</td><td class="num">225</td><td><span class="bar" style="width:47px"></span>47%</td><td class="num">250</td></tr>
-                <tr><td>سلطة جاج</td><td class="num">475</td><td class="num">220</td><td><span class="bar" style="width:46px"></span>46%</td><td class="num">255</td></tr>
-                <tr><td>سلطة لحمة</td><td class="num">625</td><td class="num">325</td><td><span class="bar bar--warn" style="width:52px"></span>52%</td><td class="num">300</td></tr>
-                <tr><td>رز جاج</td><td class="num">525</td><td class="num">261</td><td><span class="bar" style="width:50px"></span>50%</td><td class="num">264</td></tr>
-                <tr><td>رز لحمة</td><td class="num">675</td><td class="num">344</td><td><span class="bar bar--warn" style="width:51px"></span>51%</td><td class="num">331</td></tr>
+                <tr class="group"><td data-en="Breakfast · Target cost below 40%" colspan="5">الفطور · التكلفة المستهدفة أقل من 40%</td></tr>
+                <tr><td data-en="Labneh and za’atar">لبنة وزعتر</td><td class="num">125</td><td class="num">45</td><td><span class="bar" style="width:36px"></span>36%</td><td class="num">80</td></tr>
+                <tr><td data-en="White cheese">جبنة بيضا</td><td class="num">160</td><td class="num">62</td><td><span class="bar" style="width:39px"></span>39%</td><td class="num">98</td></tr>
+                <tr><td data-en="Egg and potato">بيض وبطاطا</td><td class="num">140</td><td class="num">50</td><td><span class="bar" style="width:36px"></span>36%</td><td class="num">90</td></tr>
+                <tr><td data-en="Chicken mortadella">مرتديلا دجاج</td><td class="num">175</td><td class="num">65</td><td><span class="bar" style="width:37px"></span>37%</td><td class="num">110</td></tr>
+                <tr><td data-en="Tahini and grape molasses">طحينة ودبس</td><td class="num">125</td><td class="num">38</td><td><span class="bar" style="width:30px"></span>30%</td><td class="num">87</td></tr>
+                <tr class="group"><td data-en="Lunch · Target cost below 50% including packaging" colspan="5">الغداء · التكلفة المستهدفة أقل من 50% مع التغليف</td></tr>
+                <tr><td data-en="Chicken wrap">ساندويش دجاج</td><td class="num">375</td><td class="num">155</td><td><span class="bar" style="width:41px"></span>41%</td><td class="num">220</td></tr>
+                <tr><td data-en="Beef wrap">ساندويش لحمة</td><td class="num">475</td><td class="num">225</td><td><span class="bar" style="width:47px"></span>47%</td><td class="num">250</td></tr>
+                <tr><td data-en="Chicken salad">سلطة دجاج</td><td class="num">475</td><td class="num">220</td><td><span class="bar" style="width:46px"></span>46%</td><td class="num">255</td></tr>
+                <tr><td data-en="Beef salad">سلطة لحمة</td><td class="num">625</td><td class="num">325</td><td><span class="bar bar--warn" style="width:52px"></span>52%</td><td class="num">300</td></tr>
+                <tr><td data-en="Chicken rice bowl">رز دجاج</td><td class="num">525</td><td class="num">261</td><td><span class="bar" style="width:50px"></span>50%</td><td class="num">264</td></tr>
+                <tr><td data-en="Beef rice bowl">رز لحمة</td><td class="num">675</td><td class="num">344</td><td><span class="bar bar--warn" style="width:51px"></span>51%</td><td class="num">331</td></tr>
               </tbody>
             </table>
           </div>
 
-          <p>يفترض المثال مصاريف ثابتة قدرها 2,336 دولاراً شهرياً بسعر صرف افتراضي 150 ل.س للدولار، و22 صباحاً مدرسياً و26 يوم غداء. متوسّط المساهمة المقدّر 90 ل.س للساندويشة و265 ل.س لطلب الغداء.</p>
+          <p data-en="A labneh sandwich sells for 125 SYP and costs 45 SYP, leaving 80 SYP toward fixed expenses. A chicken saj wrap leaves 220 SYP from its 375 SYP price.">مثلاً، من سعر ساندويشة اللبنة البالغ 125 ل.س نطرح 45 ل.س للتكلفة، فيتبقّى 80 ل.س لتغطية المصاريف الثابتة. ومع صاج الدجاج يتبقّى 220 ل.س من سعر 375 ل.س.</p>
+          <p data-en="The example assumes monthly fixed expenses of $2,336 at a planning rate of 150 SYP per dollar, 22 school mornings and 26 lunch days. Estimated average contributions are 90 SYP per sandwich and 265 SYP per lunch order.">يفترض المثال مصاريف ثابتة قدرها 2,336 دولاراً شهرياً بسعر صرف افتراضي 150 ل.س للدولار، و22 صباحاً مدرسياً و26 يوم غداء. متوسّط المساهمة المقدّر 90 ل.س للساندويشة و265 ل.س لطلب الغداء.</p>
         </details>
       </div>
     </section>
@@ -434,54 +562,54 @@
     <section class="section section--month" id="month" aria-labelledby="month-title">
       <div class="container">
         <header class="sec-head" data-reveal>
-          <p class="sec-index"><svg aria-hidden="true"><use href="#i-slashes"/></svg><span lang="en">06</span> التحضير قبل الاستلام</p>
-          <h2 class="sec-head__title" id="month-title">أربعة أسابيع للتحضير</h2>
-          <div class="sec-head__aside"><p>توزيع مقترح للمهام قبل تجهيز المحل. افتح أي أسبوع لاستعراض مهامه. يمكنك تجربة القائمة وحفظ اختياراتك في متصفحك على هذا الجهاز.</p></div>
+          <p data-en="Before handover" class="sec-index"><svg aria-hidden="true"><use href="#i-rise"/></svg><span lang="en">06</span> التحضير قبل الاستلام</p>
+          <h2 data-en="Four weeks of prep" class="sec-head__title" id="month-title">أربعة أسابيع للتحضير</h2>
+          <div class="sec-head__aside"><p data-en="Open a week and tick off the suggested tasks. Your checks are saved only in this browser.">افتح كل أسبوع وعلّم ما أنجزته من المهام المقترحة. تُحفظ علاماتك في هذا المتصفح فقط.</p></div>
         </header>
         <div class="progress" hidden>
-          <span>تقدّمك في القائمة</span>
-          <progress value="0" max="19" aria-label="المهام المنجزة"></progress>
+          <span data-en="Your progress">تقدّمك في القائمة</span>
+          <progress data-en-aria-label="Completed tasks" value="0" max="19" aria-label="المهام المنجزة"></progress>
           <span lang="en" data-progress-count aria-live="polite"></span>
         </div>
 
         <div class="weeks">
           <details class="fold week">
-            <summary><span>الأسبوع 1</span> الفكرة واختبار الوصفات</summary>
+            <summary data-en="Concept and recipe tests"><span data-en="Week 1">الأسبوع 1</span> الفكرة واختبار الوصفات</summary>
             <div class="checks">
-              <label class="check"><input type="checkbox" data-check="w1-1"><span>اختيار أصناف المنيو للتجربة</span></label>
-              <label class="check"><input type="checkbox" data-check="w1-2"><span>تحديد المدارس ضمن 500 متر وأوقات الدوام والفرص</span></label>
-              <label class="check"><input type="checkbox" data-check="w1-3"><span>مقارنة أسعار الفطور والشاورما والرز في عشرة محلات قريبة</span></label>
-              <label class="check"><input type="checkbox" data-check="w1-4"><span>اختبار نسختين من كل صوص وتسجيل الوصفات بالغرام</span></label>
-              <label class="check"><input type="checkbox" data-check="w1-5"><span>مراجعة شروط الترخيص مع البلدية</span></label>
+              <label class="check"><input type="checkbox" data-check="w1-1"><span data-en="Test the labneh sandwich and chicken wrap. Record how the bread holds up after wrapping.">اختبار ساندويشة اللبنة وصاج الدجاج، وتسجيل تماسك الخبز بعد التغليف</span></label>
+              <label class="check"><input type="checkbox" data-check="w1-2"><span data-en="Map schools within 500 meters and check class and break times.">تحديد المدارس ضمن 500 متر وأوقات الدوام والفرص</span></label>
+              <label class="check"><input type="checkbox" data-check="w1-3"><span data-en="Compare breakfast, shawarma and rice prices at ten nearby shops.">مقارنة أسعار الفطور والشاورما والرز في عشرة محلات قريبة</span></label>
+              <label class="check"><input type="checkbox" data-check="w1-4"><span data-en="Compare three sauces and record recipes in grams.">مقارنة ثلاث صوصات وتسجيل الوصفات بالغرام</span></label>
+              <label class="check"><input type="checkbox" data-check="w1-5"><span data-en="Check licensing requirements with the municipality.">مراجعة شروط الترخيص مع البلدية</span></label>
             </div>
           </details>
           <details class="fold week">
-            <summary><span>الأسبوع 2</span> الموردون والتكلفة</summary>
+            <summary data-en="Suppliers and costs"><span data-en="Week 2">الأسبوع 2</span> الموردون والتكلفة</summary>
             <div class="checks">
-              <label class="check"><input type="checkbox" data-check="w2-1"><span>مقارنة ثلاثة أفران تستطيع توصيل الخبز عند الخامسة صباحاً</span></label>
-              <label class="check"><input type="checkbox" data-check="w2-2"><span>جمع أسعار الجاج واللحمة والألبان والخضار والتغليف ومواعيد التوصيل</span></label>
-              <label class="check"><input type="checkbox" data-check="w2-3"><span>وزن الحصص وحساب تكلفة كل وصفة ومراجعة الأسعار</span></label>
-              <label class="check"><input type="checkbox" data-check="w2-4"><span>مقارنة ثلاثة عروض للتبريد والشوي والحفظ الساخن والتهوية</span></label>
-              <label class="check"><input type="checkbox" data-check="w2-5"><span>اختبار نماذج ورق اللفّ والملصقات ولوحة المنيو وبطاقة الطالب</span></label>
+              <label class="check"><input type="checkbox" data-check="w2-1"><span data-en="Compare three bakeries that can deliver at 5 am.">مقارنة ثلاثة أفران تستطيع توصيل الخبز عند الخامسة صباحاً</span></label>
+              <label class="check"><input type="checkbox" data-check="w2-2"><span data-en="Collect prices and delivery times for chicken, beef, dairy, vegetables and packaging.">جمع أسعار الدجاج واللحمة والألبان والخضار والتغليف ومواعيد التوصيل</span></label>
+              <label class="check"><input type="checkbox" data-check="w2-3"><span data-en="Weigh portions, cost each recipe and review prices.">وزن الحصص وحساب تكلفة كل وصفة ومراجعة الأسعار</span></label>
+              <label class="check"><input type="checkbox" data-check="w2-4"><span data-en="Compare three quotes for refrigeration, grilling, hot holding and ventilation.">مقارنة ثلاثة عروض للتبريد والشوي والحفظ الساخن والتهوية</span></label>
+              <label class="check"><input type="checkbox" data-check="w2-5"><span data-en="Test samples of wrapping paper, labels, menu boards and student passes.">اختبار نماذج ورق اللفّ والملصقات ولوحة المنيو وبطاقة الطالب</span></label>
             </div>
           </details>
           <details class="fold week">
-            <summary><span>الأسبوع 3</span> الفريق والتذوّق</summary>
+            <summary data-en="Team and tasting"><span data-en="Week 3">الأسبوع 3</span> الفريق والتذوّق</summary>
             <div class="checks">
-              <label class="check"><input type="checkbox" data-check="w3-1"><span>اختيار الطبّاخ ومسؤول التحضير</span></label>
-              <label class="check"><input type="checkbox" data-check="w3-2"><span>تجربة الأصناف مع 15 إلى 20 شخصاً ومراجعة كل صنف يقلّ تقييمه عن 3.5 من 5</span></label>
-              <label class="check"><input type="checkbox" data-check="w3-3"><span>تسجيل وزن الحصّة وطريقة تقديمها بصورة مرجعية</span></label>
-              <label class="check"><input type="checkbox" data-check="w3-4"><span>تجهيز صفحات التعريف بالمشروع وقنوات التواصل</span></label>
+              <label class="check"><input type="checkbox" data-check="w3-1"><span data-en="Choose a cook and a prep lead.">اختيار الطبّاخ ومسؤول التحضير</span></label>
+              <label class="check"><input type="checkbox" data-check="w3-2"><span data-en="Test the dishes with 15 to 20 people. Review any dish with an average rating below 3.5 out of 5.">تجربة الأصناف مع 15 إلى 20 شخصاً ومراجعة كل صنف يقلّ متوسّط تقييمه عن 3.5 من 5</span></label>
+              <label class="check"><input type="checkbox" data-check="w3-3"><span data-en="Record portion weights and take a reference photo of each dish.">تسجيل وزن الحصّة وطريقة تقديمها بصورة مرجعية</span></label>
+              <label class="check"><input type="checkbox" data-check="w3-4"><span data-en="Prepare the project pages and contact channels.">تجهيز صفحات التعريف بالمشروع وقنوات التواصل</span></label>
             </div>
           </details>
           <details class="fold week">
-            <summary><span>الأسبوع 4</span> الاستعداد لاستلام المحل</summary>
+            <summary data-en="Prepare for handover"><span data-en="Week 4">الأسبوع 4</span> الاستعداد لاستلام المحل</summary>
             <div class="checks">
-              <label class="check"><input type="checkbox" data-check="w4-1"><span>تنسيق مواعيد المتعهّدين مع الاستلام والتراخيص</span></label>
-              <label class="check"><input type="checkbox" data-check="w4-2"><span>توثيق إجراءات الفتح والإغلاق والنظافة والحرارة ومسبّبات الحساسية</span></label>
-              <label class="check"><input type="checkbox" data-check="w4-3"><span>تصوير الأطباق التجريبية وتجهيز مواد التعريف بالافتتاح</span></label>
-              <label class="check"><input type="checkbox" data-check="w4-4"><span>تجربة آلية الطلب المسبق مع أهالٍ ومكاتب قريبة</span></label>
-              <label class="check"><input type="checkbox" data-check="w4-5"><span>مراجعة تقويم المدارس ورمضان لاختيار موعد التشغيل التجريبي</span></label>
+              <label class="check"><input type="checkbox" data-check="w4-1"><span data-en="Coordinate contractors with the handover and permits.">تنسيق مواعيد المتعهّدين مع الاستلام والتراخيص</span></label>
+              <label class="check"><input type="checkbox" data-check="w4-2"><span data-en="Document opening, closing, cleaning, temperature and allergen procedures.">توثيق إجراءات الفتح والإغلاق والنظافة والحرارة ومسبّبات الحساسية</span></label>
+              <label class="check"><input type="checkbox" data-check="w4-3"><span data-en="Photograph trial dishes and prepare opening announcements.">تصوير الأطباق التجريبية وتجهيز مواد التعريف بالافتتاح</span></label>
+              <label class="check"><input type="checkbox" data-check="w4-4"><span data-en="Test preorders with local families and nearby offices.">تجربة آلية الطلب المسبق مع أهالٍ ومكاتب قريبة</span></label>
+              <label class="check"><input type="checkbox" data-check="w4-5"><span data-en="Check school and Ramadan calendars before scheduling the trial.">مراجعة تقويم المدارس ورمضان لاختيار موعد التشغيل التجريبي</span></label>
             </div>
           </details>
         </div>
@@ -492,40 +620,41 @@
   <footer class="site-footer on-dark">
     <div class="container">
       <div class="site-footer__top">
-        <a class="site-footer__brand" href="index.html?lang=ar" aria-label="Easy Food — الصفحة الرئيسية">
-          <span class="logo-crop logo-crop--footer"><img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-cream.svg" alt="" width="1060" height="400" loading="lazy"></span>
+        <a data-en-aria-label="Easy Food home" class="site-footer__brand" href="index.html?lang=ar" data-local aria-label="Easy Food — الصفحة الرئيسية">
+          <img class="day-logo" src="assets/daylight/logo-light.svg" width="230" height="64" alt="Easy Food" loading="lazy">
         </a>
-        <p class="site-footer__line" lang="en" dir="ltr">Good food. <span>On repeat.</span></p>
+        <p data-en="Morning" class="site-footer__line">من الصبح <span data-en="to lunch">للغدا</span></p>
       </div>
       <div class="site-footer__cols">
-        <nav aria-label="أقسام الخطة في التذييل">
-          <p class="site-footer__h">هذه الصفحة</p>
+        <nav data-en-aria-label="Plan links in the footer" aria-label="أقسام الخطة في التذييل">
+          <p data-en="On this page" class="site-footer__h">هذه الصفحة</p>
           <ul>
-            <li><a href="#road">مراحل الافتتاح</a></li>
-            <li><a href="#day">يوم العمل</a></li>
-            <li><a href="#menu">المنيو</a></li>
-            <li><a href="#sauces">الصوصات</a></li>
-            <li><a href="#numbers">الأسعار والتكلفة</a></li>
-            <li><a href="#month">خطة الشهر</a></li>
+            <li><a data-en="Opening plan" href="#road">مراحل الافتتاح</a></li>
+            <li><a data-en="Daily service" href="#day">يوم العمل</a></li>
+            <li><a data-en="Menu" href="#menu">المنيو</a></li>
+            <li><a data-en="Sauces" href="#sauces">الصوصات</a></li>
+            <li><a data-en="Tasting card" href="#tasting">بطاقة التذوّق</a></li>
+            <li><a data-en="Prices and costs" href="#numbers">الأسعار والتكلفة</a></li>
+            <li><a data-en="Monthly checklist" href="#month">خطة الشهر</a></li>
           </ul>
         </nav>
         <div>
-          <p class="site-footer__h">صفحات المشروع</p>
+          <p data-en="Explore the project" class="site-footer__h">صفحات المشروع</p>
           <ul>
-            <li><a href="index.html?lang=ar">الصفحة الرئيسية</a></li>
-            <li><a href="easy-food-kitchen-package/model/viewer/viewer.html">العارض ثلاثي الأبعاد</a></li>
-            <li><a href="guide.html?lang=ar">دليل المشروع</a></li>
+            <li><a data-en="Homepage" href="index.html?lang=ar" data-local>الصفحة الرئيسية</a></li>
+            <li><a data-en="3D viewer" data-local href="easy-food-kitchen-package/model/viewer/viewer.html">العارض ثلاثي الأبعاد</a></li>
+            <li><a data-en="Project guide" data-local href="guide.html?lang=ar">دليل المشروع</a></li>
           </ul>
         </div>
         <div>
-          <p class="site-footer__h">المشروع</p>
-          <p>إيزي فود · <span lang="en">Easy Food</span><br>دمشق، شارع البرازيل</p>
-          <p>مشروع قيد الدراسة</p>
+          <p data-en="Project" class="site-footer__h">المشروع</p>
+          <p data-en="Brazil Street, Damascus"><span data-en="">إيزي فود · </span><span lang="en">Easy Food</span><br>دمشق، شارع البرازيل</p>
+          <p data-en="Concept under review">مشروع قيد الدراسة</p>
         </div>
       </div>
       <div class="site-footer__bottom">
-        <p>خطة أولية وصور مولّدة للتوضيح. المواعيد والأسعار والأصناف قابلة للتعديل.</p>
-        <a class="site-footer__top-link" href="#top">إلى الأعلى <span aria-hidden="true">↑</span></a>
+        <p data-en="A preliminary plan with AI-generated illustrations. Hours, prices and menu items may change.">خطة أولية وصور مولّدة للتوضيح. المواعيد والأسعار والأصناف قابلة للتعديل.</p>
+        <a data-en="Back to top" class="site-footer__top-link" href="#top">إلى الأعلى <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
@@ -535,17 +664,17 @@
       <p class="lightbox__count" lang="en" dir="ltr"><span data-lb-index>1</span> / <span data-lb-total>1</span></p>
       <h2 class="lightbox__title" id="lb-title" data-lb-title></h2>
       <div class="lightbox__tools">
-        <button class="lightbox__tool" type="button" data-lb-zoom aria-pressed="false"><svg aria-hidden="true"><use href="#i-zoom"/></svg><span data-lb-zoom-label>تكبير</span></button>
-        <a class="lightbox__tool lightbox__tool--file" data-lb-original href="#" download><svg aria-hidden="true"><use href="#i-down"/></svg><span>تنزيل الصورة</span></a>
-        <button class="lightbox__tool lightbox__close" type="button" data-lb-close autofocus><span>إغلاق</span><span class="lightbox__x" aria-hidden="true"></span></button>
+        <button class="lightbox__tool" type="button" data-lb-zoom aria-pressed="false"><svg aria-hidden="true"><use href="#i-zoom"/></svg><span data-en="Zoom in" data-lb-zoom-label>تكبير</span></button>
+        <a class="lightbox__tool lightbox__tool--file" data-lb-original href="#" download><svg aria-hidden="true"><use href="#i-down"/></svg><span data-en="Download image">تنزيل الصورة</span></a>
+        <button class="lightbox__tool lightbox__close" type="button" data-lb-close autofocus><span data-en="Close">إغلاق</span><span class="lightbox__x" aria-hidden="true"></span></button>
       </div>
     </div>
     <div class="lightbox__stage" data-lb-stage>
       <img class="lightbox__img" data-lb-img alt="">
-      <p class="lightbox__loading" data-lb-loading hidden>جارٍ تحميل النسخة الأصلية…</p>
+      <p data-en="Loading original…" class="lightbox__loading" data-lb-loading hidden>جارٍ تحميل النسخة الأصلية…</p>
     </div>
-    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="السابق"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="التالي"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button data-en-aria-label="Previous" class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="السابق"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button data-en-aria-label="Next" class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="التالي"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
     <p class="lightbox__caption" id="lb-caption" data-lb-caption></p>
   </dialog>
 </body>

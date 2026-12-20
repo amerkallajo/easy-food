@@ -27,10 +27,19 @@ async function visit(browser, lang, size) {
     await page.goto(home);
     await checkPage();
     assert.equal(await page.locator('.morning li:visible').count(), 5);
+    assert.equal(await page.locator('.service b').count(), 2);
+    assert.equal(await page.locator('.sauce-picks button').count(), 6);
+    assert(!await page.evaluate(() => performance.getEntriesByType('resource').some(r => /\.glb(\.gz)?/.test(r.name))));
     for (let i = 1; i <= 5; i++) {
       await page.locator('[data-step="1"]').click();
       await page.locator('#scene-' + (i % 5) + ' img').evaluate(img => img.decode());
     }
+    const cups = page.locator('.pair-tray button');
+    await cups.last().click();
+    assert.equal(await page.locator('.sauce-picks button').last().getAttribute('aria-pressed'), 'true');
+    assert.match(await page.locator('.pair-note').textContent(), lang === 'en' ? /beef salad/ : /سلطة اللحمة/);
+    await page.locator('.sauce-picks button').first().click();
+    assert.equal(await cups.first().getAttribute('aria-pressed'), 'true');
     await page.locator('.morning a').first().click();
     await page.locator('[data-lb-next]').click();
     await page.locator('[data-lb-img]').evaluate(img => img.decode());
@@ -49,9 +58,16 @@ async function visit(browser, lang, size) {
     if (await page.locator('.menu-toggle').isVisible()) await page.locator('.menu-toggle').click();
     await page.locator('nav [href="#opening"]').click();
     await page.locator('#opening a').click();
-    await page.waitForURL(url('plan.html#road'));
+    await page.waitForURL(url(lang === "en" ? "plan.html?lang=en#road" : "plan.html#road"));
     await page.locator('.menu-switch [href="#breakfast"]').click();
     await page.locator('#breakfast-menu').waitFor();
+    assert.equal(await page.locator('html').getAttribute('lang'), lang);
+    for (const [name, score] of [['garlic', 3], ['tomato', 5], ['herb', 2]]) {
+      await page.locator(`.tasting-sheet [name="${name}"][value="${score}"]`).click();
+    }
+    assert.match(await page.locator('[data-tasting-result]').textContent(), /tomato|بندورة/i);
+    await page.locator('.tasting-sheet [type="reset"]').click();
+    assert.equal(await page.locator('.tasting-sheet :checked').count(), 0);
     const pages = await page.locator('h1').count();
     assert.equal(pages, 1);
     await page.goto(home);
@@ -61,12 +77,28 @@ async function visit(browser, lang, size) {
       await page.goto(link);
       await checkPage();
       assert.equal(await page.locator('h1').count(), 1);
+      assert.equal(await page.locator('html').getAttribute('lang'), lang);
       if (link.includes('layouts.html')) {
+        await page.locator('label:has([name="layout"][value="B"])').click();
+        assert.equal(new URL(page.url()).searchParams.get('m'), 'B');
+        await page.locator('label:has([name="layout"][value="A"])').click();
         await page.locator('.sheet--a .sheet__paper').click();
         await page.waitForFunction(() => document.querySelector('[data-lb-img]').src.endsWith('layout-A.png'));
         await page.locator('[data-lb-close]').click();
       }
-      if (link.includes('guide.html')) assert.equal(await page.locator('#contents a').count(), 8);
+      if (link.includes('guide.html')) {
+        assert.equal(await page.locator('#contents a').count(), 8);
+        assert.equal(await page.locator('#target').textContent(), '28');
+        await page.locator('[data-lunch="220"]').click();
+        assert.equal(await page.locator('#target').textContent(), '37');
+        await page.locator('[data-lunch="265"]').click();
+        await page.locator('#no-breakfast').click();
+        assert.equal(await page.locator('#target').textContent(), '51');
+      }
+      if (link.includes('identity-v2')) {
+        assert.equal(await page.locator('a[download][href*="Daylight.zip"]').count() > 0, true);
+        assert(await page.locator('a[download][href*="brand-book.pdf"]').count() > 0);
+      }
       if (link.includes('gallery.html')) {
         await page.locator('.stage:visible').waitFor();
         assert.equal(await page.locator('.frames img').count(), 2);

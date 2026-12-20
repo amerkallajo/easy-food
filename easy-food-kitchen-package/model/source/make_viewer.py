@@ -7,6 +7,7 @@ Run after build_model.py and npm run build:viewer:
 viewer.html: small HTML, embedded Three.js bundle and metadata, lazy external GLB.gz files.
 viewer-offline.html: complete single-file viewer with both embedded models.
 """
+import base64
 import gzip
 import json
 import os
@@ -47,7 +48,18 @@ def escape_script(js):
     return js.replace('</script', '<\\/script').replace('<!--', '<\\!--')
 
 def write_viewer(filename, payload):
-    html = template.replace('/*__DATA__*/', escape_script(payload), 1)
+    # Reuse cached site assets online. Embed every dependency in the downloadable HTML.
+    def asset(name, media):
+        rel = '../../../assets/' + name
+        if filename == 'viewer.html':
+            return rel
+        with open(os.path.join(HERE, rel), 'rb') as f:
+            return f'data:{media};base64,' + base64.b64encode(f.read()).decode('ascii')
+    html = template.replace('__ICON__', asset('daylight/icon.svg', 'image/svg+xml'))
+    html = html.replace('__LOGO__', asset('daylight/logo.svg', 'image/svg+xml'))
+    for font in ['Alexandria', 'BricolageGrotesque']:
+        html = html.replace(f'__{font}__', asset(f'fonts/{font}-Variable.woff2', 'font/woff2'))
+    html = html.replace('/*__DATA__*/', escape_script(payload), 1)
     html = html.replace('/*__BUNDLE__*/', escape_script(bundle), 1)
     if '/*__DATA__*/' in html or '/*__BUNDLE__*/' in html:
         raise ValueError('Unfilled viewer template placeholders')

@@ -3,21 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-en="Easy Food — Breakfast and lunch in Damascus">Easy Food — إيزي فود · أكلك الصحي، بكل بساطة</title>
+  <title data-en="Easy Food — Breakfast and lunch in Damascus">Easy Food — إيزي فود · من الصبح للغدا</title>
   <meta name="description" content="إيزي فود، مشروع مطبخ للطلبات الخارجية في شارع البرازيل بدمشق. تعرّف على ساندويشات الصباح ووجبات الغداء وخطة الافتتاح وتصوّر المكان ثلاثي الأبعاد.">
-  <meta name="theme-color" content="#146B45">
+  <meta name="theme-color" content="#083F32">
   <meta property="og:type" content="website">
   <meta property="og:title" content="إيزي فود · فطور عالماشي وغدا على ذوقك">
   <meta property="og:description" content="من ساندويشات الصباح لوجبات الغداء، تعرّف على فكرة إيزي فود وخطة الافتتاح في شارع البرازيل بدمشق.">
-  <meta property="og:image" content="https://amerkallajo.github.io/easy-food/assets/img/menu/full/morning-lineup.jpg">
+  <meta property="og:image" content="https://amerkallajo.github.io/easy-food/assets/daylight/share.jpg">
   <meta property="og:locale" content="ar_SY">
   <meta property="og:locale:alternate" content="en_US">
-  <link rel="icon" type="image/svg+xml" href="easy-food-identity-v2-green/assets/logos/symbol-forest.svg">
-  <link rel="preload" href="assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/daylight/icon.svg">
+  <link rel="preload" href="assets/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:image:alt" content="صاج دجاج مشوي · Easy Food chicken saj">
   <link rel="alternate" hreflang="ar" href="https://amerkallajo.github.io/easy-food/?lang=ar">
   <link rel="alternate" hreflang="en" href="https://amerkallajo.github.io/easy-food/?lang=en">
   <link rel="stylesheet" href="assets/site.css?v=20261117">
-  <link rel="stylesheet" href="assets/showcase.css?v=3">
+  <link rel="stylesheet" href="assets/daylight.css">
+  <link rel="stylesheet" href="assets/showcase.css?v=5">
   <script>
     (() => {
       const root = document.documentElement;
@@ -28,12 +30,13 @@
       root.dir = arabic ? 'rtl' : 'ltr';
     })();
   </script>
-  <script src="assets/showcase.js?v=3" defer></script>
+  <script src="assets/showcase.js?v=5" defer></script>
   <script src="assets/site.js?v=20261216-2" defer></script>
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-slashes" viewBox="0 0 117 74"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round"><path d="M9 64 36 10"/><path d="M45 64 72 10"/><path d="M81 64 108 10"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22c3-4 8-8 8-13a8 8 0 1 0-16 0c0 5 5 9 8 13Z" fill="currentColor"/><circle cx="12" cy="9" r="3" fill="var(--cream)"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 32 32"><path d="M16 3v26M3 16h26M7 7l18 18M25 7 7 25" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
     <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></g></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -48,7 +51,7 @@
   <header class="site-header" data-header>
     <div class="container site-header__row">
       <a class="brand" href="#top" aria-label="Easy Food — إيزي فود، إلى أعلى الصفحة" data-en-aria-label="Easy Food — Back to top">
-        <span class="logo-crop"><img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-forest.svg" alt="" width="1060" height="400"></span>
+        <img class="day-logo" src="assets/daylight/logo.svg" alt="" width="230" height="64">
       </a>
 
       <a class="locale" href="?lang=en" aria-label="English" lang="en" hreflang="en">
@@ -58,7 +61,7 @@
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-        <span class="menu-toggle__label" data-en="Menu">القائمة</span>
+        <span class="menu-toggle__label" data-en="Navigation">تصفّح</span>
         <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
       </button>
 
@@ -66,10 +69,10 @@
         <ul class="site-nav__list">
           <li><a href="#menu" data-nav-link data-en="Menu">المنيو</a></li>
           <li><a href="#opening" data-nav-link data-en="Opening plan">خطة الافتتاح</a></li>
-          <li><a href="#place" data-nav-link data-en="The space">المكان</a></li>
-          <li><a href="#files" data-nav-link data-en="Project library">مكتبة المشروع</a></li>
+          <li><a href="#place" data-nav-link data-en="The kitchen">المطبخ</a></li>
+          <li><a href="#files" data-nav-link data-en="Project guide">دليل المشروع</a></li>
         </ul>
-        <a class="btn btn--lime site-nav__cta" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow" data-en="Explore in 3D"><svg class="btn__icon" aria-hidden="true"><use href="#i-cube"/></svg>جولة ثلاثية الأبعاد</a>
+        <a class="btn brand-link" data-local href="easy-food-identity-v2-green/index.html?lang=ar" data-en="Our brand">هويّتنا <svg aria-hidden="true"><use href="#i-out"/></svg></a>
       </nav>
     </div>
   </header>
@@ -77,106 +80,112 @@
   <main id="main">
     <section class="intro container" aria-labelledby="hero-title">
       <div class="intro-copy">
-        <p class="kicker" data-hero data-en="Takeaway concept · Brazil Street, Damascus"><svg class="eyebrow__mark" aria-hidden="true"><use href="#i-slashes"/></svg>مشروع قيد الدراسة · شارع البرازيل، دمشق</p>
-        <h1 id="hero-title" data-hero data-en="Breakfast to go.">فطور عالماشي،<span data-en="Lunch your way.">وغدا على ذوقك.</span></h1>
-        <p class="lead" data-hero data-en="Easy Food is a proposed takeaway kitchen. Pick up a sandwich from 6 am on the way to school or work, then come back for a rice bowl, wrap or salad with grilled chicken or beef.">إيزي فود مشروع مطبخ للسفري. من ٦ الصبح ساندويشات بطريقك عالمدرسة أو الشغل، ومن الظهر رزّ ولفّات وسلطات مع دجاج أو لحمة مشوية.</p>
-        <div class="hero__actions" data-hero>
-          <a class="btn primary" href="plan.html" data-en="Opening plan (AR)">خطة الافتتاح <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn outline" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow" data-en="Explore in 3D"><svg class="btn__icon" aria-hidden="true"><use href="#i-cube"/></svg>جولة ثلاثية الأبعاد</a>
+        <p class="kicker" data-en="Brazil Street, Damascus"><svg aria-hidden="true"><use href="#i-pin"/></svg>شارع البرازيل، دمشق</p>
+        <h1 id="hero-title"><span data-en="Big flavour.">لقمة سريعة،</span>
+          <span class="marked" data-en="Easy days.">على أصولها.<svg aria-hidden="true" viewBox="0 0 400 28" preserveAspectRatio="none"><path fill="currentColor" d="M3 18C74-3 328-5 392 12c12 3 8 9-4 8C252 11 139 12 20 27 3 29-5 22 3 18Z"/></svg></span>
+        </h1>
+        <p class="lead" data-en="A takeaway kitchen concept for Damascus. Labneh and za’atar on the school run, then hot chicken saj and rice bowls for lunch.">إيزي فود فكرة مطبخ سفري بدمشق. ساندويشة لبنة وزعتر بطريق المدرسة، وصاج دجاج وأطباق رزّ عالغدا.</p>
+        <div class="hero__actions">
+          <a class="btn primary" href="#menu" data-en="See the menu">شوف المنيو <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn outline" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?view=storefront" data-en="3D kitchen"><svg aria-hidden="true"><use href="#i-cube"/></svg>المطبخ 3D</a>
         </div>
       </div>
-      <div class="showreel" role="group" aria-live="polite" aria-label="صور المشروع" data-en-aria-label="Project photos">
-        <figure class="scene" id="scene-0">
-          <img src="assets/img/menu/morning-labneh-1000.webp" srcset="assets/img/menu/morning-labneh-640.webp 640w, assets/img/menu/morning-labneh-1000.webp 1000w, assets/img/menu/morning-labneh-1536.webp 1536w" sizes="(min-width: 900px) min(49vw, 680px), 95vw" width="1536" height="1024" fetchpriority="high" decoding="async" alt="ساندويشة لبنة وزعتر" data-en-alt="Labneh & za’atar">
-          <figcaption><a href="plan.html#breakfast" data-en="Labneh & za’atar">ساندويشة لبنة وزعتر <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a></figcaption>
-        </figure>
-        <figure class="scene" id="scene-1" hidden>
-          <img src="assets/img/menu/rice-chicken-1000.webp" srcset="assets/img/menu/rice-chicken-640.webp 640w, assets/img/menu/rice-chicken-1000.webp 1000w, assets/img/menu/rice-chicken-1536.webp 1536w" sizes="(min-width: 900px) min(49vw, 680px), 95vw" width="1536" height="1024" loading="lazy" decoding="async" alt="رز مع دجاج مشوي" data-en-alt="Chicken & rice">
-          <figcaption><a href="plan.html#lunch" data-en="Chicken & rice">رز مع دجاج مشوي <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a></figcaption>
-        </figure>
-        <figure class="scene" id="scene-2" hidden>
-          <img src="assets/img/shopfront-site-1100.webp" srcset="assets/img/shopfront-site-720.webp 720w, assets/img/shopfront-site-1100.webp 1100w, assets/img/shopfront-site-1448.webp 1448w" sizes="(min-width: 900px) min(49vw, 680px), 95vw" width="1448" height="1086" loading="lazy" decoding="async" alt="الواجهة عن قرب" data-en-alt="Storefront in 3D">
-          <figcaption><a data-local href="easy-food-kitchen-package/model/viewer/viewer.html?view=storefront" data-en="Storefront in 3D">الواجهة عن قرب <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a></figcaption>
-        </figure>
-        <figure class="scene" id="scene-3" hidden>
-          <img src="assets/img/cutaway-1000.webp" srcset="assets/img/cutaway-640.webp 640w, assets/img/cutaway-1000.webp 1000w, assets/img/cutaway-1587.webp 1587w" sizes="(min-width: 900px) min(49vw, 680px), 95vw" width="1587" height="991" loading="lazy" decoding="async" alt="جولة في المطبخ" data-en-alt="Kitchen in 3D">
-          <figcaption><a data-local href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow" data-en="Kitchen in 3D">جولة في المطبخ <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a></figcaption>
-        </figure>
-        <figure class="scene" id="scene-4" hidden>
-          <img src="assets/img/packaging-792.webp" width="792" height="564" loading="lazy" decoding="async" alt="الهوية والتغليف" data-en-alt="Brand & packaging">
-          <figcaption><a data-local href="easy-food-identity-v2-green/index.html?lang=ar" data-en="Brand & packaging">الهوية والتغليف <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a></figcaption>
-        </figure>
-        <div class="slide-controls">
-          <button type="button" aria-label="الصورة السابقة" data-en-aria-label="Previous photo" data-step="-1"><svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <button type="button" aria-label="الصورة التالية" data-en-aria-label="Next photo" data-step="1"><svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <div class="reel">
+        <div class="showreel" role="group" aria-live="polite" aria-label="صور المشروع" data-en-aria-label="Project photos">
+          <figure class="scene" id="scene-0">
+            <img src="assets/daylight/saj-760.webp" srcset="assets/daylight/saj-760.webp 760w, assets/daylight/saj.webp 1254w" sizes="(max-width: 759px) 100vw, min(52vw, 810px)" width="1254" height="1254" fetchpriority="high" alt="صاج محمّص مع دجاج مشوي ومخلّل وثوم باللبن" data-en-alt="Toasted saj with grilled chicken, pickles and garlic yogurt">
+            <figcaption><a href="#lunch" data-en="Chicken saj">صاج الدجاج <svg aria-hidden="true"><use href="#i-out"/></svg></a></figcaption>
+          </figure>
+          <figure class="scene" id="scene-1" hidden>
+            <img src="assets/daylight/morning-760.webp" srcset="assets/daylight/morning-760.webp 760w, assets/daylight/morning.webp 1254w" sizes="(max-width: 759px) 100vw, min(52vw, 810px)" width="1254" height="1254" loading="lazy" decoding="async" alt="لبنة مع زعتر ونعناع وخيار وزيتون" data-en-alt="Labneh with za’atar, mint, cucumbers and olives">
+            <figcaption><a href="#breakfast" data-en="Labneh & za’atar">لبنة وزعتر <svg aria-hidden="true"><use href="#i-out"/></svg></a></figcaption>
+          </figure>
+          <figure class="scene" id="scene-2" hidden>
+            <img src="assets/daylight/bowl-760.webp" srcset="assets/daylight/bowl-760.webp 760w, assets/daylight/bowl.webp 1254w" sizes="(max-width: 759px) 100vw, min(52vw, 810px)" width="1254" height="1254" loading="lazy" decoding="async" alt="رزّ مع شرائح دجاج وخضار مشوية" data-en-alt="Spiced rice, sliced chicken and charred vegetables">
+            <figcaption><a href="#lunch" data-en="Chicken bowl">رزّ مع دجاج مشوي <svg aria-hidden="true"><use href="#i-out"/></svg></a></figcaption>
+          </figure>
+          <figure class="scene" id="scene-3" hidden>
+            <img src="assets/daylight/window-760.webp" srcset="assets/daylight/window-760.webp 760w, assets/daylight/window.webp 1448w" sizes="(max-width: 759px) 100vw, min(52vw, 810px)" width="1448" height="1086" loading="lazy" decoding="async" alt="تصوّر الواجهة بشارع البرازيل" data-en-alt="Proposed shop on Brazil Street">
+            <figcaption><a href="#place" data-en="Storefront">شبّاك إيزي فود <svg aria-hidden="true"><use href="#i-out"/></svg></a></figcaption>
+          </figure>
+          <figure class="scene" id="scene-4" hidden>
+            <img src="assets/daylight/pack-760.webp" srcset="assets/daylight/pack-760.webp 760w, assets/daylight/pack.webp 1254w" sizes="(max-width: 759px) 100vw, min(52vw, 810px)" width="1254" height="1254" loading="lazy" decoding="async" alt="كيس ورقي وعلبة رزّ وغلاف صاج" data-en-alt="Paper bag, rice bowl and saj sleeve">
+            <figcaption><a href="#identity" data-en="The packaging">تغليف إيزي فود <svg aria-hidden="true"><use href="#i-out"/></svg></a></figcaption>
+          </figure>
+          <div class="slide-controls">
+            <button type="button" aria-label="الصورة السابقة" data-en-aria-label="Previous photo" data-step="-1"><svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span class="slide-count" dir="ltr">01 / 05</span>
+            <button type="button" aria-label="الصورة التالية" data-en-aria-label="Next photo" data-step="1"><svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
         </div>
-        <span class="slide-count" dir="ltr">01 / 05</span>
+        <svg class="stamp" aria-hidden="true" viewBox="0 0 180 180" lang="en" dir="ltr">
+          <path d="M172.0 90.0 Q185.0 103.7 168.7 113.1 Q177.3 129.9 159.0 134.3 Q162.6 152.9 143.7 152.0 Q141.9 170.8 124.1 164.6 Q117.0 182.1 101.7 171.2 Q90.0 186.0 78.3 171.2 Q63.0 182.1 55.9 164.6 Q38.1 170.8 36.3 152.0 Q17.4 152.9 21.0 134.3 Q2.7 129.9 11.3 113.1 Q-5.0 103.7 8.0 90.0 Q-5.0 76.3 11.3 66.9 Q2.7 50.1 21.0 45.7 Q17.4 27.1 36.3 28.0 Q38.1 9.2 55.9 15.4 Q63.0 -2.1 78.3 8.8 Q90.0 -6.0 101.7 8.8 Q117.0 -2.1 124.1 15.4 Q141.9 9.2 143.7 28.0 Q162.6 27.1 159.0 45.7 Q177.3 50.1 168.7 66.9 Q185.0 76.3 172.0 90.0Z" fill="var(--cream)"/>
+          <path id="lettering" d="M 28,90 A 62,62 0 1,1 152,90 A 62,62 0 1,1 28,90" fill="none"/>
+          <text fill="currentColor"><textPath href="#lettering" textLength="389">EASY FOOD ✶ DAMASCUS ✶ EASY FOOD ✶ DAMASCUS ✶ </textPath></text>
+          <image href="assets/daylight/icon.svg" x="42" y="42" width="96" height="96"/>
+        </svg>
       </div>
     </section>
 
     <section id="menu" aria-label="المنيو المقترح" data-en-aria-label="Proposed menu">
-      <div class="day">
-        <div class="day-switch container" role="group" aria-label="اختر الوجبة" data-en-aria-label="Choose a meal">
-          <a href="#breakfast" aria-controls="breakfast" aria-current="true">
-            <svg aria-hidden="true"><use href="#i-dawn"/></svg>
-            <span><strong data-en="Morning sandwiches">ساندويشات الصباح</strong>
-            <small data-en="6 am to noon">من ٦ صباحاً حتى ١٢ ظهراً</small></span>
-          </a>
-          <a href="#lunch" aria-controls="lunch">
-            <svg aria-hidden="true"><use href="#i-sun"/></svg>
-            <span><strong data-en="Lunch menu">وجبات الغداء</strong>
-            <small data-en="After breakfast, around noon">من الظهر بعد الفطور</small></span>
-          </a>
+      <div class="service">
+        <div class="container">
+          <div><svg aria-hidden="true"><use href="#i-dawn"/></svg><p><b data-en="Breakfast sandwiches">ساندويشات الصباح</b><span data-en="6 am to noon · until 1 pm if busy">٦ الصبح حتى ١٢ الظهر أو ١ حسب الطلب</span></p></div>
+          <svg class="sun-path" viewBox="0 0 250 64" aria-hidden="true"><path d="M0 58Q125 -38 250 58" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="4,7"/><use href="#i-sun" x="105" y="2" width="40" height="40"/></svg>
+          <div><svg aria-hidden="true"><use href="#i-sun"/></svg><p><b data-en="Lunch from the grill">غدا من عالشوّاية</b><span data-en="Wraps, bowls and salads after breakfast">بعد الفطور مباشرةً · صاج ورزّ وسلطة</span></p></div>
         </div>
       </div>
       <div class="container menu-body">
+        <div class="section-top">
+          <h2 data-en="On the menu">شو عالمنيو؟</h2>
+          <div class="day-switch" role="group" aria-label="اختر الوجبة" data-en-aria-label="Choose a meal">
+            <a href="#breakfast" aria-controls="breakfast" aria-current="true" data-en="Breakfast"><svg aria-hidden="true"><use href="#i-dawn"/></svg>فطور</a>
+            <a href="#lunch" aria-controls="lunch" data-en="Lunch"><svg aria-hidden="true"><use href="#i-sun"/></svg>غدا</a>
+          </div>
+        </div>
         <div id="breakfast" class="menu-panel">
-          <header class="row-title">
-            <h2 data-en="Five sandwich fillings">خمس حشوات للفطور</h2>
-            <a class="more" href="plan.html#breakfast" data-en="Breakfast details (AR)">تفاصيل الفطور <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </header>
           <ul class="morning">
             <li>
               <a data-lightbox="breakfast" href="assets/img/menu/full/morning-labneh.jpg" data-preview="assets/img/menu/morning-labneh-1536.webp"
                  data-title="لبنة وزعتر" data-en-title="Labneh & za’atar" data-caption="خيار ونعناع وزيتون ورشّة زيت زيتون." data-en-caption="Cucumber, mint, olives and a drizzle of olive oil.">
-                <img src="assets/img/menu/morning-labneh-640.webp" srcset="assets/img/menu/morning-labneh-360.webp 360w, assets/img/menu/morning-labneh-640.webp 640w" sizes="(max-width: 759px) min(29vw, 165px), min(21vw, 260px)" loading="lazy" decoding="async" width="640" height="427" alt="">
+                <img src="assets/img/menu/morning-labneh-640.webp" srcset="assets/img/menu/morning-labneh-360.webp 360w, assets/img/menu/morning-labneh-640.webp 640w" sizes="(max-width: 759px) min(26.9vw, 165px), min(17vw, 280px)" loading="lazy" decoding="async" width="640" height="427" alt="">
                 <div><h3 data-en="Labneh & za’atar">لبنة وزعتر</h3><p data-en="Cucumber, mint, olives and a drizzle of olive oil.">خيار ونعناع وزيتون ورشّة زيت زيتون.</p></div>
               </a>
             </li>
             <li>
               <a data-lightbox="breakfast" href="assets/img/menu/full/morning-cheese.jpg" data-preview="assets/img/menu/morning-cheese-1536.webp"
                  data-title="جبنة وبندورة" data-en-title="Cheese & tomato" data-caption="عكّاوي مع خيار ونعناع وزيتون أسود." data-en-caption="Akkawi cheese, cucumber, mint and black olives.">
-                <img src="assets/img/menu/morning-cheese-640.webp" srcset="assets/img/menu/morning-cheese-360.webp 360w, assets/img/menu/morning-cheese-640.webp 640w" sizes="(max-width: 759px) min(29vw, 165px), min(21vw, 260px)" loading="lazy" decoding="async" width="640" height="427" alt="">
+                <img src="assets/img/menu/morning-cheese-640.webp" srcset="assets/img/menu/morning-cheese-360.webp 360w, assets/img/menu/morning-cheese-640.webp 640w" sizes="(max-width: 759px) min(26.9vw, 165px), min(17vw, 280px)" loading="lazy" decoding="async" width="640" height="427" alt="">
                 <div><h3 data-en="Cheese & tomato">جبنة وبندورة</h3><p data-en="Akkawi cheese, cucumber, mint and black olives.">عكّاوي مع خيار ونعناع وزيتون أسود.</p></div>
               </a>
             </li>
             <li>
               <a data-lightbox="breakfast" href="assets/img/menu/full/morning-egg.jpg" data-preview="assets/img/menu/morning-egg-1536.webp"
                  data-title="بيض وبطاطا" data-en-title="Egg & potato" data-caption="بيض مسلوق مع بقدونس وبندورة وكمّون." data-en-caption="Boiled egg with parsley, tomato and cumin.">
-                <img src="assets/img/menu/morning-egg-640.webp" srcset="assets/img/menu/morning-egg-360.webp 360w, assets/img/menu/morning-egg-640.webp 640w" sizes="(max-width: 759px) min(29vw, 165px), min(21vw, 260px)" loading="lazy" decoding="async" width="640" height="427" alt="">
+                <img src="assets/img/menu/morning-egg-640.webp" srcset="assets/img/menu/morning-egg-360.webp 360w, assets/img/menu/morning-egg-640.webp 640w" sizes="(max-width: 759px) min(26.9vw, 165px), min(17vw, 280px)" loading="lazy" decoding="async" width="640" height="427" alt="">
                 <div><h3 data-en="Egg & potato">بيض وبطاطا</h3><p data-en="Boiled egg with parsley, tomato and cumin.">بيض مسلوق مع بقدونس وبندورة وكمّون.</p></div>
               </a>
             </li>
             <li>
               <a data-lightbox="breakfast" href="assets/img/menu/full/morning-mortadella.jpg" data-preview="assets/img/menu/morning-mortadella-1536.webp"
                  data-title="مرتديلا وجبنة" data-en-title="Mortadella & cheese" data-caption="مرتديلا دجاج مع خسّ وبندورة ومخلّل." data-en-caption="Chicken mortadella, lettuce, tomato and pickles.">
-                <img src="assets/img/menu/morning-mortadella-640.webp" srcset="assets/img/menu/morning-mortadella-360.webp 360w, assets/img/menu/morning-mortadella-640.webp 640w" sizes="(max-width: 759px) min(29vw, 165px), min(21vw, 260px)" loading="lazy" decoding="async" width="640" height="427" alt="">
+                <img src="assets/img/menu/morning-mortadella-640.webp" srcset="assets/img/menu/morning-mortadella-360.webp 360w, assets/img/menu/morning-mortadella-640.webp 640w" sizes="(max-width: 759px) min(26.9vw, 165px), min(17vw, 280px)" loading="lazy" decoding="async" width="640" height="427" alt="">
                 <div><h3 data-en="Mortadella & cheese">مرتديلا وجبنة</h3><p data-en="Chicken mortadella, lettuce, tomato and pickles.">مرتديلا دجاج مع خسّ وبندورة ومخلّل.</p></div>
               </a>
             </li>
             <li>
               <a data-lightbox="breakfast" href="assets/img/menu/full/morning-tahini.jpg" data-preview="assets/img/menu/morning-tahini-1536.webp"
                  data-title="طحينة ودبس" data-en-title="Tahini & molasses" data-caption="دبس عنب مع شرائح موز وسمسم." data-en-caption="Grape molasses, sliced banana and sesame seeds.">
-                <img src="assets/img/menu/morning-tahini-640.webp" srcset="assets/img/menu/morning-tahini-360.webp 360w, assets/img/menu/morning-tahini-640.webp 640w" sizes="(max-width: 759px) min(29vw, 165px), min(21vw, 260px)" loading="lazy" decoding="async" width="640" height="427" alt="">
+                <img src="assets/img/menu/morning-tahini-640.webp" srcset="assets/img/menu/morning-tahini-360.webp 360w, assets/img/menu/morning-tahini-640.webp 640w" sizes="(max-width: 759px) min(26.9vw, 165px), min(17vw, 280px)" loading="lazy" decoding="async" width="640" height="427" alt="">
                 <div><h3 data-en="Tahini & molasses">طحينة ودبس</h3><p data-en="Grape molasses, sliced banana and sesame seeds.">دبس عنب مع شرائح موز وسمسم.</p></div>
               </a>
             </li>
           </ul>
+          <a class="more" data-local href="plan.html#breakfast" data-en="Breakfast ingredients &amp; prices">مكوّنات الفطور وأسعاره <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-
         <div id="lunch" class="lunch menu-panel" hidden>
           <header class="row-title">
-            <h2 data-en="Rice, wraps or salad">رزّ، لفّة أو سلطة</h2>
+            <p data-en="Start with the grill">اختار من الشوّاية</p>
             <fieldset>
               <legend data-en="Choose a protein">اختر نوع البروتين</legend>
               <label><input type="radio" name="protein" value="chicken" checked><span data-en="Chicken">دجاج</span></label>
@@ -239,52 +248,73 @@
             </div>
           </article>
         </div>
-          <a class="more lunch-link" href="plan.html#lunch" data-en="Lunch details (AR)">تفاصيل الغداء <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="sauces" href="plan.html#sauces">
-            <img src="assets/img/menu/sauces-640.webp" width="640" height="427" alt="" loading="lazy">
-            <span data-en="Six sauces, from garlic yogurt to pomegranate and lemon (AR)">ستّة صوصات، من الثوم باللبن لدبس الرمان والليمون</span><svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
+          <a class="more lunch-link" data-local href="plan.html#lunch" data-en="Lunch ingredients &amp; prices">مكوّنات الغدا وأسعاره <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <p class="timing" data-en="Breakfast may run until 1 pm depending on demand. Lunch follows. Hours, dishes, fillings, sauces and presentation may change after testing.">ممكن نمدّد الفطور للساعة ١ ظهراً حسب الطلب، وبعده بيبدأ الغداء. المواعيد والأصناف والحشوات والصوصات وطريقة التقديم كلّها قابلة للتعديل بعد التجربة.</p>
+        <aside class="pairing" aria-labelledby="pair-title">
+          <div class="pair-photo">
+            <div class="pair-tray">
+              <img src="assets/daylight/sauces-760.webp" srcset="assets/daylight/sauces-760.webp 760w, assets/daylight/sauces.webp 1254w" sizes="(max-width: 500px) 250px, (max-width: 759px) 94vw, 36vw" width="1254" height="1254" loading="lazy" alt="الصوصات الستّة المقترحة" data-en-alt="The six proposed sauces">
+            </div>
+          </div>
+          <div class="pair-copy">
+            <p class="kicker" data-en="The lunch pairings">نكهات الغدا</p>
+            <h3 id="pair-title" data-en="Pick a sauce">شو الصوص اللي بتحبّه؟</h3>
+            <div class="sauce-picks" role="group" aria-labelledby="pair-title">
+              <button type="button" style="--sauce:#fffdf3" aria-pressed="true" data-en="Garlic yogurt" data-ar-note="مع صاج الدجاج. حموضة اللبن بتوازن نكهة الشوي، والمخلّل بيعطي قرمشة." data-en-note="Try it with chicken saj. Cool yogurt softens the char, while pickles add crunch.">ثوم باللبن</button>
+              <button type="button" style="--sauce:#d8b27b" aria-pressed="false" data-en="Lemon tahini" data-ar-note="مع صاج اللحمة. الطحينة بتلمّ البقدونس والبصل بالسماق، والليمون بيخفّف دسمها." data-en-note="Pair it with beef saj. Tahini brings the parsley and sumac onions together, and lemon cuts through the richness.">طحينة وليمون</button>
+              <button type="button" style="--sauce:#da3928" aria-pressed="false" data-en="Hot tomato" data-ar-note="مع رزّ اللحمة. الفليفلة المشوية والخل بيعطوا الرزّ نكهة حارّة وحامضة." data-en-note="Spoon it over beef and rice. Roasted red pepper and vinegar give each bite a sharp, smoky heat.">بندورة حارّة</button>
+              <button type="button" style="--sauce:#bcdb8e" aria-pressed="false" data-en="Cucumber mint" data-ar-note="مع لفّة الدجاج. الخيار المبشور والنعناع بيبرّدوا اللقمة وهي طالعة من عالصاج." data-en-note="Add it to a hot chicken wrap. Grated cucumber and mint cool the first bite off the griddle.">خيار ونعناع</button>
+              <button type="button" style="--sauce:#3b8645" aria-pressed="false" data-en="Green herbs" data-ar-note="مع سلطة الدجاج. البقدونس والكزبرة والليمون بنعشوا الخضرة والدجاج المشوي." data-en-note="Toss it through the chicken salad. Parsley, coriander and lemon lift the greens and grilled chicken.">أعشاب</button>
+              <button type="button" style="--sauce:#782138" aria-pressed="false" data-en="Pomegranate" data-ar-note="مع سلطة اللحمة. حموضة الدبس والليمون بتليق بشرائح اللحمة وحبّ الرمّان." data-en-note="Drizzle it on beef salad. Tart molasses and lemon bring out the sweetness of the pomegranate seeds.">دبس رمّان</button>
+            </div>
+            <p class="pair-note" aria-live="polite" data-en="Try it with chicken saj. Cool yogurt softens the char, while pickles add crunch.">مع صاج الدجاج. حموضة اللبن بتوازن نكهة الشوي، والمخلّل بيعطي قرمشة.</p>
+            <a class="more" data-local href="plan.html#tasting" data-en="Try the tasting sheet">جرّب بطاقة التذوّق <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </aside>
       </div>
     </section>
 
     <section class="launch" id="opening" aria-labelledby="launch-title">
-      <div class="container spread">
-        <div>
-          <p class="kicker" data-en="Opening plan"><svg class="eyebrow__mark" aria-hidden="true"><use href="#i-slashes"/></svg>خطة الافتتاح</p>
-          <h2 id="launch-title" data-en="From taste tests to opening day">من التذوّق للافتتاح</h2>
-          <ol class="timeline">
-            <li><h3 data-en="Test the menu">نجرب الوصفات</h3><p data-en="Taste the food with students and families, weigh portions and compare supplier prices.">نتذوّق مع الطلاب والأهالي، ونراجع حجم الحصص وأسعار المورّدين.</p></li>
+      <div class="container">
+        <p class="kicker" data-en="Opening plan"><svg aria-hidden="true"><use href="#i-spark"/></svg>خطة الافتتاح</p>
+        <h2 id="launch-title" data-en="Before the shutters go up">قبل ما نفتح الشبّاك</h2>
+        <ol class="timeline">
+            <li><h3 data-en="Test the menu">نجرب الوصفات</h3><p data-en="Try the labneh sandwich and chicken saj with 15 to 20 tasters. Weigh portions and compare sauces.">منجرّب ساندويشة اللبنة وصاج الدجاج مع ١٥ لـ٢٠ شخص، ومنقارن الصوصات ومنوزن الحصص.</p></li>
             <li><h3 data-en="Prepare the kitchen">نجهّز المحل</h3><p data-en="Check measurements, permits and ventilation before installing equipment.">نتأكد من القياسات والتراخيص والتهوية قبل تركيب التجهيزات.</p></li>
             <li><h3 data-en="Run a trial service">نجرّب الخدمة قبل الافتتاح</h3><p data-en="Time each order and adjust the menu and workflow before opening the window.">نقيس وقت كل طلب ونعدّل المنيو وطريقة الشغل قبل ما نفتح الشبّاك.</p></li>
           </ol>
-          <a class="btn primary" href="plan.html#road" data-en="Explore the opening plan (AR)">تصفّح خطة الافتتاح <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <img src="assets/img/menu/prep-station-1000.webp" srcset="assets/img/menu/prep-station-640.webp 640w, assets/img/menu/prep-station-1000.webp 1000w, assets/img/menu/prep-station-1536.webp 1536w" sizes="(min-width: 760px) 46vw, 94vw" width="1536" height="1024" loading="lazy" decoding="async" alt="تصوّر لمحطّة تحضير الرز والخضار والمشاوي والصوصات" data-en-alt="Proposed prep station with rice, vegetables, grilled meats and sauces">
+          <a class="btn primary" data-local href="plan.html#road" data-en="Explore the opening plan">تصفّح خطة الافتتاح <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
-
     <section class="place container" id="place" aria-labelledby="place-title">
-      <div class="spread">
-        <div>
-          <p class="kicker" data-en="The proposed space"><svg class="eyebrow__mark" aria-hidden="true"><use href="#i-slashes"/></svg>تصوّر المكان</p>
-          <h2 id="place-title" data-en="Two windows on Brazil Street">شبّاكين على شارع البرازيل</h2>
-          <p class="sub" data-en="One window for ordering, one for pickup. In the proposed 14 m² kitchen, food moves from prep at the back to the counter at the front.">شبّاك للطلب وشبّاك للاستلام. بمساحة حوالي ١٤ متر مربّع، بيبدأ التحضير من آخر المطبخ وبتوصل الوجبة للواجهة.</p>
-          <div class="links">
-            <a class="btn primary" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?view=storefront" data-en="Storefront in 3D"><svg class="btn__icon" aria-hidden="true"><use href="#i-cube"/></svg>الواجهة عن قرب</a>
-            <a class="more" data-local href="gallery.html?lang=ar" data-en="View all 11 scenes">شوف كل الصور <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
+      <a class="facade" data-local href="gallery.html?lang=ar&amp;scene=05">
+        <img src="assets/daylight/window-760.webp" srcset="assets/daylight/window-760.webp 760w, assets/daylight/window.webp 1448w" sizes="(min-width: 760px) min(51vw, 780px), 94vw" width="1448" height="1086" loading="lazy" decoding="async" alt="تصوّر واجهة إيزي فود في شارع البرازيل" data-en-alt="Proposed Easy Food storefront on Brazil Street">
+        <span data-en="View gallery">شوف الصور <svg aria-hidden="true"><use href="#i-out"/></svg></span>
+      </a>
+      <div>
+        <p class="kicker" data-en="The kitchen"><svg aria-hidden="true"><use href="#i-pin"/></svg>المطبخ</p>
+        <h2 id="place-title" data-en="Two windows on Brazil Street">شبّاكين على شارع البرازيل</h2>
+        <p class="sub" data-en="One for orders, one for pickup. In the proposed 14 m² kitchen, ingredients move from prep at the back to the grill, then straight to the counter.">شبّاك للطلب وشبّاك للاستلام. بمطبخ مساحته حوالي ١٤ متر مربّع، منبلّش التحضير بالخلف، ومنمرّ عالشوّاية، ومنسلّم الوجبة عالواجهة.</p>
+        <div class="links">
+          <a class="btn primary" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow" data-en="Step inside in 3D"><svg aria-hidden="true"><use href="#i-cube"/></svg>جولة بالمطبخ 3D</a>
+          <a class="more" data-local href="layouts.html?lang=ar" data-en="Compare layouts">قارن المخطّطات <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <a class="facade" data-local href="gallery.html?lang=ar&amp;scene=05">
-          <img src="assets/img/shopfront-site-1100.webp" srcset="assets/img/shopfront-site-720.webp 720w, assets/img/shopfront-site-1100.webp 1100w, assets/img/shopfront-site-1448.webp 1448w" sizes="(min-width: 760px) 48vw, 94vw" width="1448" height="1086" loading="lazy" decoding="async" alt="تصوّر واجهة إيزي فود في شارع البرازيل" data-en-alt="Concept for the Easy Food storefront on Brazil Street">
-        </a>
+      </div>
+    </section>
+    <section class="branding">
+      <div class="container">
+        <div>
+          <img class="day-logo" src="assets/daylight/logo-light.svg" alt="Easy Food" width="230" height="64" loading="lazy">
+          <h2 data-en="A sunrise in a bowl.">شمس وصحن وابتسامة.</h2>
+          <p class="sub" data-en="The sun is for the first sandwich at six. The bowl is for lunch. Put them together and you get the smile on every bag.">الشمس لأوّل ساندويشة عالستّة، والصحن للغدا. جمعناهن سوا لتطلع الابتسامة اللي رح تشوفها على كل كيس.</p>
+          <a class="btn" data-local href="easy-food-identity-v2-green/index.html?lang=ar" data-en="Open the brand book">تصفّح دليل الهويّة <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <img src="assets/daylight/pack-760.webp" srcset="assets/daylight/pack-760.webp 760w, assets/daylight/pack.webp 1254w" sizes="(min-width: 760px) min(52vw, 770px), 98vw" width="1254" height="1254" loading="lazy" decoding="async" alt="تصوّر العبوات والأكياس الورقية بهويّة إيزي فود" data-en-alt="Proposed Easy Food packaging on a saffron backdrop">
       </div>
     </section>
     <section class="library-wrap" id="files" aria-labelledby="files-title">
       <div class="container">
-        <p class="kicker" data-en="Explore the details"><svg class="eyebrow__mark" aria-hidden="true"><use href="#i-slashes"/></svg>للي حابب يعرف أكتر</p>
-        <h2 id="files-title" data-en="Project library">مكتبة المشروع</h2>
+        <h2 id="files-title" data-en="Project guide">دليل المشروع</h2>
         <div class="chapters">
           <a id="studies" data-local href="guide.html?lang=ar">
             <img src="assets/img/equipment-640.webp" width="160" height="120" loading="lazy" alt="">
@@ -297,7 +327,7 @@
             <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
           <a id="identity" data-local href="easy-food-identity-v2-green/index.html?lang=ar">
-            <img src="assets/img/packaging-792.webp" width="160" height="120" loading="lazy" alt="">
+            <img src="assets/daylight/pack-760.webp" width="160" height="120" loading="lazy" alt="">
             <div><h3 data-en="Brand & packaging">الهوية والتغليف</h3><p data-en="Logos, colours and takeaway packaging">الشعار والألوان وتطبيقاتها على العبوات</p></div>
             <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
@@ -306,14 +336,14 @@
             <div><h3 data-en="Photo gallery">معرض الصور</h3><p data-en="Compare the concepts with the 3D model">قارن تصوّر المكان بالنموذج من كل زاوية</p></div>
             <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a id="opening-details" href="plan.html">
+          <a id="opening-details" data-local href="plan.html">
             <img src="assets/img/menu/morning-lineup-640.webp" width="160" height="120" loading="lazy" alt="">
-            <div><h3 data-en="Opening plan (AR)">خطة الافتتاح</h3><p data-en="Launch stages, daily service and checklists">مراحل الافتتاح ويوم العمل وخطة الشهر</p></div>
+            <div><h3 data-en="Opening plan">خطة الافتتاح</h3><p data-en="Launch stages, daily service and checklists">مراحل الافتتاح ويوم العمل وخطة الشهر</p></div>
             <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <a id="food" href="plan.html#menu">
-            <img src="assets/img/menu/sauces-640.webp" width="160" height="120" loading="lazy" alt="">
-            <div><h3 data-en="Menu & sauces (AR)">المنيو والصوصات</h3><p data-en="Dishes, ingredients and estimated prices">الأصناف والمكوّنات والأسعار المقترحة</p></div>
+          <a id="food" data-local href="plan.html#menu">
+            <img src="assets/daylight/sauces-760.webp" width="160" height="120" loading="lazy" alt="">
+            <div><h3 data-en="Menu & sauces">المنيو والصوصات</h3><p data-en="Dishes, ingredients and estimated prices">الأصناف والمكوّنات والأسعار المقترحة</p></div>
             <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </div>
@@ -324,7 +354,7 @@
 
   <footer class="end">
     <div class="container">
-      <a href="index.html?lang=ar" data-local class="logo-crop"><img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-cream.svg" alt="Easy Food" width="1060" height="400" loading="lazy"></a>
+      <a href="index.html?lang=ar" data-local class="footer-logo"><img src="assets/daylight/logo-light.svg" class="day-logo" alt="Easy Food" width="230" height="64" loading="lazy"></a>
       <p data-en="Easy Food is a proposal for Brazil Street in Damascus. All images are illustrative.">إيزي فود مشروع قيد الدراسة في شارع البرازيل بدمشق. كل الصور تصوّرية.</p>
       <button type="button" class="share" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>
