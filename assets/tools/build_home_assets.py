@@ -43,9 +43,19 @@ def build_packaging():
     hero.save(OUT_IMG / "packaging-792.webp", "WEBP", quality=92, method=6)
 
 
+def build_breakfast_thumbnails():
+    menu = OUT_IMG / "menu"
+    for filling in ("labneh", "cheese", "egg", "mortadella", "tahini"):
+        name = f"morning-{filling}"
+        with Image.open(menu / "full" / f"{name}.jpg") as photo:
+            photo.thumbnail((360, 240), Image.LANCZOS)
+            photo.save(menu / f"{name}-360.webp", "WEBP", quality=83, method=6)
+
+
 def build_images():
     OUT_IMG.mkdir(parents=True, exist_ok=True)
     build_packaging()
+    build_breakfast_thumbnails()
     for name, (src, widths, quality) in IMAGES.items():
         im = Image.open(ROOT / src).convert("RGB")
         for w in widths:

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-en="Kitchen gallery · Easy Food">معرض المطبخ · إيزي فود</title>
+  <meta name="description" content="أحد عشر مشهداً لتصميم مطبخ إيزي فود في دمشق مع مقارنة بين التصوّرات والنموذج ثلاثي الأبعاد.">
+  <meta name="theme-color" content="#146B45">
+  <link rel="icon" type="image/svg+xml" href="easy-food-identity-v2-green/assets/logos/symbol-forest.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/gallery.css">
+  <script src="assets/gallery.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z M4 7.4 12 12l8-4.6M12 12v9.2"/></symbol>
+  </svg>
+  <header>
+    <nav class="container">
+      <a class="logo-crop home" href="index.html?lang=ar#place">
+        <img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-forest.svg" width="1060" height="400" alt="Easy Food">
+      </a>
+      <a class="home return" href="index.html?lang=ar#place">
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+        <span data-en="Back to project">العودة للمشروع</span>
+      </a>
+      <a class="language" lang="en" hreflang="en" href="?lang=en">English</a>
+    </nav>
+  </header>
+  <main class="container">
+    <div class="intro">
+      <div>
+        <h1 data-en="Kitchen gallery">معرض المطبخ</h1>
+        <p data-en="AI concept images and 3D model views. The design may change before construction.">تصوّرات بالذكاء الاصطناعي ومشاهد من النموذج الثلاثي الأبعاد. التصميم قابل للتعديل قبل التنفيذ.</p>
+      </div>
+      <div class="modes" role="group" aria-labelledby="format">
+        <span id="format" hidden data-en="Display mode">طريقة العرض</span>
+        <button data-mode="concept" data-en="Concept">التصوّر</button>
+        <button data-mode="model" data-en="3D render">النموذج</button>
+        <button data-mode="compare" data-en="Compare">مقارنة</button>
+      </div>
+    </div>
+    <noscript>يتطلب المعرض تفعيل جافاسكربت. Please enable JavaScript to view the gallery.</noscript>
+    <article class="stage on-dark" aria-labelledby="scene-title" hidden>
+      <div class="frames"></div>
+      <div class="info">
+        <div class="copy" aria-live="polite" aria-atomic="true">
+          <p class="meta"><span class="number" dir="ltr"></span> <span class="layout"></span></p>
+          <h2 id="scene-title"></h2>
+          <p class="caption"></p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--lime" id="viewer">
+            <svg aria-hidden="true"><use href="#cube"/></svg>
+            <span data-en="View in 3D">جولة ثلاثية الأبعاد</span>
+          </a>
+          <button class="prev round"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="next round"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </article>
+    <div class="strip" role="group" aria-labelledby="choose">
+      <span id="choose" hidden data-en="Choose a view">اختر المشهد</span>
+    </div>
+  </main>
+
+  <template id="frame">
+    <button class="frame">
+      <img alt="">
+      <span class="type"></span>
+      <span class="expand round"><svg aria-hidden="true"><use href="#zoom"/></svg></span>
+    </button>
+  </template>
+  <dialog aria-labelledby="detail-title">
+    <div class="toolbar">
+      <h2 id="detail-title"></h2>
+      <button id="scale"></button>
+      <a download data-en="Download">تنزيل</a>
+      <button id="close" class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+    </div>
+    <div class="detail"><img alt=""></div>
+  </dialog>
+</body>
+</html>

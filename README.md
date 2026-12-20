@@ -1,6 +1,6 @@
 # Easy Food
 
-A takeaway concept for Brazil Street in Damascus. How can a 2.79 × 5.06 m shop handle ordering, preparation and pickup while keeping its rear restroom? Easy Food explores that question through a bilingual identity, six lunch combinations and two interactive kitchen layouts.
+A takeaway concept for Brazil Street in Damascus. The proposal starts with five breakfast sandwiches at 6 am. Lunch follows at noon, or at 1 pm if breakfast runs longer. Hours, menu, sauces, packaging and kitchen layouts can all change during testing.
 
 [Explore in English](https://amerkallajo.github.io/easy-food/?lang=en) · [تصفّح بالعربية](https://amerkallajo.github.io/easy-food/?lang=ar) · [Open the 3D kitchen](https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer.html?lang=en&view=flow)
 
@@ -10,8 +10,12 @@ A takeaway concept for Brazil Street in Damascus. How can a 2.79 × 5.06 m shop 
 
 | What to try | What changes |
 | --- | --- |
-| [Lunch menu](https://amerkallajo.github.io/easy-food/?lang=en#menu) | Switch between chicken and beef to see how rice bowls, wraps and salads change. Select a dish for its full image. |
-| [Storefront and interior](https://amerkallajo.github.io/easy-food/?lang=en#place) | Switch from each concept render to the same viewpoint in the interactive model. |
+| [Breakfast menu](https://amerkallajo.github.io/easy-food/?lang=en#breakfast) | View five fillings and open each sandwich photo. |
+| [Opening plan](plan.html) | Review the proposed launch, sample service day, menu, sauce options, costs and preparation checklist in Arabic. |
+| [Project guide](guide.html?lang=en) | Browse eight illustrated studies of the location, brand, operations, budget and equipment. |
+| [Kitchen plans](layouts.html?lang=en) | Compare both floor plans and access the model files. |
+| [Lunch menu](https://amerkallajo.github.io/easy-food/?lang=en#lunch) | Switch between chicken and beef to see how rice bowls, wraps and salads change. Select a dish for its full image. |
+| [Storefront and interior](gallery.html?lang=en) | Compare 11 concept views with the model and open each scene in 3D. |
 | [Kitchen A](https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer.html?lang=en) | The preferred layout separates ordering and pickup with two street-facing windows. |
 | [Kitchen B](https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer.html?m=B&lang=en) | The alternative moves cooking to the front and uses one handoff window. |
 | [Brand kit](https://amerkallajo.github.io/easy-food/easy-food-identity-v2-green/) | Explore the three-stripe mark, Cairo and Manrope typefaces, palette and editable templates. |
@@ -34,8 +38,15 @@ The online viewer fetches only the selected model. Browsers with native gzip sup
 
 - [Kitchen package](easy-food-kitchen-package/README.md) includes the design studies, drawings, renders, editable source, GLB and OBJ exports, and viewer regeneration instructions.
 - [Green identity](easy-food-identity-v2-green/README.md) contains the logos, font licences, PDF guide and templates. The [first identity](easy-food-identity-v1/README.md) and original ZIP packages are retained for reference.
-- [Homepage](index.html) keeps Arabic copy alongside English labels in `data-en` attributes. [showcase.js](assets/showcase.js) and [showcase.css](assets/showcase.css) handle the homepage. [site.js](assets/site.js) and [site.css](assets/site.css) are shared with the opening plan.
+- [Homepage](index.html) keeps Arabic copy alongside English labels in `data-en` attributes. [showcase.js](assets/showcase.js) and [showcase.css](assets/showcase.css) handle the homepage and kitchen plans. [site.js](assets/site.js) and [site.css](assets/site.css) are shared with the opening plan.
 - [Display images](assets/img/) use WebP previews. Full images open on demand. [Local fonts](assets/fonts/) ship with OFL licences. To rebuild homepage assets, run `python assets/tools/build_home_assets.py` with Pillow and fontTools installed.
+
+Rebuild gallery previews using `sh assets/tools/build_gallery.sh` with ImageMagick 6 and WebP support. To check visitor navigation, install the pinned Playwright dependencies in the [viewer source](easy-food-kitchen-package/model/source/) and run these commands from the root with a local server running.
+
+```sh
+node assets/tools/verify_site.cjs http://127.0.0.1:8000/
+node assets/tools/verify_site.cjs http://127.0.0.1:8000/ --webkit
+```
 
 ## Publish and verify
 
