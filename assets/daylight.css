@@ -1,0 +1,30 @@
+/* Easy Food · shared visual identity */
+@font-face {
+  font-family: Alexandria;
+  src: url("fonts/Alexandria-Variable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 200 800;
+}
+:root {
+  --font-ar: Alexandria, Tahoma, Arial, sans-serif;
+  --font-lat: "Bricolage Grotesque", Arial, sans-serif;
+  --forest: #083f32;
+  --ink: #082f26;
+  --cream: #fffaef;
+  --cream-deep: #f3eddf;
+  --orange: #ff622e;
+  --lime: #ffcf52;
+  --sun: #ffcf52;
+  --muted: #465e53;
+  --line: #083f3229;
+  --line-strong: #083f3259;
+}
+body { font-family: var(--font-ar); text-align: start; }
+html[lang="en"] body, [lang="en"] { font-family: var(--font-lat); }
+img.day-logo { display:block; width:clamp(134px, 13.4vw, 188px); height:auto; aspect-ratio:230/64; }

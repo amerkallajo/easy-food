@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-en="Easy Food — Kitchen plans">إيزي فود · المطبخ والمخططات</title>
   <meta name="description" content="قارن بين توزيعَين لمطبخ إيزي فود في دمشق من خلال المخططات والنموذج ثلاثي الأبعاد.">
-  <meta name="theme-color" content="#146B45">
+  <meta name="theme-color" content="#083F32">
   <meta property="og:type" content="website">
   <meta property="og:title" content="إيزي فود · المطبخ والمخططات">
   <meta property="og:description" content="قارن بين توزيعَين لمطبخ إيزي فود في دمشق من خلال المخططات والنموذج ثلاثي الأبعاد.">
   <meta property="og:image" content="https://amerkallajo.github.io/easy-food/assets/img/cutaway-1587.webp">
   <meta property="og:locale" content="ar_SY">
   <meta property="og:locale:alternate" content="en_US">
-  <link rel="icon" type="image/svg+xml" href="easy-food-identity-v2-green/assets/logos/symbol-forest.svg">
-  <link rel="preload" href="assets/fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/daylight/icon.svg">
   <link rel="stylesheet" href="assets/site.css?v=20261117">
-  <link rel="stylesheet" href="assets/showcase.css?v=3">
+  <link rel="stylesheet" href="assets/daylight.css">
+  <link rel="stylesheet" href="assets/layouts.css">
   <script>
     (() => {
       const root = document.documentElement;
@@ -26,59 +26,164 @@
       root.dir = arabic ? 'rtl' : 'ltr';
     })();
   </script>
-  <script src="assets/showcase.js?v=3" defer></script>
+  <script src="assets/showcase.js?v=4" defer></script>
   <script src="assets/site.js?v=20261216-2" defer></script>
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-slashes" viewBox="0 0 117 74"><g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round"><path d="M9 64 36 10"/><path d="M45 64 72 10"/><path d="M81 64 108 10"/></g></symbol>
     <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></g></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-zoom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></g></symbol>
-    <symbol id="i-dawn" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 33h40M10 40h28M13 33a11 11 0 0 1 22 0M24 7v7M6 17l5 4M42 17l-5 4M14 10l2 4M34 10l-2 4"/></g></symbol>
-    <symbol id="i-sun" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="24" cy="24" r="10"/><path d="M24 3v6m0 30v6M3 24h6m30 0h6M9 9l4.5 4.5m21 21L39 39M9 39l4.5-4.5m21-21L39 9"/></g></symbol>
   </svg>
 
   <a class="skip-link" href="#main" data-en="Skip to content">انتقل إلى المحتوى</a>
 
-  <header class="site-header" data-header>
-    <div class="container site-header__row">
-      <a class="brand" href="index.html?lang=ar#kitchen" data-local aria-label="الصفحة الرئيسية" data-en-aria-label="Home">
-        <span class="logo-crop"><img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-forest.svg" alt="" width="1060" height="400"></span>
+  <header class="folio-head">
+    <nav class="container">
+      <a class="folio-brand" href="index.html?lang=ar#kitchen" data-local>
+        <img class="day-logo" src="assets/daylight/logo.svg" alt="Easy Food" width="230" height="64">
       </a>
-
-      <a class="locale" href="?lang=en" aria-label="English" lang="en" hreflang="en">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
-        </svg><span>English</span>
+      <a class="folio-cross" data-local href="gallery.html?lang=ar" data-en="Kitchen gallery">معرض المطبخ</a>
+      <a class="folio-back" data-local href="index.html?lang=ar#files">
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-en="Project guide">دليل المشروع</span>
       </a>
-
-      <a class="layout-back" data-local href="index.html?lang=ar#files" data-en="Project library">مكتبة المشروع <svg class="forward" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
+      <a class="locale" href="?lang=en" aria-label="English" lang="en" hreflang="en"><span>English</span></a>
+    </nav>
   </header>
   <main id="main">
     <section class="layout-section container">
-      <div class="layout-intro">
-        <p class="kicker" data-en="Kitchen plans"><svg class="eyebrow__mark" aria-hidden="true"><use href="#i-slashes"/></svg>المطبخ والمخططات</p>
-        <h1 data-en="Two ways to fit 14 m²">توزيعان لمطبخ واحد</h1>
-        <p class="sub" data-en="Layout A separates ordering and pickup. Layout B brings the grill to the front and uses one window. Both options retain the rear restroom. The model and dimensions are provisional.">بالتوزيع A في شبّاك للطلب وآخر للاستلام. بالتوزيع B بتصير الشوّاية بالأمام مع شبّاك واحد. بالاثنين بيضلّ الحمّام بالخلف، والنموذج والقياسات قابلين للتعديل.</p>
+      <div class="workspace">
+        <div class="question">
+          <h1 class="folio-title"><span data-en="One kitchen.">مطبخ واحد،</span> <span class="sketch" data-en="Two layouts.">توزيعان.</span></h1>
+          <p data-en="In just 14 m², where should the grill go? Switch layouts to follow a meal from the stove to the sidewalk.">بمساحة ١٤ متر مربّع، وين نحطّ الشوّاية؟ بدّل بين التوزيعين وتابع الوجبة من الطبخ لحدّ الرصيف.</p>
+        </div>
+
+        <fieldset class="switch">
+          <legend class="sr" data-en="Choose a kitchen layout">اختر توزيع المطبخ</legend>
+          <label><input type="radio" name="layout" value="A" checked><b lang="en">A</b><span data-en="Two windows">شبّاكين</span></label>
+          <label><input type="radio" name="layout" value="B"><b lang="en">B</b><span data-en="One window">شبّاك واحد</span></label>
+        </fieldset>
+
+        <!-- Same orientation as the top view in the model. Dimensions in the diagram use 100 units per metre. -->
+        <figure class="blueprint">
+          <svg class="plan" viewBox="-54 -58 618 406" role="img" aria-labelledby="plan-name">
+            <title id="plan-name" data-en="Top view. The service windows face the street on the right. Washing, cooling and the restroom stay along the lower wall.">من الأعلى، الشارع يمين الرسم، والغسيل والتبريد والحمّام على طول الجدار السفلي.</title>
+            <defs>
+              <pattern id="tiles" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M0 21V0H21" stroke="#dedaca" fill="none"/></pattern>
+              <g id="burner">
+                <circle r="21" fill="var(--cream)"/><circle r="10" fill="var(--forest)"/>
+                <path d="M0-23V-15 M0 23V15 M-23 0H-15 M23 0H15" stroke-width="4"/>
+              </g>
+              <g id="hob">
+                <rect width="210" height="70" rx="4" fill="#ff8758"/>
+                <use href="#burner" x="30" y="35"/><use href="#burner" x="83" y="35"/>
+                <rect x="113" y="8" width="89" height="54" rx="5" fill="#ffae83"/>
+                <path d="M122 16v38m10-38v38m10-38v38m10-38v38m10-38v38m10-38v38m10-38v38m10-38v38"/>
+              </g>
+              <g id="pack">
+                <rect width="174" height="70" rx="4" fill="var(--lime)"/>
+                <g fill="#ffedac"><rect x="8" y="8" width="30" height="23" rx="4"/><rect x="44" y="8" width="30" height="23" rx="4"/>
+                <rect x="80" y="8" width="30" height="23" rx="4"/><rect x="8" y="37" width="102" height="23" rx="4"/></g>
+                <g transform="translate(144 35) rotate(-8)">
+                  <rect x="-20" y="-19" width="40" height="38" rx="5" fill="var(--cream)"/>
+                  <path d="M-20-10h40M-9 10l5-11m3 11 5-11m3 11 5-11" stroke-width="3"/>
+                </g>
+              </g>
+              <g id="sink"><rect width="33" height="41" rx="7"/><circle cx="16" cy="21" r="3" fill="var(--forest)"/></g>
+              <g id="pos">
+                <rect width="30" height="40" rx="4" fill="var(--cream)"/><path d="M6 7h18v9H6zM7 25h3m4 0h3m4 0h2M7 32h3m4 0h3m4 0h2"/>
+              </g>
+              <g id="awning">
+                <path d="M0 0h16c10 0 10 16 0 16H0m0 16h16c10 0 10 16 0 16H0m0 16h16c10 0 10 16 0 16H0" fill="#ff622e"/>
+                <path d="M0 16h16c10 0 10 16 0 16H0m0 16h16c10 0 10 16 0 16H0" fill="var(--cream)"/>
+              </g>
+            </defs>
+            <g stroke="currentColor" stroke-width="1.8" fill="none">
+              <path d="M0 300v28m506-28v28M0 314h202m102 0h202M-6 320l12-12m494 12 12-12"/>
+              <path d="M-16 0h-28m28 279h-28M-30 0v92m0 95v92M-36 6l12-12m-12 291 12-12"/>
+            </g>
+            <text class="dim" x="253" y="321">5.06 m</text>
+            <text class="dim" transform="translate(-23 140) rotate(-90)">2.79 m</text>
+            <text class="street" transform="translate(548 140) rotate(90)" data-en="Brazil St.">شارع البرازيل</text>
+
+            <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="var(--cream)">
+              <rect width="506" height="279"/>
+              <rect width="506" height="279" fill="url(#tiles)"/>
+              <!-- Fixtures common to both layouts -->
+              <rect width="60" height="159" fill="#c6dfcc"/><use href="#sink" x="13" y="103"/>
+              <rect x="10" y="15" width="40" height="68" rx="4" transform="rotate(5 30 49)"/><circle cx="20" cy="69" r="3"/>
+              <rect y="159" width="160" height="120" fill="#dcdacb"/>
+              <path d="M15 159h85" stroke="var(--cream)" stroke-width="7"/><path d="M15 159l8 6 8-12 8 12 8-12 8 6M55 159h45" fill="none" stroke-dasharray="46 5 6 5 6 5 6 5 6 5"/>
+              <rect x="160" y="219" width="90" height="60" fill="#c6dfcc"/><use href="#sink" x="168" y="228"/><use href="#sink" x="209" y="228"/>
+              <rect x="251" y="209" width="120" height="70" fill="#c6dfcc"/><path d="M311 209v19m0 43v8M263 219h36m24 0h36" stroke-width="4"/>
+              <rect x="376" y="239" width="40" height="40" fill="#c6dfcc"/><circle cx="396" cy="259" r="12"/>
+
+              <g class="option-a">
+                <use href="#hob" x="62"/><use href="#pack" x="278"/>
+                <rect x="456" width="50" height="179" fill="#8bc7ac"/><path d="M456 89h50"/>
+                <use href="#pos" x="466" y="115"/>
+                <use href="#awning" x="506" y="8"/><use href="#awning" x="506" y="97"/><path d="M507 92h25" stroke-width="5"/>
+              </g>
+              <g class="option-b">
+                <use href="#pack" x="97"/><use href="#hob" x="278"/>
+                <rect x="456" y="73" width="50" height="106" fill="#8bc7ac"/>
+                <use href="#pos" x="466" y="108"/><use href="#awning" x="506" y="87"/>
+              </g>
+              <path d="M506 184V0H0V279H506V269" stroke-width="8" fill="none"/>
+              <path d="M506 269h-85m0 0a85 85 0 0 1 85-85" fill="none" stroke-dasharray="85 4 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5"/>
+            </g>
+            <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3">
+              <path d="M176-21v16M366-21v16"/>
+              <g class="route option-a">
+                <path d="M158 104Q260 88 347 104M373 104Q410 102 444 82"/>
+                <path d="M333 93l15 11-17 8M430 79l16 2-5 15"/>
+              </g>
+              <g class="route option-b">
+                <path d="M370 100Q274 89 179 100C130 106 205 180 439 136"/>
+                <path d="M193 91l-16 9 17 8M425 128l17 8-12 13"/>
+              </g>
+            </g>
+            <g class="option-a">
+              <text x="176" y="-30" data-en="Cook">الطبخ</text><text x="366" y="-30" data-en="Pack">التغليف</text>
+            </g>
+            <g class="option-b">
+              <text x="176" y="-30" data-en="Pack">التغليف</text><text x="366" y="-30" data-en="Cook">الطبخ</text>
+            </g>
+            <text x="80" y="227" data-en="WC">حمّام</text>
+            <text x="312" y="259" data-en="Cold">تبريد</text>
+          </svg>
+          <figcaption class="option-a" data-en="Cook → pack → hand off at a dedicated window">طبخ ← تغليف ← تسليم من شبّاك مستقلّ</figcaption>
+          <figcaption class="option-b" data-en="Cook up front, return to pack, then serve at one window">طبخ بالأمام ورجعة للتغليف ثم التسليم من شبّاك الطلب</figcaption>
+        </figure>
+
+        <div class="choice">
+          <div class="option-a">
+            <h2 data-en="Why we prefer A">ليش منفضّل التوزيع A؟</h2>
+            <p data-en="Meals move straight to pickup. Customers waiting for food leave the order window free for the next person.">الوجبة بتتحرّك باتجاه واحد. والزبون بعد ما يطلب بينتقل لشبّاك الاستلام، فبيفضى شبّاك الطلب للي بعده.</p>
+            <a class="btn" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?view=flow"><svg aria-hidden="true"><use href="#i-cube"/></svg><span data-en="Follow the route in 3D">شوف المسار بالـ 3D</span></a>
+          </div>
+          <div class="option-b">
+            <h2 data-en="What changes in B?">شو بيتغيّر بالتوزيع B؟</h2>
+            <p data-en="Customers can watch the grill through the glass. Staff double back to pack each order, and one window handles both payment and pickup.">الزبون بيشوف الشوّاية من ورا الزجاج. بس الفريق بيرجع لورا ليغلّف الوجبة، والدفع والاستلام من نفس الشبّاك.</p>
+            <a class="btn" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?m=B&amp;view=flow"><svg aria-hidden="true"><use href="#i-cube"/></svg><span data-en="Follow the route in 3D">شوف المسار بالـ 3D</span></a>
+          </div>
+        </div>
       </div>
         <div class="viewer-card" data-reveal>
           <a class="viewer-card__poster" data-local href="easy-food-kitchen-package/model/viewer/viewer.html" aria-label="افتح نموذج المطبخ ثلاثي الأبعاد، التوزيع A" data-en-aria-label="Open layout A in 3D">
             <img src="assets/img/cutaway-1000.webp"
                  srcset="assets/img/cutaway-640.webp 640w, assets/img/cutaway-1000.webp 1000w, assets/img/cutaway-1587.webp 1587w"
                  sizes="(min-width: 1000px) 58vw, 100vw" width="1587" height="991" loading="lazy" decoding="async" alt="">
-            <span class="viewer-card__play" data-en="Open the model"><svg aria-hidden="true"><use href="#i-cube"/></svg>افتح النموذج</span>
+            <span class="viewer-card__play"><svg aria-hidden="true"><use href="#i-cube"/></svg><span data-en="Open in 3D">افتح النموذج</span></span>
           </a>
           <div class="viewer-card__body">
-            <p class="label" lang="en">Interactive 3D model</p>
-            <h3 class="viewer-card__title" data-en="Walk through the kitchen.">تجوّل في المطبخ من كل زاوية.</h3>
+
+            <h2 class="viewer-card__title" data-en="Step inside.">فوت عالمطبخ.</h2>
             <p data-en="Rotate the model, switch cameras and toggle layers. Compare layouts A and B with English or Arabic labels.">دوّر النموذج، وبدّل بين المناظير والطبقات، وانتقل بين التوزيعتين A&nbsp;و&nbsp;B، بتسميات عربية أو إنكليزية.</p>
             <div class="viewer-card__actions">
-              <a class="btn btn--lime" data-local href="easy-food-kitchen-package/model/viewer/viewer.html" data-en="Open layout A"><svg class="btn__icon" aria-hidden="true"><use href="#i-cube"/></svg>افتح العارض · التوزيع A</a>
-              <a class="btn btn--line-light" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?m=B" data-en="Open layout B">التوزيع B في العارض</a>
+              <a class="btn btn--lime" data-local href="easy-food-kitchen-package/model/viewer/viewer.html" data-en="Open layout A"><svg class="btn__icon" aria-hidden="true"><use href="#i-cube"/></svg>افتح التوزيع A</a>
+              <a class="btn btn--line-light" data-local href="easy-food-kitchen-package/model/viewer/viewer.html?m=B" data-en="Open layout B">افتح التوزيع B</a>
             </div>
             <ul class="viewer-card__meta">
               <li data-en="Runs in your browser">يعمل في المتصفح دون تثبيت</li>
@@ -90,7 +195,7 @@
 
         <div class="sheets">
           <div class="sheets__head" data-reveal>
-            <h3 class="sheets__title" data-en="Floor plans and details">مجموعة المخططات</h3>
+            <h2 class="sheets__title" data-en="A closer look.">تفاصيل المخطّطات.</h2>
             <p data-en="Open a drawing and zoom in to read its dimensions.">افتح أي ورقة لتراها كاملة، ثم كبّرها لقراءة المقاسات.</p>
           </div>
 
@@ -106,7 +211,7 @@
             </a>
             <div class="sheet__info">
               <p class="sheet__meta"><span lang="en" dir="ltr">K-01 · Plan · EN labels</span><span class="tag tag--lime" data-en="Preferred">المفضّل</span></p>
-              <h4 class="sheet__title" data-en="A · Back-to-front service">التوزيع A · خط من الخلف إلى الأمام</h4>
+              <h3 class="sheet__title" data-en="A · Back-to-front service">التوزيع A · خط من الخلف إلى الأمام</h3>
               <p data-en="Coolers and washing on the left, cooking and assembly on the right. A 1.39 m aisle leads to separate order and pickup windows.">تبريد وغسيل على اليسار، وطبخ وتجميع على اليمين، ونافذتان للطلب والاستلام. الممر الرئيسي 1.39&nbsp;م.</p>
               <ul class="sheet__links">
                 <li><a href="easy-food-kitchen-package/plans/layout-A.svg" download data-en="Download">تنزيل <span lang="en">SVG</span></a></li>
@@ -128,7 +233,7 @@
             </a>
             <div class="sheet__info">
               <p class="sheet__meta"><span lang="en" dir="ltr">K-02 · Plan · EN labels</span><span class="tag" data-en="Alternative">بديل</span></p>
-              <h4 class="sheet__title" data-en="B · Cooking at the front">التوزيع B · الطبخ في المقدمة</h4>
+              <h3 class="sheet__title" data-en="B · Cooking at the front">التوزيع B · الطبخ في المقدمة</h3>
               <p data-en="The coolers, washing area and restroom stay in place. Assembly moves to the centre, with a single service window.">نفس الحمّام ومجموعة الغسيل والتبريد، والتجميع في الوسط، ونافذة تسليم واحدة.</p>
               <ul class="sheet__links">
                 <li><a href="easy-food-kitchen-package/plans/layout-B.svg" download data-en="Download">تنزيل <span lang="en">SVG</span></a></li>
@@ -150,7 +255,7 @@
               </a>
               <div class="sheet__info">
                 <p class="sheet__meta"><span lang="en" dir="ltr">K-03 · Flow</span></p>
-                <h4 class="sheet__title" data-en="Staff and food flow">مسار العمل والطعام</h4>
+                <h3 class="sheet__title" data-en="Staff and food flow">مسار العمل والطعام</h3>
               </div>
             </article>
             <article class="sheet sheet--mini" data-reveal style="--d:220ms">
@@ -164,13 +269,13 @@
               </a>
               <div class="sheet__info">
                 <p class="sheet__meta"><span lang="en" dir="ltr">K-04 · Detail</span></p>
-                <h4 class="sheet__title" data-en="Restroom and folding door">الحمّام وباب الأكورديون</h4>
+                <h3 class="sheet__title" data-en="Restroom and folding door">الحمّام وباب الأكورديون</h3>
               </div>
             </article>
           </div>
         </div>
 
-        <p class="note" data-reveal data-en="The owner measured the space by phone. Verify dimensions, ceiling height, restroom and utility connections on site before preparing construction drawings."><strong data-en="Concept study only.">تصوّر أولي.</strong> قاس المالك المحل بالهاتف. مقاسات الحمّام وارتفاع السقف ونقاط الخدمات تقديرية وتحتاج إلى تحقّق ميداني قبل التنفيذ.</p>
+        <p class="note" data-reveal><strong data-en="Concept study only.">تصوّر أولي.</strong> <span data-en="The owner measured the space by phone. Verify dimensions, ceiling height, restroom and utility connections on site before preparing construction drawings.">قاس المالك المحل بالهاتف. مقاسات الحمّام وارتفاع السقف ونقاط الخدمات تقديرية وتحتاج إلى تحقّق ميداني قبل التنفيذ.</span></p>
 
 
       <div class="links">
@@ -185,15 +290,40 @@
           <a class="more" href="easy-food-kitchen-package/model/easy-food-kitchen-A.mtl" download lang="en">A · MTL <svg aria-hidden="true"><use href="#i-down"/></svg></a>
           <a class="more" href="easy-food-kitchen-package/model/easy-food-kitchen-B.obj" download lang="en">B · OBJ <svg aria-hidden="true"><use href="#i-down"/></svg></a>
           <a class="more" href="easy-food-kitchen-package/model/easy-food-kitchen-B.mtl" download lang="en">B · MTL <svg aria-hidden="true"><use href="#i-down"/></svg></a>
-          <a class="more" href="easy-food-kitchen-package/visualizations/Easy-Food-Photoreal-Views-2026-11-17.zip" download data-en="Download all concept images">تحميل صور التصوّرات <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+          <a class="more" href="easy-food-kitchen-package/visualizations/Easy-Food-Photoreal-Views-2026-11-17.zip" download data-en="Download early concept archive (original branding)">أرشيف التصوّرات الأولى بالهوية السابقة <svg aria-hidden="true"><use href="#i-down"/></svg></a>
         </div>
       </details>
     </section>
   </main>
+  <script>
+  (() => {
+    // Keep the chosen plan across language changes. The model previews carry their own labels.
+    const options = document.querySelectorAll('input[name="layout"]');
+    const alternative = new URLSearchParams(location.search).get('m') === 'B';
+    if (alternative) options[1].checked = true;
+    options.forEach(input => input.addEventListener('change', () => {
+      if (location.protocol === 'file:') return;
+      const url = new URL(location.href);
+      url.searchParams.set('m', input.value);
+      history.replaceState(null, '', url);
+      const locale = document.querySelector('.locale');
+      url.searchParams.set('lang', locale.lang);
+      locale.href = url.href;
+    }));
+    if (document.documentElement.lang === 'en') {
+      document.querySelectorAll('.sheet--mini [data-doc]').forEach((link, index) => {
+        link.href = link.href.replace('/renders/ar/', '/renders/en/');
+        const preview = 'assets/img/gallery/' + ['06', '11'][index] + '-en.webp';
+        link.dataset.preview = preview;
+        link.querySelector('img').srcset = preview;
+      });
+    }
+  })();
+  </script>
 
   <footer class="end">
     <div class="container">
-      <a href="index.html?lang=ar" data-local class="logo-crop"><img src="easy-food-identity-v2-green/assets/logos/logo-horizontal-cream.svg" alt="Easy Food" width="1060" height="400" loading="lazy"></a>
+      <a href="index.html?lang=ar" data-local><img class="day-logo" src="assets/daylight/logo-light.svg" alt="Easy Food" width="230" height="64" loading="lazy"></a>
       <p data-en="Easy Food is a proposal for Brazil Street in Damascus. All images are illustrative.">إيزي فود مشروع قيد الدراسة في شارع البرازيل بدمشق. كل الصور تصوّرية.</p>
       <a href="#top" data-en="Back to top">إلى الأعلى <span aria-hidden="true">↑</span></a>
     </div>

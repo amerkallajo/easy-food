@@ -8,8 +8,9 @@ mkdir -p "$out"
 for image in "$kitchen"/visualizations/photoreal-2026-11-16/images/*.png; do
   filename=${image##*/}
   number=${filename%%-*}
+  # The new storefront keeps the same scene number as the archived concept.
+  if [ "$number" = "05" ]; then image=assets/daylight/window.webp; fi
   convert "$image" -thumbnail 224x -strip -quality 76 "$out/$number-thumb.webp"
-  # Reuse the other six photo previews from build_home_assets.py.
   case "$number" in
     06|07|08|10|11) convert "$image" -strip -quality 82 "$out/$number.webp" ;;
   esac

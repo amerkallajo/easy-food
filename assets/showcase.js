@@ -29,7 +29,7 @@
     localeLink.lang = localeLink.hreflang = 'ar';
     localeLink.querySelector('span').textContent = 'العربية';
     localeLink.setAttribute('aria-label', 'العربية');
-    document.querySelector('meta[name="description"]').content =
+    if (document.querySelector('.intro')) document.querySelector('meta[name="description"]').content =
       'Explore Easy Food, a proposed takeaway kitchen in Damascus, from breakfast and lunch to the opening plan and 3D kitchen.';
     document.querySelectorAll('a[data-local]').forEach((link) => {
       const target = new URL(link.href);
@@ -54,6 +54,42 @@
       select(current + ((event.key === 'ArrowRight') === en ? 1 : -1));
     });
   });
+
+  const reel = document.querySelector('.showreel');
+  if (reel) {
+    let touch;
+    reel.addEventListener('touchstart', event => {
+      touch = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    reel.addEventListener('touchend', event => {
+      if (!touch) return;
+      const dx = event.changedTouches[0].clientX - touch.clientX;
+      const dy = event.changedTouches[0].clientY - touch.clientY;
+      if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) {
+        select(current + ((dx < 0) === en ? 1 : -1));
+      }
+      touch = null;
+    }, { passive: true });
+  }
+  const sauces = document.querySelectorAll('.sauce-picks button');
+  // The six photographic targets follow the same clockwise order as the text controls.
+  const cups = Array.from(sauces, choice => {
+    const target = document.createElement('button');
+    target.type = 'button';
+    target.setAttribute('aria-label', choice.textContent);
+    target.setAttribute('aria-pressed', choice.getAttribute('aria-pressed'));
+    target.addEventListener('click', () => choice.click());
+    document.querySelector('.pair-tray').append(target);
+    return target;
+  });
+  sauces.forEach(choice => choice.addEventListener('click', () => {
+    sauces.forEach((sauce, i) => {
+      const current = String(choice === sauce);
+      sauce.setAttribute('aria-pressed', current);
+      cups[i].setAttribute('aria-pressed', current);
+    });
+    document.querySelector('.pair-note').textContent = choice.dataset[en ? 'enNote' : 'arNote'];
+  }));
 
   const protein = document.querySelector('.lunch fieldset');
   if (!protein) return;
@@ -90,7 +126,7 @@
   window.addEventListener('pageshow', renderMenu);
   renderMenu();
 
-  // Keep the meal selection shareable. Without JavaScript both menus are visible.
+  // Keep the meal selection shareable. Restore it after navigation or a language change.
   const dayparts = document.querySelectorAll('.day-switch a');
   function selectMeal(hash) {
     dayparts.forEach(link => {
@@ -116,4 +152,5 @@
   }
   selectMeal(location.hash === '#lunch' ? '#lunch' : '#breakfast');
   window.addEventListener('hashchange', restoreMeal);
+  window.addEventListener('load', restoreMeal);
 })();

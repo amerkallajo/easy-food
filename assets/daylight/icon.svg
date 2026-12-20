@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Easy Food">
+  <g>
+    <path d="M3 32a29 29 0 0 0 58 0Z" fill="#083F32"/>
+    <path d="M11.8 28a20.8 20.8 0 0 1 40.4 0Z" fill="#FF622E"/>
+    <path d="M24.5 24v-4m15 4v-4" stroke="#083F32" stroke-width="4.7" stroke-linecap="round"/>
+    <path d="M20 40q12 13 24 0" fill="none" stroke="#FFFAEF" stroke-width="4.7" stroke-linecap="round"/>
+    <path d="M32 2.4v2.1M16 6.3l1.2 2.1M48 6.3l-1.2 2.1M4.6 16l2.8 1.65M59.4 16l-2.8 1.65" fill="none" stroke="#FF622E" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -33,11 +33,11 @@
         'From the cooking station, look past the assembly counter to the pickup window facing the sidewalk.')
     },
     {
-      file: '05-A-exterior-signage-order-collect', view: 'exterior', image: 'shopfront-site-1448',
-      photo: '05-A-exterior-site-matched-2026-11-17',
+      file: '05-A-exterior-signage-order-collect', view: 'exterior',
+      photo: 'assets/daylight/window.webp',
       title: t('واجهة شارع البرازيل', 'Brazil Street storefront'),
-      caption: t('تميّز اللافتة الخضراء المحلّ عن جيرانه. تحتها نافذة للطلب والدفع وأخرى للاستلام، وإلى جانبهما باب الموظفين.',
-        'A green sign marks the shop. Below it, separate order and pickup windows sit beside the staff door.')
+      caption: t('تحت لافتة إيزي فود شبّاك للطلب والدفع وشبّاك تاني للاستلام، وعلى اليسار باب الموظفين.',
+        'Below the Easy Food sign, separate order and pickup windows sit beside the staff entrance.')
     },
     {
       file: '06-A-staff-and-food-flow', view: 'flow',
@@ -85,6 +85,7 @@
     $('meta[name=description]').content = 'Explore eleven views of Easy Food in Damascus and compare each concept with the 3D model.';
     $('.language').lang = $('.language').hreflang = 'ar';
     $('.language').textContent = 'العربية';
+    $('.folio-cross').href = 'layouts.html?lang=en';
     document.querySelectorAll('.home').forEach(node => { node.href = 'index.html?lang=en#place'; });
   }
 
@@ -106,18 +107,25 @@
     const label = isModel ? t('النموذج', '3D render') : t('التصوّر', 'Concept');
     const original = isModel
       ? kitchen + `renders/${lang}/${scene.file}.png`
-      : kitchen + `visualizations/photoreal-2026-11-16/images/${scene.photo || scene.file}.png`;
+      : scene.photo || kitchen + `visualizations/photoreal-2026-11-16/images/${scene.file}.png`;
     const image = button.querySelector('img');
     image.alt = `${label} · ${scene.title}`;
     image.fetchPriority = 'high';
-    image.src = isModel ? previewDir + number + '-' + lang + '.webp'
-      : scene.image ? 'assets/img/' + scene.image + '.webp' : previewDir + number + '.webp';
+    if (isModel) {
+      image.src = previewDir + number + '-' + lang + '.webp';
+    } else if (scene.photo) {
+      image.sizes = mode === 'compare' ? '(max-width: 640px) 95vw, 45vw' : '(max-width: 920px) 95vw, 62vw';
+      image.srcset = 'assets/daylight/window-760.webp 760w, assets/daylight/window.webp 1448w';
+      image.src = scene.photo;
+    } else {
+      image.src = scene.image ? 'assets/img/' + scene.image + '.webp' : previewDir + number + '.webp';
+    }
     button.querySelector('.type').textContent = label;
     button.setAttribute('aria-label', t('تكبير ', 'Enlarge ') + image.alt);
     button.onclick = () => {
       $('#detail-title').textContent = fullImage.alt = image.alt;
       $('dialog a').href = original;
-      fullImage.src = image.src;
+      fullImage.src = image.currentSrc || image.src;
       dialog.showModal();
       setZoom(false);
       // The selected preview stays visible while the original is fetched.
@@ -159,7 +167,8 @@
     if (mode !== 'concept') frames.push(frame(scene, number, true));
     $('.frames').replaceChildren(...frames);
     $('.stage').classList.toggle('compare', mode === 'compare');
-    $('.number').textContent = number + ' / ' + scenes.length;
+    $('.number').textContent = number;
+    $('.layout').href = `layouts.html?lang=${lang}&m=${layout}`;
     $('.layout').textContent = t('التوزيع ', 'Layout ') + layout;
     $('#scene-title').textContent = scene.title;
     $('.caption').textContent = scene.caption;
@@ -194,6 +203,19 @@
       select(index + (event.key === t('ArrowLeft', 'ArrowRight') ? 1 : -1));
       if ($('.strip').contains(document.activeElement)) thumbs[index].focus({ preventScroll: true });
     }
+  });
+  // A swipe advances once. A tap still opens the full image and pinch zoom stays native.
+  let start;
+  const frames = $('.frames');
+  frames.addEventListener('pointerdown', event => {
+    start = event.isPrimary && event.pointerType !== 'mouse' ? event.clientX : undefined;
+  });
+  frames.addEventListener('pointercancel', () => { start = undefined; });
+  frames.addEventListener('pointerup', event => {
+    if (start === undefined) return;
+    const dx = event.clientX - start;
+    start = undefined;
+    if (Math.abs(dx) > 50) select(index + ((dx > 0) === (lang === 'ar') ? 1 : -1));
   });
   select(index);
 })();

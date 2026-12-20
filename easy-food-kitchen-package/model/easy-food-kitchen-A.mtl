@@ -23,7 +23,7 @@ Pr 0.25
 Pm 0
 
 newmtl fold_panel
-Kd 1.000 0.973 0.918
+Kd 1.000 0.980 0.937
 d 1
 Pr 0.55
 Pm 0
@@ -47,25 +47,25 @@ Pr 0.35
 Pm 0
 
 newmtl paint
-Kd 1.000 0.973 0.918
+Kd 1.000 0.980 0.937
 d 1
 Pr 0.8
 Pm 0
 
 newmtl forest
-Kd 0.078 0.420 0.271
+Kd 0.031 0.247 0.196
 d 1
 Pr 0.6
 Pm 0
 
 newmtl lime
-Kd 0.867 0.957 0.357
+Kd 1.000 0.812 0.322
 d 1
 Pr 0.6
 Pm 0
 
 newmtl ink
-Kd 0.090 0.145 0.110
+Kd 0.063 0.176 0.149
 d 1
 Pr 0.6
 Pm 0
@@ -143,7 +143,7 @@ Pr 0.7
 Pm 0
 
 newmtl cloth_staff
-Kd 0.078 0.420 0.271
+Kd 0.031 0.247 0.196
 d 1
 Pr 0.8
 Pm 0

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#146B45">
-  <title data-en="Easy Food · Visual identity">إيزي فود · الهوية البصرية</title>
-  <link rel="icon" href="assets/logos/symbol-forest.svg">
+  <meta name="theme-color" content="#083F32">
+  <title data-en="Easy Food · Brand book">إيزي فود · دليل الهوية</title>
+  <link rel="icon" href="../assets/daylight/icon.svg">
   <link rel="stylesheet" href="../assets/site.css">
-  <link rel="stylesheet" href="identity.css">
+  <link rel="stylesheet" href="../assets/daylight.css">
+  <link rel="stylesheet" href="identity.css?v=daylight">
   <script>
     const english = new URLSearchParams(location.search).get('lang') === 'en';
     if (english) {
@@ -19,8 +20,8 @@
 <body>
   <header class="site-header">
     <nav class="container">
-      <a class="logo-crop" href="../index.html?lang=ar#identity" data-home>
-        <img src="assets/logos/logo-horizontal-forest.svg" width="1060" height="400" alt="Easy Food">
+      <a href="../index.html?lang=ar#identity" data-home>
+        <img class="day-logo" src="../assets/daylight/logo.svg" width="230" height="64" alt="Easy Food">
       </a>
       <a href="?lang=en" lang="en" hreflang="en" id="language">English</a>
       <a class="home" href="../index.html?lang=ar#identity" data-home>
@@ -31,89 +32,187 @@
   </header>
 
   <main>
-    <section class="intro container">
-      <div>
-        <p class="kicker"><img src="assets/logos/symbol-forest.svg" width="40" height="30" alt=""><span data-en="The visual identity">الهوية البصرية</span></p>
-        <h1 data-en="From the sign">من اللافتة<span data-en="to the wrapper">لغلاف الساندويش</span></h1>
-        <p class="lead" data-en="Three slanted grains form the Easy Food mark. Spot them on the shop sign, then again on the bag and the paper around a breakfast sandwich.">ثلاث حبّات مائلة بتشكّل رمز إيزي فود. بتشوفها على لافتة المحل، وبتلاقيها من جديد على الكيس وورق ساندويشة الصبح.</p>
-        <div class="actions">
-          <a class="btn" href="docs/brand-guide.html" data-preview data-en="View brand guide">تصفّح دليل الهوية</a>
-          <a class="btn secondary" href="#templates" data-en="See templates">شوف القوالب</a>
-        </div>
-      </div>
-      <a class="brand-art" href="generated/easy-food-brandboard.png" data-preview>
-        <img src="../assets/img/brandboard-1000.webp"
-          srcset="../assets/img/brandboard-640.webp 640w, ../assets/img/brandboard-1000.webp 1000w, ../assets/img/brandboard-1536.webp 1536w"
-          sizes="(min-width: 900px) min(51vw, 730px), 92vw" width="1536" height="1024" fetchpriority="high"
-          alt="تصوّر الواجهة والتغليف وزيّ الفريق" data-alt="Concept storefront, packaging and staff uniforms">
-        <span data-en="Enlarge board">تكبير لوحة الهوية</span>
-      </a>
-    </section>
-
-    <section class="colours">
+    <section class="cover folio">
       <div class="container">
         <div>
-          <h2 data-en="The palette">ألوان الهوية</h2>
-          <p data-en="Forest green anchors the logo. Lime highlights the details against warm cream paper.">الأخضر الغامق أساس الشعار. والليموني بيلفِت النظر للتفاصيل على الورق الكريمي.</p>
+          <img class="print-logo" src="../assets/daylight/logo-light.svg" alt="Easy Food">
+          <p class="kicker" data-en="Easy Food · Brand book">إيزي فود · دليل الهوية</p>
+          <h1><span data-en="From breakfast">من الصبح</span><span data-en="to lunch">للغدا</span></h1>
+          <p class="lead" data-en="The sun rises above a smiling bowl. Our mark connects the first breakfast roll to the last lunchtime wrap at a Damascus takeaway window.">شمس بتطلع فوق صحن مبتسم. هاد رمز إيزي فود، من أوّل ساندويشة فطور لآخر لفّة غدا على شبّاكنا المقترح بشارع البرازيل بدمشق.</p>
+          <div class="actions">
+            <a class="btn" href="daylight/brand-book.pdf" download>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+              <span data-en="Guide · PDF">الدليل · PDF</span>
+            </a>
+            <a class="btn secondary" href="../Easy-Food-Daylight.zip" download data-en="Brand kit · ZIP">ملفات الهوية · ZIP</a>
+          </div>
         </div>
-        <ul class="palette" dir="ltr">
-          <li style="--colour:#146B45"><span data-en="Forest">أخضر</span>#146B45</li>
-          <li style="--colour:#DDF45B"><span data-en="Lime">ليموني</span>#DDF45B</li>
-          <li style="--colour:#FFF8EA"><span data-en="Cream">كريمي</span>#FFF8EA</li>
-          <li style="--colour:#17251C"><span data-en="Ink">حبري</span>#17251C</li>
-          <li style="--colour:#FFFFFF"><span data-en="White">أبيض</span>#FFFFFF</li>
-        </ul>
+        <img class="art" src="daylight/packaging.svg" width="1350" height="1000" alt="تصوّر لأكياس إيزي فود وعلبها المطبوعة" data-alt="Illustration of the proposed Easy Food packaging">
       </div>
     </section>
 
-    <section class="container templates" id="templates">
-      <h2 data-en="On the menu and on screen">على المنيو والشاشة</h2>
-      <p data-en="Cairo for Arabic and Manrope for English. Open any example to explore it at full size.">خطّ كايرو للعربية ومانروب للإنكليزية. افتح أي قالب لتشوف تفاصيله.</p>
-      <div class="examples">
-        <a href="templates/menu.html" data-preview>
-          <div><img src="templates/menu.png" width="900" height="1273" loading="lazy" alt=""></div>
-          <span data-en="Lunch menu">منيو الغداء</span>
-        </a>
-        <a href="templates/social-square.html" data-preview>
-          <div><img src="templates/social-square.png" width="1080" height="1080" loading="lazy" alt=""></div>
-          <span data-en="Square post">منشور مربّع</span>
-        </a>
-        <a href="templates/social-story.html" data-preview>
-          <div><img src="templates/social-story.png" width="1080" height="1920" loading="lazy" alt=""></div>
-          <span data-en="Story">ستوري</span>
-        </a>
-      </div>
-      <p class="caveat" data-en="The visuals are AI-generated concepts. The identity, packaging, recipes and menu can all change as the project develops.">الصور تصوّرات مولّدة بالذكاء الاصطناعي. الهوية والتغليف والوصفات والمنيو كلّها قابلة للتعديل مع تطوّر المشروع.</p>
+    <nav class="contents container" aria-label="فصول الدليل" data-label="Brand chapters">
+      <a href="#mark" data-en="Logo">الشعار</a>
+      <a href="#palette" data-en="Colour">الألوان</a>
+      <a href="#type" data-en="Type">الخطوط</a>
+      <a href="#food" data-en="Photography">الصور</a>
+      <a href="#uses" data-en="In use">التطبيق</a>
+      <a href="#templates" data-en="Templates">القوالب</a>
+    </nav>
 
+    <section id="mark" class="folio container">
+      <div class="heading">
+        <h2 data-en="Sunrise in a bowl">صحن وشمس وابتسامة</h2>
+        <p data-en="Keep the wordmark and symbol together on signs and bags. The symbol alone works on stickers and profile pictures.">على الواجهة والكيس منستخدم الاسم مع الرمز. للملصقات الصغيرة وصورة الحساب، منكتفي برمز الشمس والصحن.</p>
+      </div>
+      <div class="logos">
+        <div class="mark-preview"><div><img src="../assets/daylight/logo.svg" width="230" height="64" alt="Easy Food"></div></div>
+        <div class="inverse"><img src="../assets/daylight/logo-light.svg" width="230" height="64" alt="Easy Food"></div>
+        <div class="symbol"><img src="../assets/daylight/icon.svg" width="64" height="64" alt=""></div>
+      </div>
+      <div class="rules">
+        <p data-en="Leave a clear space of at least a quarter of the symbol’s height on every side.">منترك فراغ حول الشعار من كل الجهات لا يقلّ عن ربع ارتفاع الرمز.</p>
+        <p data-en="Suggested minimum width on screen is 120 px for the full logo or 24 px for the symbol.">أصغر عرض مقترح للشاشة هو 120 بكسل للشعار الكامل و24 بكسل للرمز.</p>
+        <p data-en="Keep the proportions intact. Use the light version on pine and the dark version on cream.">منحافظ على نسب الشعار. منختار النسخة الفاتحة على الأخضر والداكنة على الكريمي.</p>
+      </div>
       <details>
-        <summary data-en="Downloads and archive">التنزيلات والأرشيف</summary>
-        <ul>
-          <li>
-            <b data-en="Brand kit">حزمة الهوية</b>
-            <a href="../Easy-Food-Identity-v2-Green.zip" download data-en="Current kit · ZIP">النسخة الحالية · ZIP</a>
-            <a href="docs/brand-guide.pdf" download data-en="Guide · PDF">الدليل · PDF</a>
-            <a href="templates/menu.pdf" download data-en="Menu · PDF">المنيو · PDF</a>
-          </li>
-          <li>
-            <b data-en="Logos">الشعارات</b>
-            <a href="assets/logos/logo-horizontal-forest.svg" download data-en="Logo · SVG">الشعار · SVG</a>
-            <a href="assets/logos/logo-horizontal-forest.png" download data-en="Logo · PNG">الشعار · PNG</a>
-            <a href="assets/logos/symbol-forest.svg" download data-en="Mark · SVG">الرمز · SVG</a>
-          </li>
-          <li>
-            <b data-en="First edition">الهوية الأولى</b>
-            <a href="../easy-food-identity-v1/index.html" data-en="View archive (Arabic)">تصفّح الأرشيف</a>
-            <a href="../Easy-Food-Identity-v1.zip" download data-en="Original kit · ZIP">النسخة الأولى · ZIP</a>
-          </li>
-        </ul>
+        <summary data-en="Download vector artwork">تنزيل الشعارات بصيغة SVG</summary>
+        <div class="links">
+          <a href="../assets/daylight/logo.svg" download data-en="Primary logo">الشعار الأساسي</a>
+          <a href="../assets/daylight/logo-light.svg" download data-en="Light logo">الشعار الفاتح</a>
+          <a href="../assets/daylight/icon.svg" download data-en="Symbol">الرمز</a>
+          <a href="../assets/daylight/icon-light.svg" download data-en="Light symbol">الرمز الفاتح</a>
+        </div>
       </details>
     </section>
+
+    <section id="palette" class="folio container">
+      <div class="heading">
+        <h2 data-en="Colours of the day">ألوان النهار</h2>
+        <p data-en="Pine text on cream keeps the menu easy to read. Yellow draws the eye to a choice. Orange is reserved for small details like rays of sunshine.">الأخضر على الورق الكريمي بيسهّل قراءة المنيو. الأصفر بيلفِت النظر للخيار، والبرتقالي للتفاصيل الصغيرة متل أشعّة الشمس.</p>
+      </div>
+      <ul class="swatch-grid">
+        <li class="pine"><b data-en="Pine">صنوبر</b><span lang="en">#083F32</span></li>
+        <li class="paper"><b data-en="Cream">كريمي</b><span lang="en">#FFFAEF</span></li>
+        <li class="sun"><b data-en="Sunlight">شمس</b><span lang="en">#FFCF52</span></li>
+        <li class="orange"><b data-en="Orange">برتقالي</b><span lang="en">#FF622E</span></li>
+      </ul>
+      <p class="tip" data-en="These are screen colours. Check a printed proof on the actual paper before ordering packaging.">هاي ألوان الشاشة. قبل طباعة التغليف، منراجع عيّنة مطبوعة على نفس نوع الورق.</p>
+    </section>
+
+    <section id="type" class="folio">
+      <div class="container">
+        <div class="heading">
+          <h2 data-en="Two scripts, one voice">خطّان وصوت واحد</h2>
+          <p data-en="Use the language of the counter. Name the dish first, then say what’s inside. Set headings in bold and ingredients in regular weight.">منحكي متل ما منحكي عالشبّاك. منبدأ باسم الأكلة بخط عريض، وتحتها المكوّنات بخط عادي.</p>
+        </div>
+        <div class="type-grid">
+          <article lang="ar" dir="rtl">
+            <h3 lang="en">Alexandria</h3>
+            <strong>لبنة وزعتر</strong>
+            <p>خبز طري مع لبنة ونعناع طازج وزعتر وزيتون وخيار.</p>
+            <small>عريض ٨٠٠ &nbsp; / &nbsp; عادي ٤٠٠</small>
+          </article>
+          <article lang="en" dir="ltr">
+            <h3>Bricolage Grotesque</h3>
+            <strong>Labneh &amp; za’atar</strong>
+            <p>A soft roll with labneh, fresh mint, za’atar, olives and cucumber.</p>
+            <small>Bold 800 &nbsp; / &nbsp; Regular 400</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="food" class="folio container">
+      <div class="heading">
+        <h2 data-en="Food in daylight">الأكل بضوّ النهار</h2>
+        <p data-en="Use soft side light, a simple background and a close crop. Show the filling and leave room for a hand to pick up the wrap.">ضوّ جانبي ناعم، خلفية بسيطة ولقطة قريبة. منبيّن الحشوة ومنترك مساحة للإيد اللي رح تحمل الساندويشة.</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <img src="../assets/daylight/morning-760.webp" srcset="../assets/daylight/morning-760.webp 760w, ../assets/daylight/morning.webp 1254w" sizes="(min-width: 1280px) 605px, 45vw" width="1254" height="1254" alt="ساندويشة لبنة مع نعناع وزعتر" data-alt="Labneh, mint and za’atar roll" loading="lazy">
+          <figcaption data-en="Breakfast · Labneh and za’atar">الفطور · لبنة وزعتر</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/daylight/saj-760.webp" srcset="../assets/daylight/saj-760.webp 760w, ../assets/daylight/saj.webp 1254w" sizes="(min-width: 1280px) 605px, 45vw" width="1254" height="1254" alt="صاج دجاج مشوي مع صوص ثوم باللبن" data-alt="Grilled chicken saj with garlic yogurt" loading="lazy">
+          <figcaption data-en="Lunch · Grilled chicken saj">الغدا · صاج دجاج مشوي</figcaption>
+        </figure>
+      </div>
+      <p class="tip" data-en="AI-generated concept images. The final menu, sauces, photography, packaging and identity may change before opening.">الصور تصوّرات مولّدة بالذكاء الاصطناعي. المنيو والصوصات والصور والتغليف والهوية كلّها قابلة للتعديل قبل الافتتاح.</p>
+    </section>
+
+    <section id="uses" class="folio container">
+      <div class="heading">
+        <h2 data-en="From sign to sleeve">من اللافتة للغلاف</h2>
+        <p data-en="Use the full name on the fascia and the carry bag. Repeat the symbol on the wrapper so it stays visible after folding.">على اللافتة والكيس منترك الاسم كامل وواضح. وعلى ورق الساندويش منكرّر الرمز حتى يضلّ ظاهر بعد الطيّ.</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <img src="../assets/daylight/window-760.webp" srcset="../assets/daylight/window-760.webp 760w, ../assets/daylight/window.webp 1448w" sizes="(min-width: 1280px) 605px, 45vw" width="1448" height="1086" alt="واجهة بلافتة خضراء ونافذتين للطلب والاستلام" data-alt="A pine fascia above two service windows" loading="lazy">
+          <figcaption data-en="The order and pickup windows">شبّاكا الطلب والاستلام</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/daylight/pack-760.webp" srcset="../assets/daylight/pack-760.webp 760w, ../assets/daylight/pack.webp 1254w" sizes="(min-width: 1280px) 605px, 45vw" width="1254" height="1254" alt="كيس أخضر وعلبة وغلاف مع رمز الشمس" data-alt="Bag, takeaway bowl and patterned sleeve" loading="lazy">
+          <figcaption data-en="Bag, bowl and wrapper">كيس وعلبة وغلاف</figcaption>
+        </figure>
+      </div>
+      <p class="tip" data-en="Concept mockups. Check the sign measurements on site and request a folded sample from the packaging supplier.">هاي تصوّرات أولية. قبل التنفيذ منقيس اللافتة بالموقع ومنطلب عيّنة مطويّة من مورّد التغليف.</p>
+    </section>
+
+    <section id="templates" class="folio container">
+      <div class="heading">
+        <h2 data-en="At the window and online">عالشبّاك وعالشاشة</h2>
+        <p data-en="A two-dish counter menu, a breakfast post and a lunch story. The kit includes editable HTML layouts and the typefaces used.">منيو بصنفين للشبّاك، منشور للفطور وستوري للغدا. حزمة الهوية فيها القوالب القابلة للتعديل والخطوط المستخدمة.</p>
+      </div>
+      <div class="examples">
+        <article>
+          <a href="daylight/menu.pdf" data-preview="daylight/menu-preview.webp">
+            <img src="daylight/menu-preview.webp" alt="" width="620" height="877" loading="lazy">
+            <span data-en="Menu">المنيو</span>
+          </a>
+          <a download href="daylight/menu.pdf" lang="en">A4 · PDF ↓</a>
+        </article>
+        <article>
+          <a href="daylight/social-post.png" data-preview="daylight/social-post.png">
+            <img src="daylight/post-preview.webp" alt="" width="620" height="620" loading="lazy">
+            <span data-en="Post">منشور</span>
+          </a>
+          <a download href="daylight/social-post.png" lang="en">1080 × 1080 ↓</a>
+        </article>
+        <article>
+          <a href="daylight/social-story.png" data-preview="daylight/social-story.png">
+            <img src="daylight/story-preview.webp" alt="" width="620" height="1102" loading="lazy">
+            <span data-en="Story">ستوري</span>
+          </a>
+          <a download href="daylight/social-story.png" lang="en">1080 × 1920 ↓</a>
+        </article>
+      </div>
+      <div class="actions">
+        <a class="btn" href="../Easy-Food-Daylight.zip" download data-en="Download brand kit · ZIP">تنزيل حزمة الهوية · ZIP</a>
+      </div>
+    </section>
+
+    <div class="container archive">
+      <details>
+        <summary data-en="Archive · Previous identities">الأرشيف · الهويات السابقة</summary>
+        <p data-en="These earlier design studies are kept for reference.">هالنسخ من مراحل سابقة من التصميم، ومنحتفظ فيها للرجوع إلها.</p>
+        <div class="links">
+          <a href="../Easy-Food-Identity-v2-Green.zip" download data-en="Green identity · ZIP">الهوية الخضراء · ZIP</a>
+          <a href="docs/brand-guide.pdf" download data-en="Green guide · PDF">الدليل الأخضر · PDF</a>
+          <a href="templates/menu.pdf" download data-en="Old menu · PDF">المنيو القديم · PDF</a>
+          <a href="templates/social-square.png" download data-en="Old post · PNG">المنشور القديم · PNG</a>
+          <a href="templates/social-story.png" download data-en="Old story · PNG">الستوري القديم · PNG</a>
+          <a href="../easy-food-identity-v1/index.html" data-en="First identity (Arabic)">تصفّح الهوية الأولى</a>
+          <a href="../Easy-Food-Identity-v1.zip" download data-en="Original kit · ZIP">النسخة الأولى · ZIP</a>
+        </div>
+      </details>
+    </div>
   </main>
 
   <footer>
     <div class="container">
       <a href="../index.html?lang=ar#identity" data-home data-en="Back to Easy Food">العودة إلى إيزي فود</a>
-      <span lang="en">Eat smart. Live easy.</span>
+      <img class="day-logo" src="../assets/daylight/logo-light.svg" alt="Easy Food">
     </div>
   </footer>
 
@@ -123,58 +222,44 @@
       <button id="zoom" type="button" aria-pressed="false" data-en="Zoom in">تكبير</button>
       <form method="dialog"><button autofocus data-en="Close">إغلاق</button></form>
     </div>
-    <div class="stage" dir="ltr"></div>
+    <div class="stage" dir="ltr"><img alt=""></div>
   </dialog>
   <script>
+    const language = document.getElementById('language');
     if (english) {
-      document.querySelectorAll('[data-en]').forEach(el => {
-        const label = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-        label.textContent = el.dataset.en;
-      });
+      document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset.en; });
       document.querySelectorAll('[data-alt]').forEach(img => { img.alt = img.dataset.alt; });
+      document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label', el.dataset.label));
       document.querySelectorAll('[data-home]').forEach(a => { a.href = '../index.html?lang=en#identity'; });
-      const language = document.getElementById('language');
-      language.href = '?lang=ar';
       language.lang = language.hreflang = 'ar';
       language.textContent = 'العربية';
     }
+    function syncLanguage() {
+      language.href = (english ? '?lang=ar' : '?lang=en') + location.hash;
+    }
+    window.addEventListener('hashchange', syncLanguage);
+    syncLanguage();
 
-    // The print layouts have fixed dimensions. Fit them inside the reader on phones.
     const reader = document.querySelector('dialog');
-    const stage = reader.querySelector('.stage');
+    const picture = reader.querySelector('img');
     const zoom = reader.querySelector('#zoom');
-    const fit = () => {
-      const frame = stage.querySelector('iframe');
-      const paper = frame?.contentDocument?.querySelector('.page, .canvas');
-      if (!paper) return;
-      const scale = Math.min(1, (frame.clientWidth - 20) / paper.offsetWidth,
-        (frame.clientHeight - 20) / paper.offsetHeight);
-      frame.contentDocument.body.style.zoom = reader.classList.contains('large') ? 1 : scale;
-    };
     function setZoom(on) {
       reader.classList.toggle('large', on);
       zoom.setAttribute('aria-pressed', String(on));
       zoom.textContent = english ? (on ? 'Fit' : 'Zoom in') : (on ? 'ملاءمة' : 'تكبير');
-      fit();
     }
     zoom.addEventListener('click', () => setZoom(!reader.classList.contains('large')));
-    window.addEventListener('resize', fit);
-    reader.addEventListener('close', () => stage.replaceChildren());
-    if (reader.showModal && location.protocol !== 'file:') {
+    reader.addEventListener('close', () => picture.removeAttribute('src'));
+    if (reader.showModal) {
       document.querySelectorAll('[data-preview]').forEach(a => a.addEventListener('click', e => {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         const title = a.textContent.trim();
         reader.querySelector('#preview-title').textContent = title;
-        const isBoard = a.classList.contains('brand-art');
-        const media = document.createElement(isBoard ? 'img' : 'iframe');
-        if (isBoard) media.alt = a.querySelector('img').alt;
-        else media.title = title;
-        media.addEventListener('load', fit);
-        media.src = a.href;
-        stage.replaceChildren(media);
-        reader.showModal();
+        picture.alt = title;
+        picture.src = a.dataset.preview;
         setZoom(false);
+        reader.showModal();
       }));
     }
   </script>
