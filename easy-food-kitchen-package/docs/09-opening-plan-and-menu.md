@@ -2,11 +2,13 @@
 
 *Written 3 December 2026, about one month before the shop is handed over. The illustrated Arabic version is [`plan.html`](../../plan.html) on the website.*
 
+The launch schedule, kitchen model, recipes, sauces, menu and presentation are proposals subject to change.
+
 Prices are in new SYP at **150 SYP per USD** (rate used in document 4). All costs, calories and protein figures are estimates until recipes are weighed and suppliers quote.
 
 ## The concept: one day, two halves
 
-| | Morning, 06:45-11:30 | Lunch, from 12:00 |
+| | Morning, 06:00 to noon or 13:00 | Lunch, after breakfast |
 |---|---|---|
 | Customer | School students around the shop, before class | Students after school, office workers, residents |
 | Offer | Five simple cold sandwiches, pre-wrapped on a grab shelf | Three dishes, each with chicken or beef, plus one sauce |
@@ -31,9 +33,9 @@ Drinks and sides: water 40, ayran 60, fruit cup 75. No soft drinks.
 
 **School pack:** any sandwich + water + seasonal fruit for the sandwich price + 60.
 **Student card:** 10 sandwiches prepaid for the price of 9, bought monthly by parents.
-**Evening pre-orders:** parents order on WhatsApp the night before; bags with the student's name are ready from 06:45.
+**Evening pre-orders:** parents order on WhatsApp the night before; bags with the student's name are ready from 06:00.
 
-Morning sandwiches stay on sale after 12:00 until sold out. Nothing carries over to the next day.
+Breakfast usually ends at noon and may extend to 13:00 depending on demand. Lunch follows the changeover. Nothing carries over to the next day.
 
 ## Lunch menu: pick the dish, the protein, the sauce
 
@@ -75,28 +77,28 @@ This assumes the morning shift fits inside the staffing budget in document 4.
 
 ## A working day (first month)
 
-Sunday-Thursday 06:45-16:00 (morning and lunch); Saturday lunch only; Friday closed for rest and deep clean. Evenings and delivery are added once morning and lunch are steady.
+Sunday-Thursday 06:00-16:00 (morning and lunch); Saturday lunch only; Friday closed for rest and deep clean. Evenings and delivery are added once morning and lunch are steady.
 
 | Time | What happens |
 |---|---|
-| 05:45 | Morning team arrives: bread delivery, chiller temperatures logged, sandwich station set |
-| 06:00 | First wave of about 50 sandwiches: 40% labneh, 25% cheese, 20% mortadella, 15% egg, a few tahini; adjust daily |
-| 06:45 | Window opens; WhatsApp pre-orders handed over |
+| 05:00 | Morning team arrives: bread delivery, chiller temperatures logged, sandwich station set |
+| Before 06:00 | First wave of about 50 sandwiches: 40% labneh, 25% cheese, 20% mortadella, 15% egg, a few tahini; adjust daily |
+| 06:00 | Window opens; WhatsApp pre-orders handed over |
 | 07:00-08:00 | **School peak**: sell from the grab shelf only; one person sells, one refills and wraps a second wave |
 | 08:00-10:30 | Made-to-order sandwiches; lunch prep: vegetables, rice, six sauces |
 | 10:00 | Cook arrives; griddle on; first chicken and beef batches (marinated the night before) |
-| 11:30 | Morning wrapping stops; cold counter switches to the lunch line |
-| 12:00 | Lunch menu; protein grilled every 10-15 minutes, nothing held hot over 40 minutes |
+| 12:00 | Switch the cold counter to lunch or extend breakfast by one hour according to demand |
+| After breakfast | Lunch menu, protein grilled every 10-15 minutes, nothing held hot over 40 minutes |
 | 13:00-14:30 | **Lunch peak** |
 | 14:30-16:00 | Boil and chill tomorrow's eggs, marinate proteins, supplier orders, clean, temperature log, cash up |
 
-Staff: owner or trusted manager at the window (06:30-15:00); assembler/prep (05:45-14:00); cook and shift lead (10:00-18:00); optional part-timer 06:00-09:00 once mornings exceed about 100 sandwiches.
+Proposed coverage includes morning prep (05:00–13:00), the service window (05:45–13:45), the cook (10:00–18:00) and lunch assistance (12:00–16:30). Recheck staffing and wages before relying on the break-even estimates.
 
 ## The next 30 days, before the keys
 
 **Week 1, 3-9 Dec: decide and test.** Approve or trim the menu. List schools within 500 m (student numbers, start and finish times, breaks). Price walk at the ten nearest food shops. Test all six sauces at home, two versions each, written in grams. Ask the municipality about the licence.
 
-**Week 2, 10-16 Dec: suppliers and costs.** Bakery delivering small rolls and saj before 06:00 (try three). Chicken, beef, dairy, vegetable and packaging suppliers with prices and delivery days. Weigh and cost each recipe; set final prices. Three quotes for chillers, griddle, bain-marie, hood, plus a small chilled grab shelf. Order printing: green wrap paper, coloured stickers, menu board, student cards.
+**Week 2, 10-16 Dec: suppliers and costs.** Bakery delivering small rolls and saj by 05:00 (try three). Chicken, beef, dairy, vegetable and packaging suppliers with prices and delivery days. Weigh and cost each recipe; set final prices. Three quotes for chillers, griddle, bain-marie, hood, plus a small chilled grab shelf. Order printing: green wrap paper, coloured stickers, menu board, student cards.
 
 **Week 3, 17-23 Dec: team and tasting.** Hire the cook first, then the assembler. Tasting day with 15-20 people scoring each item out of 5; rework or drop anything under 3.5. Fix portions with a scale and a plating card. Open Instagram, WhatsApp Business (catalogue with the menu photos) and Google Maps.
 
