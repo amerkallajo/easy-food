@@ -4,11 +4,13 @@
 Run after build_model.py and npm run build:viewer:
     python make_viewer.py [path/to/viewer.bundle.js]
 
-viewer.html: small HTML, embedded Three.js bundle and metadata, lazy external GLB files.
+viewer.html: small HTML, embedded Three.js bundle and metadata, lazy external GLB.gz files.
 viewer-offline.html: complete single-file viewer with both embedded models.
 """
+import gzip
 import json
 import os
+import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,8 +33,14 @@ metadata = {key: {k: v for k, v in model.items() if k != 'glb'}
 for key in ('A', 'B'):
     if key not in metadata or not metadata[key].get('site') or not metadata[key].get('stations'):
         raise ValueError(f'Missing metadata for layout {key}')
-    if not os.path.isfile(os.path.join(VW, '..', f'easy-food-kitchen-{key}.glb')):
+    model_path = os.path.join(HERE, '..', f'easy-food-kitchen-{key}.glb')
+    if not os.path.isfile(model_path):
         raise FileNotFoundError(f'Missing GLB for layout {key}')
+    # Omit timestamps and local filenames so rebuilding unchanged models is reproducible.
+    with open(model_path, 'rb') as model, open(model_path + '.gz', 'wb') as output:
+        with gzip.GzipFile(filename='', mode='wb', fileobj=output, mtime=0, compresslevel=9) as compressed:
+            shutil.copyfileobj(model, compressed)
+    print(f"Layout {key}: {os.path.getsize(model_path + '.gz') / 1e6:.2f} MB compressed")
 lite_data = 'window.EASYFOOD_META = ' + json.dumps(metadata, ensure_ascii=False, separators=(',', ':')) + ';'
 
 def escape_script(js):

@@ -95,11 +95,27 @@
 
   const zoomed = () => dlg.classList.contains('is-zoomed');
 
+  // The WebP photos already have the original pixel dimensions. Fetch the
+  // heavier source on zoom, or immediately for downscaled technical drawings.
+  const loadOriginal = () => {
+    const full = original.href;
+    if (img.src === full || !loading.hidden) return;
+    const my = token;
+    loading.hidden = false;
+    const hi = new Image();
+    hi.decoding = 'async';
+    hi.onload = () => { if (my === token) { img.src = full; loading.hidden = true; } };
+    hi.onerror = () => { if (my === token) loading.hidden = true; };
+    hi.src = full;
+  };
+  img.addEventListener('error', () => { if (dlg.open) loadOriginal(); });
+
   const setZoom = (on, point) => {
     dlg.classList.toggle('is-zoomed', on);
     zoomBtn.setAttribute('aria-pressed', String(on));
     zoomLabel.textContent = english ? (on ? 'Fit to screen' : 'Zoom in') : (on ? 'ملاءمة الشاشة' : 'تكبير');
     if (!on) { img.style.width = ''; stage.scrollTo(0, 0); return; }
+    loadOriginal();
     const target = Math.max(img.naturalWidth || 0, stage.clientWidth * 1.6);
     img.style.width = `${Math.round(target)}px`;
     requestAnimationFrame(() => {
@@ -114,7 +130,7 @@
     const t = group[index];
     const thumb = t.querySelector('img') || t.closest('figure')?.querySelector('img');
     const full = t.getAttribute('href');
-    const my = ++token;
+    token++;
 
     if (zoomed()) setZoom(false);
     title.textContent = t.dataset.title || '';
@@ -127,12 +143,8 @@
     img.src = t.dataset.preview || full;
     prevBtn.hidden = nextBtn.hidden = group.length < 2;
 
-    loading.hidden = false;
-    const hi = new Image();
-    hi.decoding = 'async';
-    hi.onload = () => { if (my === token) { img.src = full; loading.hidden = true; } };
-    hi.onerror = () => { if (my === token) loading.hidden = true; };
-    hi.src = full;
+    loading.hidden = true;
+    if (t.hasAttribute('data-doc')) loadOriginal();
   };
 
   const open = (t) => {

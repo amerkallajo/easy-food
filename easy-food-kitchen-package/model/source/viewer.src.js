@@ -28,6 +28,9 @@ const VIEWS = {
   interior_back: { en: 'Interior - from the back prep area looking to the service window', ar: 'من الداخل - من منطقة التحضير باتجاه نافذة الخدمة', btn: 'داخلي من الخلف',
     pos: P(1.68, 4.30, 1.72), tgt: P(1.65, 0.0, 1.0), fov: 78,
     hide: ['flow', 'people_in'], labels: 'none', interior: true },
+  storefront: { en: 'Storefront close-up', ar: 'الواجهة عن قرب', btn: 'الواجهة عن قرب',
+    pos: P(0.12, -6.8, 1.83), tgt: P(CX, 0, 1.78), fov: 41,
+    hide: ['flow', 'context', 'site', 'people_out'], labels: 'none', exterior: true },
   exterior: { en: 'Exterior - signage, order and collect positions', ar: 'الواجهة - اللافتة ونافذتا الطلب والاستلام', btn: 'الواجهة',
     pos: P(-0.7, -6.8, 1.85), tgt: P(1.5, 0, 1.80), fov: 56,
     hide: ['flow', 'ceiling'], labels: 'ext', exterior: true },
@@ -90,8 +93,7 @@ let renderer, hemi, sun;
 
 function initGraphics() {
   // Keep the last frame visible when WebKit composites an idle canvas.
-  renderer = new THREE.WebGLRenderer({ antialias: !mobileGraphics, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(shot ? 1 : Math.min(mobileGraphics ? 1 : 2, devicePixelRatio));
+  renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -194,7 +196,14 @@ function worldUV(geo, metres) {
 }
 function polish(o, matCache) {
   const name = o.material.name;
-  if (o.material.map && !TEX[name]) return;            // signage textures stay as they are
+  // Keep the small lettering and brand colours legible under bright exterior lights.
+  if (name.startsWith('t_') && o.material.map) {
+    matCache[name] ||= new THREE.MeshBasicMaterial({
+      name, map: o.material.map, side: o.material.side, toneMapped: false
+    });
+    o.material = matCache[name];
+    return;
+  }
   if (!matCache[name]) {
     const m = o.material.clone();
     if (TEX[name]) { m.map = TEX[name]; m.color.set(TINT[name]); }
@@ -323,6 +332,7 @@ function applyView(name) {
     sun.intensity = 3.2; hemi.intensity = 0.45; inner.forEach(l => (l.intensity = 4.0)); scene.background.set(0xbcd9ee); scene.environmentIntensity = 0.7;
     strips.forEach(l => (l.intensity = 2.0));
     sun.position.copy(P(-5, -9, 9));
+    if (name === 'storefront') scene.background.set(0xe9e4d6);
   } else {
     sun.intensity = 3.0; hemi.intensity = 0.42; inner.forEach(l => (l.intensity = 0)); scene.background.set(0xe9e4d6); scene.environmentIntensity = 0.75;
     strips.forEach(l => (l.intensity = 0));
@@ -334,7 +344,7 @@ function applyView(name) {
   $('legend').style.display = v.labels === 'stations' ? 'block' : 'none';
   renderer.shadowMap.needsUpdate = true;
   resize();
-  controls.addEventListener('change', requestRender);
+  controls.addEventListener('change', mobileGraphics ? renderMotion : requestRender);
 }
 
 function mk(html, cls, pos, obj) {
@@ -389,7 +399,10 @@ function resize() {
   } else {
     camera.aspect = aspect;
     // Fit the overview across a portrait screen without moving the orbit target.
-    if (aspect < 1 && view.fov <= 44) {
+    if (viewName === 'storefront') {
+      // Leave room for the projecting blade sign and the step on narrow phones.
+      camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.max(0.38, 0.29 / aspect)));
+    } else if (aspect < 1 && view.fov <= 44) {
       const halfWidth = Math.tan(THREE.MathUtils.degToRad(Math.max(40, view.fov) / 2));
       camera.fov = Math.min(85, THREE.MathUtils.radToDeg(2 * Math.atan(halfWidth / aspect)));
     } else {
@@ -397,9 +410,35 @@ function resize() {
     }
   }
   camera.updateProjectionMatrix();
-  const size = renderer.getSize(new THREE.Vector2());
-  if (size.x !== w || size.y !== h) renderer.setSize(w, h, false);
   requestRender();
+}
+
+// OrbitControls emits changes for drag, pinch and wheel. Restore detail once
+// movement stops, without a permanent animation loop or new texture downloads.
+let settleTimer;
+function renderMotion() {
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(() => {
+    settleTimer = undefined;
+    requestRender();
+  }, 180);
+  requestRender();
+}
+
+const bufferSize = new THREE.Vector2();
+function fitDrawingBuffer() {
+  const w = innerWidth, h = innerHeight;
+  let ratio = Math.min(devicePixelRatio, 2);
+  if (shot) ratio = 1;
+  else if (mobileGraphics) {
+    // Bound MSAA colour/depth memory on tablets and memory-constrained phones.
+    const pixels = navigator.deviceMemory <= 2 ? 1_000_000 : 2_000_000;
+    ratio = Math.min(devicePixelRatio, settleTimer ? 1.25 : 3, Math.sqrt(pixels / (w * h)));
+  }
+  renderer.getSize(bufferSize);
+  if (bufferSize.x !== w || bufferSize.y !== h || renderer.getPixelRatio() !== ratio) {
+    renderer.setDrawingBufferSize(w, h, ratio);
+  }
 }
 
 function requestRender() {
@@ -409,6 +448,7 @@ function requestRender() {
     renderPending = false;
     if (!graphicsAvailable) return;
     try {
+      fitDrawingBuffer();
       renderer.render(scene, camera);
       placeLabels();
       if ($('loading').hidden || !$('recovery').hidden || activeDownload) return;
@@ -508,7 +548,20 @@ function installModel(model, layout) {
 }
 
 async function downloadModel(layout, signal) {
-  const response = await fetch('../easy-food-kitchen-' + layout + '.glb', { signal });
+  const url = '../easy-food-kitchen-' + layout + '.glb';
+  let response;
+  if (typeof DecompressionStream === 'function') {
+    response = await fetch(url + '.gz', { signal });
+    if (response.ok) {
+      // Some static hosts set Content-Encoding and the browser already decoded the file.
+      const blob = await response.blob();
+      const [a, b] = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+      if (a !== 0x1f || b !== 0x8b) return blob.arrayBuffer();
+      return new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    }
+  }
+  // Keep the original GLB usable on older browsers and mirrors missing the compressed file.
+  if (!response || response.status === 404) response = await fetch(url, { signal });
   if (!response.ok) throw new Error('Model download returned HTTP ' + response.status);
   return response.arrayBuffer();
 }

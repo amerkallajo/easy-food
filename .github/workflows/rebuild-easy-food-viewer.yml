@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'easy-food-kitchen-package/model/*.glb'
       - 'easy-food-kitchen-package/model/source/viewer.template.html'
       - 'easy-food-kitchen-package/model/source/viewer.src.js'
       - 'easy-food-kitchen-package/model/source/make_viewer.py'
@@ -14,6 +15,7 @@ on:
       - '.github/workflows/rebuild-easy-food-viewer.yml'
   pull_request:
     paths:
+      - 'easy-food-kitchen-package/model/*.glb'
       - 'easy-food-kitchen-package/model/source/viewer.template.html'
       - 'easy-food-kitchen-package/model/source/viewer.src.js'
       - 'easy-food-kitchen-package/model/source/make_viewer.py'
@@ -74,6 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add easy-food-kitchen-package/model/*.glb.gz
           git add easy-food-kitchen-package/model/source/viewer.bundle.js
           git add easy-food-kitchen-package/model/viewer/viewer.html
           git add easy-food-kitchen-package/model/viewer/viewer-offline.html

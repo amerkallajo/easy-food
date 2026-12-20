@@ -28,7 +28,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Open [localhost](http://127.0.0.1:8000/). The homepage uses Arabic for Arabic browser locales and English otherwise. A language link preserves the current section. Append `?lang=ar` or `?lang=en` to share a specific language. The separate [opening plan and full menu](plan.html) are in Arabic.
 
-The online viewer fetches only the selected GLB model. For both kitchens without a network connection, download the [single-file viewer](https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer-offline.html).
+The online viewer fetches only the selected model. Browsers with native gzip support via DecompressionStream load about 1.6 MB of model data. Other browsers load the original GLB. On phones, the viewer reduces resolution during movement and redraws at higher detail when you stop. Use [Storefront close-up](easy-food-kitchen-package/model/viewer/viewer.html?view=storefront&lang=en) to inspect the signs and service windows. For both kitchens without a network connection, download the [single-file viewer](https://amerkallajo.github.io/easy-food/easy-food-kitchen-package/model/viewer/viewer-offline.html).
 
 ## Source and assets
 
